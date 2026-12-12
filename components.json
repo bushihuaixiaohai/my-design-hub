@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/components.html",
-  "total": 36,
-  "generatedAt": "2026-12-12T18:23:26.012Z",
+  "total": 37,
+  "generatedAt": "2026-12-12T18:33:48.221Z",
   "references": [
     {
       "name": "GitHub Primer Forms",
@@ -355,6 +355,23 @@
         "配套右侧等宽数字（tabular-nums）右对齐，确保数值与图形双重可读。"
       ],
       "promptSnippet": "【表格微件：表格内小型进度条（ID: table-micro-progress）】在紧凑行高内提供 6 种可选微缩进度条：基础条、阈值变色条、带目标基准线进度条、多段堆叠占比条、双向正负偏差条及单元格背景填充数据条，右侧配等宽对齐百分比。"
+    },
+    {
+      "id": "table-sticky-quad-search",
+      "name": "四向冻结表（锁表头 / 锁首列 / 按需锁合计 + 左上角搜索）",
+      "enName": "Quad-Sticky Grid with Corner In-Table Search",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "超多行、超多列的复杂财务/预算/进销存明细表：上下滚动锁住表头和合计行，左右滚动锁住首列名称，并且直接在表格左上角单元格内快速搜索过滤行！",
+      "specs": [
+        "层级防穿帮规范（CSS sticky z-index 阶梯）：左上角搜索格 z-index:5、左下角“合计”格 z-index:5、冻结表头 z-index:3、冻结底部合计行 z-index:4、冻结首列 z-index:2。",
+        "左上角表头单元格直接内置紧凑搜索框（支持实时过滤 + 一键清空 ×），不额外占一行工具栏空间。",
+        "底部合计行支持「按需锁定开关」，并且随左上角搜索结果实时重算当前匹配行的动态合计值。"
+      ],
+      "promptSnippet": "【表格样式：四向冻结与左上角表内搜索明细表（ID: table-sticky-quad-search）】支持纵向滚动冻结表头、横向滚动冻结首列、底部合计行按需 sticky 锁定（并带清晰顶阴影与层级 z-index 隔离）；左上角首列单元格内直接嵌入搜索输入框，实时过滤数据并动态重算底部合计行。"
     },
     {
       "id": "table-inline-click-edit",

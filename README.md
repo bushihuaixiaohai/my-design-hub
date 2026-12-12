@@ -5,7 +5,7 @@
 ## 在线直链（开启 GitHub Pages 后生效）
 
 * **在线可视化画廊（134 品牌风格）**：https://bushihuaixiaohai.github.io/my-design-hub/
-* **在线表单与结构组件图鉴（36 类交互组件：含 13 种表格与微型进度条、5 种 KPI 指标卡、5 种页面章节分隔）**：https://bushihuaixiaohai.github.io/my-design-hub/components.html
+* **在线表单与结构组件图鉴（37 类交互组件：含 14 种表格与四向冻结搜索表、5 种 KPI 指标卡、5 种页面章节分隔）**：https://bushihuaixiaohai.github.io/my-design-hub/components.html
 * **在线 BI 看板与数据分析汇报规范（17 类图表、多指标叠加热力图、色板、骨架与 IBCS 口径）**：https://bushihuaixiaohai.github.io/my-design-hub/bi-patterns.html
 * **机器可读风格总索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/index.json`
 * **机器可读组件规范索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json`
