@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/bi-patterns.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/bi-patterns.html",
-  "total": 16,
-  "generatedAt": "2026-12-12T18:12:58.328Z",
+  "total": 17,
+  "generatedAt": "2026-12-12T18:23:26.079Z",
   "palettes": {
     "categorical": [
       "#2563eb",
@@ -120,6 +120,20 @@
         "顶部或底部配简洁色阶图例（低 → 高），悬停或格内直接显示精确值。"
       ],
       "promptSnippet": "【BI 图表：矩阵热力图（ID: bi-chart-heatmap）】采用单色由浅入深顺序色阶呈现双维度交叉分布，格内直接标注数值且按背景明度自动反白文字，配套低-高色阶图例。"
+    },
+    {
+      "id": "bi-chart-heatmap-overlay",
+      "name": "多指标按需叠加型热力矩阵（高级）",
+      "enName": "Multi-Metric Overlay Matrix Heatmap",
+      "category": "charts",
+      "categoryZh": "图表选型图鉴",
+      "whenToUse": "当不同业务角色在同一个“大区 × 产线”矩阵里想参考的指标不同（如毛利率、销售额、同比、客单价、转化率），但全堆出来会炸版时，用“单主色 + 按需叠加副指标”优雅解决！",
+      "specs": [
+        "「着色主指标」永远单选（1 个主指标决定背景热力深浅），杜绝多色打架。",
+        "顶部提供「叠加参考指标」多选胶囊：默认仅展示 1 个主指标（或 1 主 + 1 副），用户按需勾选叠加，格内严格限制最多同时显示 3 个指标（主大字 + 副小号等宽字）。",
+        "点击或悬停任意单元格，展开完整全指标详情条（展示全部 5~6 个指标），兼顾简洁与完备。"
+      ],
+      "promptSnippet": "【BI 图表：多指标按需叠加型热力矩阵（ID: bi-chart-heatmap-overlay）】顶部提供“着色主指标（单选，唯一控制背景色阶）”+“按需叠加参考指标（多选胶囊，默认1~2个，格内上限3个）”，格内采用主指标大字+副指标小号紧凑排布，点击任意格展开全部 6 项指标详情。"
     },
     {
       "id": "bi-chart-quadrant",

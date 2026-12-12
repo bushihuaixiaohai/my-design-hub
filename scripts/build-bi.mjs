@@ -16,8 +16,8 @@ const OUT_BI_JSON = path.join(REPO_ROOT, 'bi-patterns.json');
 const OUT_BI_HTML = path.join(REPO_ROOT, 'bi-patterns.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部 BI 规范 (16)' },
-  { id: 'charts', label: '图表选型图鉴 (6)' },
+  { id: 'all', label: '全部 BI 规范 (17)' },
+  { id: 'charts', label: '图表选型图鉴 (7)' },
   { id: 'palettes', label: '数据配色与语义 (3)' },
   { id: 'layouts', label: '看板与报告骨架 (3)' },
   { id: 'storytelling', label: '结论与洞察排版 (2)' },
@@ -97,6 +97,20 @@ const PATTERNS = [
       '顶部或底部配简洁色阶图例（低 → 高），悬停或格内直接显示精确值。',
     ],
     promptSnippet: '【BI 图表：矩阵热力图（ID: bi-chart-heatmap）】采用单色由浅入深顺序色阶呈现双维度交叉分布，格内直接标注数值且按背景明度自动反白文字，配套低-高色阶图例。',
+  },
+  {
+    id: 'bi-chart-heatmap-overlay',
+    name: '多指标按需叠加型热力矩阵（高级）',
+    enName: 'Multi-Metric Overlay Matrix Heatmap',
+    category: 'charts',
+    categoryZh: '图表选型图鉴',
+    whenToUse: '当不同业务角色在同一个“大区 × 产线”矩阵里想参考的指标不同（如毛利率、销售额、同比、客单价、转化率），但全堆出来会炸版时，用“单主色 + 按需叠加副指标”优雅解决！',
+    specs: [
+      '「着色主指标」永远单选（1 个主指标决定背景热力深浅），杜绝多色打架。',
+      '顶部提供「叠加参考指标」多选胶囊：默认仅展示 1 个主指标（或 1 主 + 1 副），用户按需勾选叠加，格内严格限制最多同时显示 3 个指标（主大字 + 副小号等宽字）。',
+      '点击或悬停任意单元格，展开完整全指标详情条（展示全部 5~6 个指标），兼顾简洁与完备。',
+    ],
+    promptSnippet: '【BI 图表：多指标按需叠加型热力矩阵（ID: bi-chart-heatmap-overlay）】顶部提供“着色主指标（单选，唯一控制背景色阶）”+“按需叠加参考指标（多选胶囊，默认1~2个，格内上限3个）”，格内采用主指标大字+副指标小号紧凑排布，点击任意格展开全部 6 项指标详情。',
   },
   {
     id: 'bi-chart-quadrant',
@@ -501,8 +515,8 @@ const html = `<!DOCTYPE html>
 
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
-        <a class="nav-pill" href="./components.html">表单与组件图鉴 (35)</a>
-        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (16)</a>
+        <a class="nav-pill" href="./components.html">表单与组件图鉴 (36)</a>
+        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (17)</a>
       </nav>
 
       <div class="skin-wrap">
@@ -561,6 +575,9 @@ const ui = {
   biGrain: 'month',
   biCompare: true,
   biShowFormula: false,
+  hmPrimary: 'margin',
+  hmOverlays: ['rev'],
+  hmSelectedCell: '0-0',
 };
 
 let toastTimer = null;
@@ -775,6 +792,79 @@ function renderDemo(id) {
           <div style="display:grid;place-items:center;font-weight:600;color:var(--c-muted);">\${day}</div>
           \${vals.map(v => \`<div class="num" style="padding:8px 4px;border-radius:5px;font-weight:700;background:color-mix(in srgb,var(--c-primary) \${v}%,var(--c-surface-2));color:\${v>58?'var(--c-on-primary)':'var(--c-ink)'};">\${v}</div>\`).join('')}
         \`).join('')}
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-chart-heatmap-overlay') {
+    const metricsMeta = {
+      margin: { label: '毛利率', fmt: v => v + '%', norm: v => Math.min(95, Math.max(12, Math.round((v - 20) * 1.6))) },
+      rev:    { label: '销售额', fmt: v => '¥' + v + 'w', norm: v => Math.min(95, Math.max(12, Math.round(v / 2.2))) },
+      yoy:    { label: '同比',   fmt: v => (v >= 0 ? '+' : '') + v + '%', norm: v => Math.min(95, Math.max(12, Math.round((v + 15) * 1.9))) },
+      aov:    { label: '客单价', fmt: v => '¥' + v, norm: v => Math.min(95, Math.max(12, Math.round(v / 120))) },
+      conv:   { label: '转化率', fmt: v => v + '%', norm: v => Math.min(95, Math.max(12, Math.round(v * 9))) },
+    };
+    const cols = ['SaaS 订阅', '企业私有化', 'API 算力'];
+    const rows = [
+      { name: '华东', cells: [
+        { margin: 74, rev: 186, yoy: 26, aov: 9800, conv: 8.4 },
+        { margin: 52, rev: 124, yoy: 14, aov: 6200, conv: 5.1 },
+        { margin: 63, rev: 92,  yoy: 34, aov: 4100, conv: 7.2 },
+      ]},
+      { name: '华南', cells: [
+        { margin: 68, rev: 142, yoy: 18, aov: 8400, conv: 6.9 },
+        { margin: 41, rev: 88,  yoy: -6, aov: 5300, conv: 3.8 },
+        { margin: 59, rev: 76,  yoy: 22, aov: 3600, conv: 6.5 },
+      ]},
+      { name: '华北', cells: [
+        { margin: 61, rev: 118, yoy: 11, aov: 7900, conv: 5.8 },
+        { margin: 48, rev: 105, yoy: 8,  aov: 7100, conv: 4.9 },
+        { margin: 35, rev: 44,  yoy: -9, aov: 2900, conv: 3.1 },
+      ]},
+    ];
+    const pm = metricsMeta[ui.hmPrimary];
+    const [sr, sc] = ui.hmSelectedCell.split('-').map(Number);
+    const activeCell = rows[sr]?.cells[sc] || rows[0].cells[0];
+    const activeLabel = rows[sr]?.name + ' × ' + cols[sc];
+
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;">
+        <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+          <span style="color:var(--c-muted);font-weight:600;">着色主指标：</span>
+          \${['margin','rev','yoy'].map(k=>\`<button class="btn btn-xs \${ui.hmPrimary===k?'primary':''}" onclick="setHmPrimary('\${k}')">\${metricsMeta[k].label}</button>\`).join('')}
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+          <span style="color:var(--c-muted);font-weight:600;">叠加参考(≤2)：</span>
+          \${Object.keys(metricsMeta).filter(k=>k!==ui.hmPrimary).map(k=>{
+            const on = ui.hmOverlays.includes(k);
+            return \`<button class="btn btn-xs \${on?'picked':''}" onclick="toggleHmOverlay('\${k}')">\${on?'✓ ':'+ '}\${metricsMeta[k].label}</button>\`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:46px repeat(3,1fr);gap:5px;text-align:center;">
+        <div></div>\${cols.map(c=>\`<div style="font-size:11.5px;font-weight:600;color:var(--c-muted);padding-bottom:2px;">\${c}</div>\`).join('')}
+        \${rows.map((r, ri) => \`
+          <div style="display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--c-muted);">\${r.name}</div>
+          \${r.cells.map((c, ci) => {
+            const pct = pm.norm(c[ui.hmPrimary]);
+            const darkTxt = pct <= 56;
+            const fg = darkTxt ? 'var(--c-ink)' : 'var(--c-on-primary)';
+            const subFg = darkTxt ? 'var(--c-muted)' : 'rgba(255,255,255,0.85)';
+            const sel = ui.hmSelectedCell === (ri + '-' + ci);
+            return \`<div onclick="ui.hmSelectedCell='\${ri}-\${ci}';renderGrid()" style="padding:8px 6px;border-radius:7px;cursor:pointer;background:color-mix(in srgb,var(--c-primary) \${pct}%,var(--c-surface-2));color:\${fg};outline:\${sel?'2px solid var(--c-ink)':'none'};outline-offset:1px;">
+              <div class="num" style="font-size:14px;font-weight:700;">\${pm.fmt(c[ui.hmPrimary])}</div>
+              \${ui.hmOverlays.map(ok => \`<div class="num" style="font-size:10.5px;color:\${subFg};margin-top:2px;">\${metricsMeta[ok].label} \${metricsMeta[ok].fmt(c[ok])}</div>\`).join('')}
+            </div>\`;
+          }).join('')}
+        \`).join('')}
+      </div>
+
+      <div style="padding:8px 10px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);font-size:11.5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <strong>全指标详情（\${activeLabel}）：</strong>
+        <div class="num" style="display:flex;flex-wrap:wrap;gap:10px;color:var(--c-muted);">
+          \${Object.entries(metricsMeta).map(([k,m])=>\`<span>\${m.label} <strong style="color:var(--c-ink);">\${m.fmt(activeCell[k])}</strong></span>\`).join('')}
+        </div>
       </div>
     </div>\`;
   }
@@ -1007,6 +1097,24 @@ function renderDemo(id) {
       </tbody>
     </table>
   </div>\`;
+}
+
+function setHmPrimary(k) {
+  ui.hmPrimary = k;
+  ui.hmOverlays = ui.hmOverlays.filter(x => x !== k);
+  renderGrid();
+}
+function toggleHmOverlay(k) {
+  if (ui.hmOverlays.includes(k)) {
+    ui.hmOverlays = ui.hmOverlays.filter(x => x !== k);
+  } else {
+    if (ui.hmOverlays.length >= 2) {
+      showToast('为防热力格拥挤，最多叠加 2 个副指标（共 3 项）；其余点击格子看详情');
+      ui.hmOverlays.shift();
+    }
+    ui.hmOverlays.push(k);
+  }
+  renderGrid();
 }
 
 function renderCatBar() {

@@ -16,8 +16,8 @@ const OUT_COMP_JSON = path.join(REPO_ROOT, 'components.json');
 const OUT_COMP_HTML = path.join(REPO_ROOT, 'components.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部组件 (35)' },
-  { id: 'table', label: '表格展示方式 (12)' },
+  { id: 'all', label: '全部组件 (36)' },
+  { id: 'table', label: '表格展示方式 (13)' },
   { id: 'kpi', label: 'KPI 指标卡 (5)' },
   { id: 'section-divider', label: '页面章节分隔 (5)' },
   { id: 'hierarchy', label: '树状与层级结构' },
@@ -305,17 +305,33 @@ const COMPONENTS = [
   },
   {
     id: 'table-multi-header',
-    name: '多级复合表头报表',
-    enName: 'Multi-Level Grouped Header Table',
+    name: '多级复合表头报表（4 种设计风格）',
+    enName: 'Multi-Level Grouped Header Table (4 Styles)',
     category: 'table',
     tags: ['table'],
     categoryZh: '表格展示方式',
-    whenToUse: '对比多个时间周期或指标大类（如“Q3 实际：目标/完成/达成率” vs “Q4 预测：预算/环比”），用双层表头归类避免列名冗长重复。',
+    whenToUse: '对比多个时间周期或指标大类（如 Q3 实际 vs Q4 预测），现提供 4 种专业表头风格实时切换：经典财务网格、现代彩色下划线、浅色块间隙分组、IBCS/麦肯锡无竖线风。',
     specs: [
-      '采用两层表头（colspan / rowspan）：上层为大类分组标题居中对齐，下层为具体子指标列名。',
-      '大类之间使用清晰纵向分割线隔离，指标值按正负涨跌着色（绿升/红降或按业务约定）。',
+      '经典财务网格风：双层浅灰底 + 完整横纵细框线，严谨对账首选。',
+      '现代彩色下划线风：取消竖线，一级大类标题下方用不同主题色 2.5px 彩条区隔，现代 SaaS 最推荐。',
+      '浅色块间隙分组风：每个一级大类独立淡色背景块 + 列组间留白间隙，分类极其直观。',
+      'IBCS / 麦肯锡咨询风：纯白底 + 顶部粗线 + 无任何竖线，导出高管 PDF 报告最显专业。',
     ],
-    promptSnippet: '【表格样式：多级复合表头表格（ID: table-multi-header）】使用双层合并表头（colspan/rowspan）对指标大类进行分组归类，各指标大类间加纵向分隔线，数值列右对齐并带环比着色。',
+    promptSnippet: '【表格样式：多级复合表头表格（ID: table-multi-header）】支持双层合并表头（colspan/rowspan）对指标大类归类，可按需指定 4 种视觉风格之一（经典网格 / 现代彩色下划线 / 浅色块分组 / IBCS 咨询极简风）。',
+  },
+  {
+    id: 'table-micro-progress',
+    name: '表格内小型进度条（6 种微缩形态）',
+    enName: 'In-Cell Micro Progress Bars (6 Variants)',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '在紧凑表格行内直观看完成率、占比构成、时间进度对比或正负偏差（无需跳出表格，高度控制在 6px~22px 内不撑高行距）。',
+    specs: [
+      '包含 6 种实战形态：① 基础实心进度条、② 阈值自动变色条（低红/中黄/高绿）、③ 带目标/时间基准线进度条、④ 多段堆叠构成条、⑤ 双向正负偏差条（中间 0 轴左右生长）、⑥ Excel 单元格背景填充数据条。',
+      '配套右侧等宽数字（tabular-nums）右对齐，确保数值与图形双重可读。',
+    ],
+    promptSnippet: '【表格微件：表格内小型进度条（ID: table-micro-progress）】在紧凑行高内提供 6 种可选微缩进度条：基础条、阈值变色条、带目标基准线进度条、多段堆叠占比条、双向正负偏差条及单元格背景填充数据条，右侧配等宽对齐百分比。',
   },
   {
     id: 'table-inline-click-edit',
@@ -908,14 +924,14 @@ const html = `<!DOCTYPE html>
         <div class="brand-mark">UI</div>
         <div>
           <h1>表单与结构组件图鉴</h1>
-          <p>看图选组件 · 35 类企业表格 / KPI / 章节分隔 / 表单可交互样板 · 一键复制给线上 Agent</p>
+          <p>看图选组件 · 36 类企业表格 / KPI / 章节分隔 / 表单可交互样板 · 一键复制给线上 Agent</p>
         </div>
       </div>
 
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
-        <a class="nav-pill active" href="./components.html">表单与组件图鉴 (35)</a>
-        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (16)</a>
+        <a class="nav-pill active" href="./components.html">表单与组件图鉴 (36)</a>
+        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (17)</a>
       </nav>
 
       <div class="skin-wrap">
@@ -1019,6 +1035,7 @@ const ui = {
   secNavMode: 'anchor',
   secActiveTab: 'overview',
   secActiveAnchor: 'c1',
+  mhStyle: 'accent',
 };
 
 let toastTimer = null;
@@ -1074,7 +1091,12 @@ function copyAllCatalogUrl() {
 function copySingleComp(id) {
   const comp = COMPONENTS.find(c => c.id === id);
   const skin = SKINS.find(s => s.id === ui.skinId);
-  let txt = comp.promptSnippet + '\\n规范细节：\\n' + comp.specs.map((x, i) => \`\${i+1}. \${x}\`).join('\\n');
+  const mhLabels = { classic: '经典财务网格框线风', accent: '现代彩色下划线分组风', tinted: '浅色块间隙分组风', ibcs: 'IBCS/麦肯锡咨询无竖线风' };
+  let txt = comp.promptSnippet;
+  if (id === 'table-multi-header') {
+    txt += \`\\n当前选定表头视觉风格：\${mhLabels[ui.mhStyle]}（\${ui.mhStyle}）\`;
+  }
+  txt += '\\n规范细节：\\n' + comp.specs.map((x, i) => \`\${i+1}. \${x}\`).join('\\n');
   if (skin && skin.rawUrl) {
     txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
   }
@@ -1577,26 +1599,130 @@ function renderDemo(id) {
       ['企业私有化', '¥80w', '¥74w', '-7.5%', '¥95w', '+28.4%'],
       ['API 按量计费', '¥45w', '¥59w', '+31.1%', '¥68w', '+15.3%'],
     ];
+    const st = ui.mhStyle;
+    const isClassic = st === 'classic';
+    const isAccent = st === 'accent';
+    const isTinted = st === 'tinted';
+    const isIbcs = st === 'ibcs';
+
+    const g1Th = isClassic
+      ? 'text-align:center;border-right:1px solid var(--c-border);background:var(--c-surface-2);'
+      : isAccent
+      ? 'text-align:center;background:var(--c-surface);border-bottom:2.5px solid var(--c-primary);color:var(--c-primary);'
+      : isTinted
+      ? 'text-align:center;background:color-mix(in srgb,var(--c-primary) 13%,var(--c-surface));color:var(--c-primary);border-bottom:none;'
+      : 'text-align:center;background:var(--c-surface);border-top:2px solid var(--c-ink);border-bottom:1px solid var(--c-border);color:var(--c-ink);letter-spacing:0.05em;text-transform:uppercase;';
+
+    const g2Th = isClassic
+      ? 'text-align:center;background:var(--c-surface-2);'
+      : isAccent
+      ? 'text-align:center;background:var(--c-surface);border-bottom:2.5px solid var(--c-success);color:var(--c-success);'
+      : isTinted
+      ? 'text-align:center;background:color-mix(in srgb,var(--c-success) 13%,var(--c-surface));color:var(--c-success);border-bottom:none;'
+      : 'text-align:center;background:var(--c-surface);border-top:2px solid var(--c-ink);border-bottom:1px solid var(--c-border);color:var(--c-ink);letter-spacing:0.05em;text-transform:uppercase;';
+
+    const leftTh = isIbcs
+      ? 'vertical-align:middle;background:var(--c-surface);border-top:2px solid var(--c-ink);border-bottom:1.5px solid var(--c-ink);'
+      : isClassic
+      ? 'border-right:1px solid var(--c-border);vertical-align:middle;background:var(--c-surface-2);'
+      : 'vertical-align:middle;background:var(--c-surface);';
+
+    const subBg1 = isTinted ? 'background:color-mix(in srgb,var(--c-primary) 5%,var(--c-surface));' : (isIbcs || isAccent ? 'background:var(--c-surface);' : '');
+    const subBg2 = isTinted ? 'background:color-mix(in srgb,var(--c-success) 5%,var(--c-surface));' : (isIbcs || isAccent ? 'background:var(--c-surface);' : '');
+    const subBorderB = isIbcs ? 'border-bottom:1.5px solid var(--c-ink);' : '';
+    const vSplit = isClassic ? 'border-right:1px solid var(--c-border);' : (isTinted ? 'border-right:6px solid var(--c-surface);' : '');
+
     return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <div style="padding:8px 12px;background:var(--c-surface-2);border-bottom:1px solid var(--c-border);display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+        <span style="font-size:11.5px;color:var(--c-muted);font-weight:600;margin-right:4px;">切换表头风格：</span>
+        \${[['accent','现代彩色下划线'],['classic','经典财务网格'],['tinted','浅色块分组'],['ibcs','IBCS/麦肯锡风']].map(([k,l])=>\`<button class="btn btn-xs \${st===k?'primary':''}" onclick="ui.mhStyle='\${k}';renderGrid()">\${l}</button>\`).join('')}
+      </div>
       <table class="d-table">
         <thead>
           <tr>
-            <th rowspan="2" style="border-right:1px solid var(--c-border);vertical-align:middle;">业务产线</th>
-            <th colspan="3" style="text-align:center;border-right:1px solid var(--c-border);">Q3 实际业绩表现</th>
-            <th colspan="2" style="text-align:center;">Q4 经营预测</th>
+            <th rowspan="2" style="\${leftTh}">业务产线</th>
+            <th colspan="3" style="\${g1Th}\${vSplit}">Q3 实际业绩表现</th>
+            <th colspan="2" style="\${g2Th}">Q4 经营预测</th>
           </tr>
           <tr>
-            <th class="num">目标</th><th class="num">实际</th><th class="num" style="border-right:1px solid var(--c-border);">达成差</th>
-            <th class="num">预测额</th><th class="num">环比</th>
+            <th class="num" style="\${subBg1}\${subBorderB}">目标</th>
+            <th class="num" style="\${subBg1}\${subBorderB}">实际</th>
+            <th class="num" style="\${subBg1}\${subBorderB}\${vSplit}">达成差</th>
+            <th class="num" style="\${subBg2}\${subBorderB}">预测额</th>
+            <th class="num" style="\${subBg2}\${subBorderB}">环比</th>
           </tr>
         </thead>
         <tbody>
           \${rows.map(r => \`<tr>
-            <td style="font-weight:600;border-right:1px solid var(--c-border);">\${r[0]}</td>
-            <td class="num">\${r[1]}</td><td class="num" style="font-weight:600;">\${r[2]}</td>
-            <td class="num" style="border-right:1px solid var(--c-border);color:\${r[3].startsWith('+')?'var(--c-success)':'var(--c-danger)'};font-weight:600;">\${r[3]}</td>
-            <td class="num">\${r[4]}</td><td class="num" style="color:var(--c-success);font-weight:600;">\${r[5]}</td>
+            <td style="font-weight:600;\${isClassic?'border-right:1px solid var(--c-border);':''}">\${r[0]}</td>
+            <td class="num">\${r[1]}</td>
+            <td class="num" style="font-weight:600;">\${r[2]}</td>
+            <td class="num" style="\${vSplit}color:\${r[3].startsWith('+')?'var(--c-success)':'var(--c-danger)'};font-weight:600;">\${r[3]}</td>
+            <td class="num">\${r[4]}</td>
+            <td class="num" style="color:var(--c-success);font-weight:600;">\${r[5]}</td>
           </tr>\`).join('')}
+        </tbody>
+      </table>
+    </div>\`;
+  }
+
+  if (id === 'table-micro-progress') {
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <table class="d-table">
+        <thead><tr><th style="width:142px;">小型进度条形态</th><th>单元格内实景展示</th><th class="num" style="width:74px;">数值</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>① 基础实心条</strong></td>
+            <td><div style="height:7px;background:var(--c-surface-2);border-radius:99px;overflow:hidden;"><div style="width:84%;height:100%;background:var(--c-primary);border-radius:99px;"></div></div></td>
+            <td class="num" style="font-weight:600;">84.0%</td>
+          </tr>
+          <tr>
+            <td><strong>② 阈值变色条</strong></td>
+            <td><div style="height:7px;background:var(--c-surface-2);border-radius:99px;overflow:hidden;"><div style="width:38%;height:100%;background:var(--c-danger);border-radius:99px;"></div></div></td>
+            <td class="num" style="color:var(--c-danger);font-weight:700;">38.0%</td>
+          </tr>
+          <tr>
+            <td><strong>③ 带目标基准线</strong><div style="font-size:10.5px;color:var(--c-muted);">竖线 = 80% 时间进度</div></td>
+            <td>
+              <div style="position:relative;height:14px;display:flex;align-items:center;">
+                <div style="width:100%;height:7px;background:var(--c-surface-2);border-radius:99px;overflow:hidden;"><div style="width:72%;height:100%;background:var(--c-warning);border-radius:99px;"></div></div>
+                <div style="position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--c-ink);border-radius:1px;" title="目标线 80%"></div>
+              </div>
+            </td>
+            <td class="num" style="color:var(--c-warning);font-weight:700;">72/80%</td>
+          </tr>
+          <tr>
+            <td><strong>④ 多段堆叠构成</strong><div style="font-size:10.5px;color:var(--c-muted);">完52 / 进33 / 逾15</div></td>
+            <td>
+              <div style="display:flex;height:8px;border-radius:99px;overflow:hidden;gap:1px;">
+                <div style="width:52%;background:var(--c-success);"></div>
+                <div style="width:33%;background:var(--c-primary);"></div>
+                <div style="width:15%;background:var(--c-danger);"></div>
+              </div>
+            </td>
+            <td class="num">100%</td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 双向正负偏差</strong><div style="font-size:10.5px;color:var(--c-muted);">中间 0 轴左右生长</div></td>
+            <td>
+              <div style="display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;gap:0;height:14px;">
+                <div style="display:flex;justify-content:flex-end;"><div style="width:48%;height:7px;background:var(--c-danger);border-radius:3px 0 0 3px;"></div></div>
+                <div style="height:14px;background:var(--c-muted);"></div>
+                <div style="display:flex;justify-content:flex-start;"><div style="width:66%;height:7px;background:var(--c-success);border-radius:0 3px 3px 0;"></div></div>
+              </div>
+            </td>
+            <td class="num" style="font-size:11px;"><span style="color:var(--c-danger);">-18%</span>/<span style="color:var(--c-success);">+24%</span></td>
+          </tr>
+          <tr>
+            <td><strong>⑥ Excel 格底条</strong><div style="font-size:10.5px;color:var(--c-muted);">背景色直接按比例铺开</div></td>
+            <td colspan="2" style="padding:4px 10px;">
+              <div style="position:relative;padding:5px 10px;border-radius:5px;background:var(--c-canvas);overflow:hidden;display:flex;justify-content:space-between;font-size:12px;">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:78%;background:color-mix(in srgb,var(--c-primary) 18%,transparent);"></div>
+                <span style="position:relative;font-weight:600;">华东大区回款额</span>
+                <strong class="num" style="position:relative;color:var(--c-primary);">¥186.4 万 (78%)</strong>
+              </div>
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>\`;

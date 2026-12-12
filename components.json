@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/components.html",
-  "total": 35,
-  "generatedAt": "2026-12-12T18:12:58.268Z",
+  "total": 36,
+  "generatedAt": "2026-12-12T18:23:26.012Z",
   "references": [
     {
       "name": "GitHub Primer Forms",
@@ -324,19 +324,37 @@
     },
     {
       "id": "table-multi-header",
-      "name": "多级复合表头报表",
-      "enName": "Multi-Level Grouped Header Table",
+      "name": "多级复合表头报表（4 种设计风格）",
+      "enName": "Multi-Level Grouped Header Table (4 Styles)",
       "category": "table",
       "tags": [
         "table"
       ],
       "categoryZh": "表格展示方式",
-      "whenToUse": "对比多个时间周期或指标大类（如“Q3 实际：目标/完成/达成率” vs “Q4 预测：预算/环比”），用双层表头归类避免列名冗长重复。",
+      "whenToUse": "对比多个时间周期或指标大类（如 Q3 实际 vs Q4 预测），现提供 4 种专业表头风格实时切换：经典财务网格、现代彩色下划线、浅色块间隙分组、IBCS/麦肯锡无竖线风。",
       "specs": [
-        "采用两层表头（colspan / rowspan）：上层为大类分组标题居中对齐，下层为具体子指标列名。",
-        "大类之间使用清晰纵向分割线隔离，指标值按正负涨跌着色（绿升/红降或按业务约定）。"
+        "经典财务网格风：双层浅灰底 + 完整横纵细框线，严谨对账首选。",
+        "现代彩色下划线风：取消竖线，一级大类标题下方用不同主题色 2.5px 彩条区隔，现代 SaaS 最推荐。",
+        "浅色块间隙分组风：每个一级大类独立淡色背景块 + 列组间留白间隙，分类极其直观。",
+        "IBCS / 麦肯锡咨询风：纯白底 + 顶部粗线 + 无任何竖线，导出高管 PDF 报告最显专业。"
       ],
-      "promptSnippet": "【表格样式：多级复合表头表格（ID: table-multi-header）】使用双层合并表头（colspan/rowspan）对指标大类进行分组归类，各指标大类间加纵向分隔线，数值列右对齐并带环比着色。"
+      "promptSnippet": "【表格样式：多级复合表头表格（ID: table-multi-header）】支持双层合并表头（colspan/rowspan）对指标大类归类，可按需指定 4 种视觉风格之一（经典网格 / 现代彩色下划线 / 浅色块分组 / IBCS 咨询极简风）。"
+    },
+    {
+      "id": "table-micro-progress",
+      "name": "表格内小型进度条（6 种微缩形态）",
+      "enName": "In-Cell Micro Progress Bars (6 Variants)",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "在紧凑表格行内直观看完成率、占比构成、时间进度对比或正负偏差（无需跳出表格，高度控制在 6px~22px 内不撑高行距）。",
+      "specs": [
+        "包含 6 种实战形态：① 基础实心进度条、② 阈值自动变色条（低红/中黄/高绿）、③ 带目标/时间基准线进度条、④ 多段堆叠构成条、⑤ 双向正负偏差条（中间 0 轴左右生长）、⑥ Excel 单元格背景填充数据条。",
+        "配套右侧等宽数字（tabular-nums）右对齐，确保数值与图形双重可读。"
+      ],
+      "promptSnippet": "【表格微件：表格内小型进度条（ID: table-micro-progress）】在紧凑行高内提供 6 种可选微缩进度条：基础条、阈值变色条、带目标基准线进度条、多段堆叠占比条、双向正负偏差条及单元格背景填充数据条，右侧配等宽对齐百分比。"
     },
     {
       "id": "table-inline-click-edit",
