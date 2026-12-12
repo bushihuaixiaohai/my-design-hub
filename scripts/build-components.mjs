@@ -16,9 +16,10 @@ const OUT_COMP_JSON = path.join(REPO_ROOT, 'components.json');
 const OUT_COMP_HTML = path.join(REPO_ROOT, 'components.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部组件 (37)' },
+  { id: 'all', label: '全部组件 (40)' },
   { id: 'table', label: '表格展示方式 (14)' },
   { id: 'kpi', label: 'KPI 指标卡 (5)' },
+  { id: 'layout-nav', label: '页面宽度与导航 (4)' },
   { id: 'section-divider', label: '页面章节分隔 (5)' },
   { id: 'hierarchy', label: '树状与层级结构' },
   { id: 'detail-form', label: '明细表与复杂表单' },
@@ -335,18 +336,18 @@ const COMPONENTS = [
   },
   {
     id: 'table-sticky-quad-search',
-    name: '四向冻结表（锁表头 / 锁首列 / 按需锁合计 + 左上角搜索）',
-    enName: 'Quad-Sticky Grid with Corner In-Table Search',
+    name: '四向冻结表（锁表头 / 锁首列 / 锁末列小计 / 锁合计 + 左上角搜索）',
+    enName: '4-Edge Sticky Grid + Right Subtotal Lock + Corner Search',
     category: 'table',
     tags: ['table'],
     categoryZh: '表格展示方式',
-    whenToUse: '超多行、超多列的复杂财务/预算/进销存明细表：上下滚动锁住表头和合计行，左右滚动锁住首列名称，并且直接在表格左上角单元格内快速搜索过滤行！',
+    whenToUse: '超多行、超多列的复杂财务/预算/进销存明细表：上下滚动锁表头和底部合计行，左右滚动同时锁住最左侧名称列和最右侧「小计/净毛利」列，并在表格左上角单元格内直接搜索！',
     specs: [
-      '层级防穿帮规范（CSS sticky z-index 阶梯）：左上角搜索格 z-index:5、左下角“合计”格 z-index:5、冻结表头 z-index:3、冻结底部合计行 z-index:4、冻结首列 z-index:2。',
-      '左上角表头单元格直接内置紧凑搜索框（支持实时过滤 + 一键清空 ×），不额外占一行工具栏空间。',
-      '底部合计行支持「按需锁定开关」，并且随左上角搜索结果实时重算当前匹配行的动态合计值。',
+      '四边四角层级防穿帮规范（CSS sticky z-index 阶梯）：左上角搜索格 & 右上角小计头 z-index:5、左下角“合计”格 & 右下角总计格 z-index:6、底部合计行 z-index:4、冻结表头 z-index:3、冻结首列 & 冻结末列小计 z-index:2。',
+      '支持 4 个独立开关按需组合（锁表头 / 锁首列 / 锁末列小计 / 锁底部合计行），满足不同屏幕宽度需求。',
+      '左上角表头单元格直接内置紧凑搜索框，实时过滤行并自动重算锁定底部合计行。',
     ],
-    promptSnippet: '【表格样式：四向冻结与左上角表内搜索明细表（ID: table-sticky-quad-search）】支持纵向滚动冻结表头、横向滚动冻结首列、底部合计行按需 sticky 锁定（并带清晰顶阴影与层级 z-index 隔离）；左上角首列单元格内直接嵌入搜索输入框，实时过滤数据并动态重算底部合计行。',
+    promptSnippet: '【表格样式：四向冻结与左上角搜索明细表（ID: table-sticky-quad-search）】支持纵向冻结表头与按需冻结底部合计行，横向同时冻结最左侧名称列与最右侧“小计/总计”列（四角 z-index:5~6 防穿帮并配边界投影）；左上角首列单元格内置搜索输入框，实时过滤行并动态重算底部合计。',
   },
   {
     id: 'table-inline-click-edit',
@@ -552,13 +553,63 @@ const COMPONENTS = [
     name: '章节标签页 & 左侧目录锚点导航',
     enName: 'Chapter Tabs & Sticky TOC Anchor Rail',
     category: 'section-divider',
-    tags: ['section-divider'],
-    categoryZh: '页面章节分隔',
+    tags: ['section-divider', 'layout-nav'],
+    categoryZh: '页面章节分隔 · 导航',
     whenToUse: '信息量极大的详情页（如客户 360° 档案、系统设置中心、长文档）：用顶部 Tabs 隔离不同视图，或用左侧固定章节目录一键定位滚动。',
     specs: [
       '支持两种模式切换：① 顶部下划线章节 Tabs（带数据角标，切换互不干扰）；② 左侧固定章节大纲（当前阅读章节左侧高亮主色竖线，点击直达对应章节）。',
     ],
     promptSnippet: '【章节分隔：顶部章节 Tabs 与左侧目录锚点（ID: section-tabs-anchor）】提供带数量角标的顶部下划线章节标签页，以及左侧固定目录大纲（带主色左指示条标记当前章节，点击快速跳转定位）。',
+  },
+  // --- 3 New Page Container Width & Navigation Patterns ---
+  {
+    id: 'layout-page-width',
+    name: 'HTML 报告页面宽度与留白规范（4 种容器尺度）',
+    enName: 'Page Container Width & Margin Standards (4 Scales)',
+    category: 'layout-nav',
+    tags: ['layout-nav'],
+    categoryZh: '页面宽度与导航',
+    whenToUse: '做 HTML 数据报告或 BI 看板前先定好页面宽度：是要 100% 铺满屏幕、左右微留白、标准居中，还是像咨询报告一样居中大留白？直接一键选定发给 Agent。',
+    specs: [
+      '① 全屏铺满（full · width: 100%, padding: 0 16px）：适合大屏监控、超宽 15+ 列 ERP/BI 明细表。',
+      '② 宽屏微留白（wide · max-width: 1480px, padding: 0 24px）：现代 BI 经营看板与工作台黄金尺寸，大屏利用率高又不贴边。',
+      '③ 标准居中（standard · max-width: 1180px, margin: 0 auto）：常规多卡片分析页与 SaaS 详情页。',
+      '④ 居中大留白阅读流（reading · max-width: 880px, margin: 0 auto）：最适合麦肯锡式数据分析长报告、文字+图表复盘与导出 PDF，左右留出大幅高级感空白。',
+    ],
+    promptSnippet: '【页面容器宽度规范（ID: layout-page-width）】明确约定页面主容器的 max-width 与左右留白 padding（支持 full 100%全屏 / wide 1480px微留白 / standard 1180px标准居中 / reading 880px居中大留白报告流）。',
+  },
+  {
+    id: 'nav-sidebar-styles',
+    name: '侧边栏目录导航样式（4 种经典风格）',
+    enName: 'Sidebar Navigation & Report TOC Styles (4 Variants)',
+    category: 'layout-nav',
+    tags: ['layout-nav'],
+    categoryZh: '页面宽度与导航',
+    whenToUse: 'HTML 长报告或多模块 BI 系统的左侧/右侧目录导航：选一种清晰的侧栏风格，让读者随时知道自己在哪一章、并能一键跳章或折叠腾出视野。',
+    specs: [
+      '① 极简左竖线大纲（rail）：报告/文档目录首选，支持一级+二级缩进，当前章节用左侧 2px 主色竖线标出。',
+      '② 柔和胶囊高亮侧栏（pill）：Linear / Notion 现代风，选中项淡主色胶囊底 + 图标 + 条数角标。',
+      '③ 可折叠收起图标侧栏（collapsible）：点顶部按钮可从 220px 宽侧栏一键收起为 52px 窄图标条，为宽表格腾出最大空间。',
+      '④ 悬浮进度目录卡（floating）：独立圆角悬浮卡片，顶部带当前报告阅读进度条（如 42%），视觉轻盈。',
+    ],
+    promptSnippet: '【侧边栏目录导航规范（ID: nav-sidebar-styles）】固定粘性（position: sticky）目录侧栏，支持 4 种可选样式：极简左竖线大纲(rail) / 柔和胶囊高亮(pill) / 可折叠收起窄图标条(collapsible) / 悬浮带进度条目录卡(floating)。',
+  },
+  {
+    id: 'nav-inpage-tabs',
+    name: '页面内 Tab 导航样式（5 种经典风格）',
+    enName: 'In-Page Tab Navigation Styles (5 Variants)',
+    category: 'layout-nav',
+    tags: ['layout-nav'],
+    categoryZh: '页面宽度与导航',
+    whenToUse: '在同一页面内切换不同业务视角（如「经营概览 / 区域拆解 / 异常明细 / 口径说明」），不同层级用不同 Tab 形态，避免主次混淆。',
+    specs: [
+      '① 底部下划线 Tab（underline）：最清爽通用，适合页面顶层一级板块切换（可带数量角标）。',
+      '② 胶囊填充 Tab（pill）：圆润轻快，适合页面中层维度/子主题切换。',
+      '③ 分段控制槽 Tab（segmented）：浅灰凹槽 + 浮起高亮滑块，适合 2~4 个互斥视图（如按日/按周/按月或图表/表格切换）。',
+      '④ 卡片连接页签（card）：当前页签与下方内容卡片边框融为一体，适合多明细表或表单分块。',
+      '⑤ 左侧竖排 Tab（vertical）：适合 5~10 个较长中文标题的专题报告或系统配置。',
+    ],
+    promptSnippet: '【页面内 Tab 导航规范（ID: nav-inpage-tabs）】提供 5 种语义分明的页内 Tab 样式：底部下划线(underline) / 胶囊填充(pill) / 分段控制槽(segmented) / 卡片连接页签(card) / 左侧竖排页签(vertical)。',
   },
 ];
 
@@ -939,13 +990,13 @@ const html = `<!DOCTYPE html>
         <div class="brand-mark">UI</div>
         <div>
           <h1>表单与结构组件图鉴</h1>
-          <p>看图选组件 · 37 类企业表格 / KPI / 章节分隔 / 表单可交互样板 · 一键复制给线上 Agent</p>
+          <p>看图选组件 · 40 类企业表格 / KPI / 页面宽度与导航 / 表单可交互样板 · 一键复制给线上 Agent</p>
         </div>
       </div>
 
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
-        <a class="nav-pill active" href="./components.html">表单与组件图鉴 (37)</a>
+        <a class="nav-pill active" href="./components.html">表单与组件图鉴 (40)</a>
         <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (17)</a>
       </nav>
 
@@ -1053,8 +1104,15 @@ const ui = {
   mhStyle: 'accent',
   quadLockHeader: true,
   quadLockCol: true,
+  quadLockRight: true,
   quadLockTotal: true,
   quadSearch: '',
+  pageWidthMode: 'wide',
+  sideNavStyle: 'rail',
+  sideNavCollapsed: false,
+  sideNavActive: 'ch2',
+  tabStyle: 'underline',
+  tabActive: 't1',
 };
 
 let toastTimer = null;
@@ -1111,10 +1169,14 @@ function copySingleComp(id) {
   const comp = COMPONENTS.find(c => c.id === id);
   const skin = SKINS.find(s => s.id === ui.skinId);
   const mhLabels = { classic: '经典财务网格框线风', accent: '现代彩色下划线分组风', tinted: '浅色块间隙分组风', ibcs: 'IBCS/麦肯锡咨询无竖线风' };
+  const pwLabels = { full: '全屏铺满（width: 100%, padding: 0 16px）', wide: '宽屏微留白（max-width: 1480px, padding: 0 24px）', standard: '标准居中（max-width: 1180px, margin: 0 auto）', reading: '居中大留白阅读流（max-width: 880px, margin: 0 auto）' };
+  const snLabels = { rail: '极简左竖线大纲（rail）', pill: '柔和胶囊高亮侧栏（pill）', collapsible: '可折叠收起窄图标侧栏（collapsible）', floating: '悬浮带阅读进度目录卡（floating）' };
+  const tbLabels = { underline: '底部下划线 Tab（underline）', pill: '胶囊填充 Tab（pill）', segmented: '分段控制槽 Tab（segmented）', card: '卡片连接页签（card）', vertical: '左侧竖排 Tab（vertical）' };
   let txt = comp.promptSnippet;
-  if (id === 'table-multi-header') {
-    txt += \`\\n当前选定表头视觉风格：\${mhLabels[ui.mhStyle]}（\${ui.mhStyle}）\`;
-  }
+  if (id === 'table-multi-header') txt += \`\\n当前选定表头风格：\${mhLabels[ui.mhStyle]}（\${ui.mhStyle}）\`;
+  if (id === 'layout-page-width') txt += \`\\n当前选定页面容器宽度：\${pwLabels[ui.pageWidthMode]}\`;
+  if (id === 'nav-sidebar-styles') txt += \`\\n当前选定侧边栏导航风格：\${snLabels[ui.sideNavStyle]}\`;
+  if (id === 'nav-inpage-tabs') txt += \`\\n当前选定页内 Tab 风格：\${tbLabels[ui.tabStyle]}\`;
   txt += '\\n规范细节：\\n' + comp.specs.map((x, i) => \`\${i+1}. \${x}\`).join('\\n');
   if (skin && skin.rawUrl) {
     txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
@@ -1764,12 +1826,19 @@ function renderDemo(id) {
 
     const thSticky = ui.quadLockHeader ? 'position:sticky;top:0;z-index:3;' : '';
     const colSticky = ui.quadLockCol ? 'position:sticky;left:0;z-index:2;box-shadow:2px 0 6px rgba(0,0,0,0.06);' : '';
+    const rightSticky = ui.quadLockRight ? 'position:sticky;right:0;z-index:2;box-shadow:-2px 0 6px rgba(0,0,0,0.06);' : '';
     const tlCorner = (ui.quadLockHeader || ui.quadLockCol)
       ? \`position:sticky;\${ui.quadLockHeader?'top:0;':''}\${ui.quadLockCol?'left:0;':''}z-index:5;box-shadow:2px 0 6px rgba(0,0,0,0.08);\`
+      : '';
+    const trCorner = (ui.quadLockHeader || ui.quadLockRight)
+      ? \`position:sticky;\${ui.quadLockHeader?'top:0;':''}\${ui.quadLockRight?'right:0;':''}z-index:5;box-shadow:-2px 0 6px rgba(0,0,0,0.08);\`
       : '';
     const footSticky = ui.quadLockTotal ? 'position:sticky;bottom:0;z-index:4;box-shadow:0 -2px 6px rgba(0,0,0,0.07);' : '';
     const blCorner = (ui.quadLockTotal || ui.quadLockCol)
       ? \`position:sticky;\${ui.quadLockTotal?'bottom:0;':''}\${ui.quadLockCol?'left:0;':''}z-index:6;box-shadow:2px -2px 6px rgba(0,0,0,0.09);\`
+      : '';
+    const brCorner = (ui.quadLockTotal || ui.quadLockRight)
+      ? \`position:sticky;\${ui.quadLockTotal?'bottom:0;':''}\${ui.quadLockRight?'right:0;':''}z-index:6;box-shadow:-2px -2px 6px rgba(0,0,0,0.09);\`
       : '';
 
     return \`<div class="demo-box" style="padding:0;overflow:hidden;">
@@ -1777,13 +1846,14 @@ function renderDemo(id) {
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <button class="btn btn-xs \${ui.quadLockHeader?'picked':''}" onclick="ui.quadLockHeader=!ui.quadLockHeader;renderGrid()">\${ui.quadLockHeader?'✓ ':''}锁表头</button>
           <button class="btn btn-xs \${ui.quadLockCol?'picked':''}" onclick="ui.quadLockCol=!ui.quadLockCol;renderGrid()">\${ui.quadLockCol?'✓ ':''}锁首列</button>
-          <button class="btn btn-xs \${ui.quadLockTotal?'picked':''}" onclick="ui.quadLockTotal=!ui.quadLockTotal;renderGrid()">\${ui.quadLockTotal?'✓ ':''}按需锁合计行</button>
+          <button class="btn btn-xs \${ui.quadLockRight?'picked':''}" onclick="ui.quadLockRight=!ui.quadLockRight;renderGrid()">\${ui.quadLockRight?'✓ ':''}锁末列小计</button>
+          <button class="btn btn-xs \${ui.quadLockTotal?'picked':''}" onclick="ui.quadLockTotal=!ui.quadLockTotal;renderGrid()">\${ui.quadLockTotal?'✓ ':''}锁底部合计</button>
         </div>
-        <span style="color:var(--c-muted);">上下/左右滚动体验冻结 · 在左上角格内试搜“华东”</span>
+        <span style="color:var(--c-muted);">上下左右拖动 · 左上角试搜“华东”</span>
       </div>
 
       <div style="max-height:218px;overflow:auto;position:relative;">
-        <table class="d-table" style="min-width:680px;border-collapse:separate;border-spacing:0;">
+        <table class="d-table" style="min-width:740px;border-collapse:separate;border-spacing:0;">
           <thead>
             <tr>
               <th style="width:148px;min-width:148px;padding:5px 8px;background:var(--c-surface-2);border-bottom:1px solid var(--c-border);\${tlCorner}">
@@ -1797,7 +1867,7 @@ function renderDemo(id) {
               <th class="num" style="background:var(--c-surface-2);border-bottom:1px solid var(--c-border);\${thSticky}">Q3 营收(万)</th>
               <th class="num" style="background:var(--c-surface-2);border-bottom:1px solid var(--c-border);\${thSticky}">Q4 营收(万)</th>
               <th class="num" style="background:var(--c-surface-2);border-bottom:1px solid var(--c-border);\${thSticky}">总成本(万)</th>
-              <th class="num" style="background:var(--c-surface-2);border-bottom:1px solid var(--c-border);\${thSticky}">净毛利(万)</th>
+              <th class="num" style="width:104px;min-width:104px;background:color-mix(in srgb,var(--c-primary) 9%,var(--c-surface-2));color:var(--c-primary);border-bottom:1px solid var(--c-border);\${trCorner}">小计/毛利</th>
             </tr>
           </thead>
           <tbody>
@@ -1810,7 +1880,7 @@ function renderDemo(id) {
               <td class="num">¥\${r.q3}</td>
               <td class="num" style="font-weight:600;">¥\${r.q4}</td>
               <td class="num" style="color:var(--c-muted);">¥\${r.cost}</td>
-              <td class="num" style="color:var(--c-success);font-weight:700;">¥\${r.profit}</td>
+              <td class="num" style="background:var(--c-surface);color:var(--c-success);font-weight:700;\${rightSticky}">¥\${r.profit}</td>
             </tr>\`).join('')}
           </tbody>
           <tfoot>
@@ -1821,7 +1891,7 @@ function renderDemo(id) {
               <td class="num" style="background:color-mix(in srgb,var(--c-primary) 8%,var(--c-surface));border-top:2px solid var(--c-primary);\${footSticky}">¥\${sum('q3')}</td>
               <td class="num" style="background:color-mix(in srgb,var(--c-primary) 8%,var(--c-surface));border-top:2px solid var(--c-primary);\${footSticky}">¥\${sum('q4')}</td>
               <td class="num" style="background:color-mix(in srgb,var(--c-primary) 8%,var(--c-surface));border-top:2px solid var(--c-primary);\${footSticky}">¥\${sum('cost')}</td>
-              <td class="num" style="background:color-mix(in srgb,var(--c-primary) 11%,var(--c-surface));border-top:2px solid var(--c-primary);color:var(--c-primary);\${footSticky}">¥\${sum('profit')}</td>
+              <td class="num" style="background:color-mix(in srgb,var(--c-primary) 14%,var(--c-surface));border-top:2px solid var(--c-primary);color:var(--c-primary);\${brCorner}">¥\${sum('profit')}</td>
             </tr>
           </tfoot>
         </table>
@@ -2255,6 +2325,145 @@ function renderDemo(id) {
             \`).join('')}
           </div>
           <div style="padding:12px 2px 2px;font-size:12.5px;color:var(--c-muted);">当前激活章节视图：<strong>\${tabs.find(t=>t[0]===ui.secActiveTab)[1]}</strong>（不同业务板块彻底隔离，避免单页无限拉长）</div>
+        </div>
+      \`}
+    </div>\`;
+  }
+
+  // --- 3 New Page Container Width & Navigation Demos ---
+  if (id === 'layout-page-width') {
+    const modes = {
+      full:     { label: '全屏铺满 100%', css: 'width: 100%; padding: 0 16px;', barW: '97%', desc: '几乎无左右空白 · 适合监控大屏与 15+ 列超宽明细表' },
+      wide:     { label: '宽屏微留白',    css: 'max-width: 1480px; padding: 0 24px;', barW: '86%', desc: '左右略留呼吸边距 · BI 经营看板与工作台首选' },
+      standard: { label: '标准居中',      css: 'max-width: 1180px; margin: 0 auto;', barW: '70%', desc: '左右均衡留白 · 通用 SaaS 分析页与卡片列表' },
+      reading:  { label: '居中大留白报告', css: 'max-width: 880px; margin: 0 auto;', barW: '52%', desc: '左右留出大幅高级感空白 · 咨询级数据分析长报告 / PDF' },
+    };
+    const m = modes[ui.pageWidthMode];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        \${Object.entries(modes).map(([k,v])=>\`<button class="btn btn-xs \${ui.pageWidthMode===k?'primary':''}" onclick="ui.pageWidthMode='\${k}';renderGrid()">\${v.label}</button>\`).join('')}
+      </div>
+      <!-- Simulated browser viewport showing exact side margins -->
+      <div style="border:1px solid var(--c-border);border-radius:var(--r-btn);background:repeating-linear-gradient(45deg,var(--c-canvas),var(--c-canvas) 6px,var(--c-surface-2) 6px,var(--c-surface-2) 12px);padding:10px 6px;">
+        <div style="width:\${m.barW};margin:0 auto;background:var(--c-surface);border:1.5px solid var(--c-primary);border-radius:6px;padding:12px;transition:width .22s ease;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;">
+            <strong style="color:var(--c-primary);">内容主容器（\${m.label}）</strong>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--c-muted);">\${m.css}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <div style="height:26px;border-radius:4px;background:var(--c-surface-2);"></div>
+            <div style="height:26px;border-radius:4px;background:var(--c-surface-2);"></div>
+            <div style="height:26px;border-radius:4px;background:var(--c-surface-2);"></div>
+          </div>
+          <div style="height:36px;border-radius:4px;background:color-mix(in srgb,var(--c-primary) 10%,var(--c-surface));display:grid;place-items:center;font-size:11px;color:var(--c-muted);">\${m.desc}</div>
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'nav-sidebar-styles') {
+    const items = [
+      { id: 'ch1', icon: '◈', title: '01 执行摘要', sub: false, cnt: '' },
+      { id: 'ch2', icon: '▤', title: '02 经营趋势分析', sub: false, cnt: '4' },
+      { id: 'ch2a', icon: '·', title: '华东大区拆解', sub: true, cnt: '' },
+      { id: 'ch3', icon: '⊞', title: '03 异常明细账', sub: false, cnt: '12' },
+      { id: 'ch4', icon: '◎', title: '04 行动建议', sub: false, cnt: '' },
+    ];
+    const st = ui.sideNavStyle;
+    const isCol = st === 'collapsible' && ui.sideNavCollapsed;
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+        \${[['rail','极简左竖线大纲'],['pill','柔和胶囊侧栏'],['collapsible','可折叠收起图标条'],['floating','悬浮进度目录卡']].map(([k,l])=>\`<button class="btn btn-xs \${st===k?'primary':''}" onclick="ui.sideNavStyle='\${k}';renderGrid()">\${l}</button>\`).join('')}
+      </div>
+
+      <div style="display:grid;grid-template-columns:\${isCol?'56px':'190px'} 1fr;gap:12px;transition:grid-template-columns .2s;align-items:start;">
+        <!-- Sidebar Preview -->
+        <div style="background:\${st==='floating'?'var(--c-surface)':'var(--c-canvas)'};border:1px solid var(--c-border);border-radius:\${st==='floating'?'12px':'var(--r-btn)'};padding:\${st==='floating'?'10px':'8px'};box-shadow:\${st==='floating'?'0 6px 18px rgba(0,0,0,0.08)':'none'};">
+          \${st==='collapsible' ? \`
+            <div style="display:flex;justify-content:\${isCol?'center':'space-between'};align-items:center;padding:2px 4px 8px;border-bottom:1px solid var(--c-border);margin-bottom:6px;font-size:11px;font-weight:700;">
+              \${isCol?'':'<span>报告目录</span>'}
+              <button class="btn btn-xs" style="padding:2px 6px;" onclick="ui.sideNavCollapsed=!ui.sideNavCollapsed;renderGrid()">\${isCol?'»':'«'}</button>
+            </div>
+          \` : st==='floating' ? \`
+            <div style="margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--c-muted);margin-bottom:4px;"><span>阅读进度</span><strong style="color:var(--c-primary);">42%</strong></div>
+              <div style="height:4px;background:var(--c-surface-2);border-radius:99px;overflow:hidden;"><div style="width:42%;height:100%;background:var(--c-primary);"></div></div>
+            </div>
+          \` : ''}
+
+          <div style="display:flex;flex-direction:column;gap:2px;\${st==='rail'?'border-left:2px solid var(--c-border);':''}">
+            \${items.filter(it => !(isCol && it.sub)).map(it => {
+              const act = ui.sideNavActive === it.id;
+              if (st === 'rail') {
+                return \`<div onclick="ui.sideNavActive='\${it.id}';renderGrid()" style="padding:5px 8px 5px \${it.sub?20:10}px;font-size:12px;cursor:pointer;margin-left:-2px;border-left:2px solid \${act?'var(--c-primary)':'transparent'};color:\${act?'var(--c-primary)':'var(--c-muted)'};font-weight:\${act?700:500};">\${it.title}</div>\`;
+              }
+              return \`<div onclick="ui.sideNavActive='\${it.id}';renderGrid()" style="padding:6px 8px;padding-left:\${isCol?8:(it.sub?22:8)}px;border-radius:\${st==='pill'?'99px':'6px'};font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:\${isCol?'center':'space-between'};background:\${act?'color-mix(in srgb,var(--c-primary) 13%,var(--c-surface))':'transparent'};color:\${act?'var(--c-primary)':'var(--c-muted)'};font-weight:\${act?700:500};" title="\${it.title}">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span>\${it.icon}</span>\${isCol?'':\`<span>\${it.title}</span>\`}</span>
+                \${!isCol && it.cnt ? \`<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:var(--c-surface);color:var(--c-muted);">\${it.cnt}</span>\` : ''}
+              </div>\`;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Right Main Content Mock -->
+        <div style="padding:14px;border:1px solid var(--c-border);border-radius:var(--r-btn);background:var(--c-canvas);min-height:142px;">
+          <div style="font-size:11px;font-family:var(--font-mono);color:var(--c-primary);font-weight:700;">ACTIVE CHAPTER</div>
+          <strong style="font-size:14px;display:block;margin:4px 0 6px;">\${items.find(x=>x.id===ui.sideNavActive)?.title || ''}</strong>
+          <div style="font-size:12px;color:var(--c-muted);line-height:1.55;">右侧主内容区保持滚动阅读，左侧目录采用 <code>position: sticky</code> 固定跟随；切换上方 4 种风格按钮可直观对比不同侧栏质感。</div>
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'nav-inpage-tabs') {
+    const tabs = [
+      ['t1', '经营总览', ''],
+      ['t2', '大区拆解', '6'],
+      ['t3', '异常明细', '14'],
+      ['t4', '口径说明', ''],
+    ];
+    const st = ui.tabStyle;
+    const activeLbl = tabs.find(x => x[0] === ui.tabActive)?.[1] || '';
+
+    let navHtml = '';
+    if (st === 'underline') {
+      navHtml = \`<div style="display:flex;gap:18px;border-bottom:1px solid var(--c-border);">
+        \${tabs.map(([k,l,c])=>\`<div onclick="ui.tabActive='\${k}';renderGrid()" style="padding:8px 2px;font-size:13px;cursor:pointer;margin-bottom:-1px;border-bottom:2px solid \${ui.tabActive===k?'var(--c-primary)':'transparent'};color:\${ui.tabActive===k?'var(--c-primary)':'var(--c-muted)'};font-weight:\${ui.tabActive===k?700:500};display:inline-flex;align-items:center;gap:5px;">\${l}\${c?\`<span style="font-size:10.5px;padding:1px 6px;border-radius:99px;background:var(--c-surface-2);">\${c}</span>\`:''}</div>\`).join('')}
+      </div>\`;
+    } else if (st === 'pill') {
+      navHtml = \`<div style="display:flex;gap:6px;flex-wrap:wrap;">
+        \${tabs.map(([k,l,c])=>\`<button onclick="ui.tabActive='\${k}';renderGrid()" style="border:1px solid \${ui.tabActive===k?'var(--c-primary)':'var(--c-border)'};background:\${ui.tabActive===k?'var(--c-primary)':'var(--c-canvas)'};color:\${ui.tabActive===k?'var(--c-on-primary)':'var(--c-muted)'};padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;">\${l}\${c?' ('+c+')':''}</button>\`).join('')}
+      </div>\`;
+    } else if (st === 'segmented') {
+      navHtml = \`<div style="display:inline-flex;background:var(--c-surface-2);padding:3px;border-radius:var(--r-btn);border:1px solid var(--c-border);gap:2px;">
+        \${tabs.map(([k,l])=>\`<button onclick="ui.tabActive='\${k}';renderGrid()" style="border:none;padding:6px 14px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;background:\${ui.tabActive===k?'var(--c-surface)':'transparent'};color:\${ui.tabActive===k?'var(--c-ink)':'var(--c-muted)'};box-shadow:\${ui.tabActive===k?'0 1px 3px rgba(0,0,0,0.1)':'none'};">\${l}</button>\`).join('')}
+      </div>\`;
+    } else if (st === 'card') {
+      navHtml = \`<div style="display:flex;gap:4px;border-bottom:1px solid var(--c-border);">
+        \${tabs.map(([k,l,c])=>\`<div onclick="ui.tabActive='\${k}';renderGrid()" style="padding:7px 14px;font-size:12.5px;font-weight:\${ui.tabActive===k?700:500};cursor:pointer;border:1px solid \${ui.tabActive===k?'var(--c-border)':'transparent'};border-bottom:\${ui.tabActive===k?'1px solid var(--c-canvas)':'none'};border-radius:7px 7px 0 0;margin-bottom:-1px;background:\${ui.tabActive===k?'var(--c-canvas)':'transparent'};color:\${ui.tabActive===k?'var(--c-primary)':'var(--c-muted)'};">\${l}\${c?' · '+c:''}</div>\`).join('')}
+      </div>\`;
+    }
+
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        \${[['underline','① 下划线'],['pill','② 胶囊填充'],['segmented','③ 分段控制槽'],['card','④ 卡片连接'],['vertical','⑤ 左侧竖排']].map(([k,l])=>\`<button class="btn btn-xs \${st===k?'primary':''}" onclick="ui.tabStyle='\${k}';renderGrid()">\${l}</button>\`).join('')}
+      </div>
+
+      \${st === 'vertical' ? \`
+        <div style="display:grid;grid-template-columns:136px 1fr;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--c-border);padding-right:8px;">
+            \${tabs.map(([k,l,c])=>\`<div onclick="ui.tabActive='\${k}';renderGrid()" style="padding:7px 10px;border-radius:6px;font-size:12.5px;cursor:pointer;display:flex;justify-content:space-between;background:\${ui.tabActive===k?'color-mix(in srgb,var(--c-primary) 12%,var(--c-surface))':'transparent'};color:\${ui.tabActive===k?'var(--c-primary)':'var(--c-muted)'};font-weight:\${ui.tabActive===k?700:500};"><span>\${l}</span><span>\${c}</span></div>\`).join('')}
+          </div>
+          <div style="padding:12px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);font-size:12.5px;color:var(--c-muted);">
+            当前页签：<strong style="color:var(--c-ink);">\${activeLbl}</strong>（竖排 Tab 适合 6~10 个较长标题的专题分析或系统设置）
+          </div>
+        </div>
+      \` : \`
+        <div>
+          \${navHtml}
+          <div style="padding:12px 14px;background:var(--c-canvas);border:\${st==='card'?'1px solid var(--c-border);border-top:none;border-radius:0 0 8px 8px;':'1px solid var(--c-border);border-radius:var(--r-btn);margin-top:10px;'}font-size:12.5px;color:var(--c-muted);">
+            当前页签内容区：<strong style="color:var(--c-ink);">\${activeLbl}</strong>
+          </div>
         </div>
       \`}
     </div>\`;

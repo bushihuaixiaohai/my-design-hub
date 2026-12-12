@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/components.html",
-  "total": 37,
-  "generatedAt": "2026-12-12T18:33:48.221Z",
+  "total": 40,
+  "generatedAt": "2026-12-12T18:40:21.007Z",
   "references": [
     {
       "name": "GitHub Primer Forms",
@@ -358,20 +358,20 @@
     },
     {
       "id": "table-sticky-quad-search",
-      "name": "四向冻结表（锁表头 / 锁首列 / 按需锁合计 + 左上角搜索）",
-      "enName": "Quad-Sticky Grid with Corner In-Table Search",
+      "name": "四向冻结表（锁表头 / 锁首列 / 锁末列小计 / 锁合计 + 左上角搜索）",
+      "enName": "4-Edge Sticky Grid + Right Subtotal Lock + Corner Search",
       "category": "table",
       "tags": [
         "table"
       ],
       "categoryZh": "表格展示方式",
-      "whenToUse": "超多行、超多列的复杂财务/预算/进销存明细表：上下滚动锁住表头和合计行，左右滚动锁住首列名称，并且直接在表格左上角单元格内快速搜索过滤行！",
+      "whenToUse": "超多行、超多列的复杂财务/预算/进销存明细表：上下滚动锁表头和底部合计行，左右滚动同时锁住最左侧名称列和最右侧「小计/净毛利」列，并在表格左上角单元格内直接搜索！",
       "specs": [
-        "层级防穿帮规范（CSS sticky z-index 阶梯）：左上角搜索格 z-index:5、左下角“合计”格 z-index:5、冻结表头 z-index:3、冻结底部合计行 z-index:4、冻结首列 z-index:2。",
-        "左上角表头单元格直接内置紧凑搜索框（支持实时过滤 + 一键清空 ×），不额外占一行工具栏空间。",
-        "底部合计行支持「按需锁定开关」，并且随左上角搜索结果实时重算当前匹配行的动态合计值。"
+        "四边四角层级防穿帮规范（CSS sticky z-index 阶梯）：左上角搜索格 & 右上角小计头 z-index:5、左下角“合计”格 & 右下角总计格 z-index:6、底部合计行 z-index:4、冻结表头 z-index:3、冻结首列 & 冻结末列小计 z-index:2。",
+        "支持 4 个独立开关按需组合（锁表头 / 锁首列 / 锁末列小计 / 锁底部合计行），满足不同屏幕宽度需求。",
+        "左上角表头单元格直接内置紧凑搜索框，实时过滤行并自动重算锁定底部合计行。"
       ],
-      "promptSnippet": "【表格样式：四向冻结与左上角表内搜索明细表（ID: table-sticky-quad-search）】支持纵向滚动冻结表头、横向滚动冻结首列、底部合计行按需 sticky 锁定（并带清晰顶阴影与层级 z-index 隔离）；左上角首列单元格内直接嵌入搜索输入框，实时过滤数据并动态重算底部合计行。"
+      "promptSnippet": "【表格样式：四向冻结与左上角搜索明细表（ID: table-sticky-quad-search）】支持纵向冻结表头与按需冻结底部合计行，横向同时冻结最左侧名称列与最右侧“小计/总计”列（四角 z-index:5~6 防穿帮并配边界投影）；左上角首列单元格内置搜索输入框，实时过滤行并动态重算底部合计。"
     },
     {
       "id": "table-inline-click-edit",
@@ -604,14 +604,70 @@
       "enName": "Chapter Tabs & Sticky TOC Anchor Rail",
       "category": "section-divider",
       "tags": [
-        "section-divider"
+        "section-divider",
+        "layout-nav"
       ],
-      "categoryZh": "页面章节分隔",
+      "categoryZh": "页面章节分隔 · 导航",
       "whenToUse": "信息量极大的详情页（如客户 360° 档案、系统设置中心、长文档）：用顶部 Tabs 隔离不同视图，或用左侧固定章节目录一键定位滚动。",
       "specs": [
         "支持两种模式切换：① 顶部下划线章节 Tabs（带数据角标，切换互不干扰）；② 左侧固定章节大纲（当前阅读章节左侧高亮主色竖线，点击直达对应章节）。"
       ],
       "promptSnippet": "【章节分隔：顶部章节 Tabs 与左侧目录锚点（ID: section-tabs-anchor）】提供带数量角标的顶部下划线章节标签页，以及左侧固定目录大纲（带主色左指示条标记当前章节，点击快速跳转定位）。"
+    },
+    {
+      "id": "layout-page-width",
+      "name": "HTML 报告页面宽度与留白规范（4 种容器尺度）",
+      "enName": "Page Container Width & Margin Standards (4 Scales)",
+      "category": "layout-nav",
+      "tags": [
+        "layout-nav"
+      ],
+      "categoryZh": "页面宽度与导航",
+      "whenToUse": "做 HTML 数据报告或 BI 看板前先定好页面宽度：是要 100% 铺满屏幕、左右微留白、标准居中，还是像咨询报告一样居中大留白？直接一键选定发给 Agent。",
+      "specs": [
+        "① 全屏铺满（full · width: 100%, padding: 0 16px）：适合大屏监控、超宽 15+ 列 ERP/BI 明细表。",
+        "② 宽屏微留白（wide · max-width: 1480px, padding: 0 24px）：现代 BI 经营看板与工作台黄金尺寸，大屏利用率高又不贴边。",
+        "③ 标准居中（standard · max-width: 1180px, margin: 0 auto）：常规多卡片分析页与 SaaS 详情页。",
+        "④ 居中大留白阅读流（reading · max-width: 880px, margin: 0 auto）：最适合麦肯锡式数据分析长报告、文字+图表复盘与导出 PDF，左右留出大幅高级感空白。"
+      ],
+      "promptSnippet": "【页面容器宽度规范（ID: layout-page-width）】明确约定页面主容器的 max-width 与左右留白 padding（支持 full 100%全屏 / wide 1480px微留白 / standard 1180px标准居中 / reading 880px居中大留白报告流）。"
+    },
+    {
+      "id": "nav-sidebar-styles",
+      "name": "侧边栏目录导航样式（4 种经典风格）",
+      "enName": "Sidebar Navigation & Report TOC Styles (4 Variants)",
+      "category": "layout-nav",
+      "tags": [
+        "layout-nav"
+      ],
+      "categoryZh": "页面宽度与导航",
+      "whenToUse": "HTML 长报告或多模块 BI 系统的左侧/右侧目录导航：选一种清晰的侧栏风格，让读者随时知道自己在哪一章、并能一键跳章或折叠腾出视野。",
+      "specs": [
+        "① 极简左竖线大纲（rail）：报告/文档目录首选，支持一级+二级缩进，当前章节用左侧 2px 主色竖线标出。",
+        "② 柔和胶囊高亮侧栏（pill）：Linear / Notion 现代风，选中项淡主色胶囊底 + 图标 + 条数角标。",
+        "③ 可折叠收起图标侧栏（collapsible）：点顶部按钮可从 220px 宽侧栏一键收起为 52px 窄图标条，为宽表格腾出最大空间。",
+        "④ 悬浮进度目录卡（floating）：独立圆角悬浮卡片，顶部带当前报告阅读进度条（如 42%），视觉轻盈。"
+      ],
+      "promptSnippet": "【侧边栏目录导航规范（ID: nav-sidebar-styles）】固定粘性（position: sticky）目录侧栏，支持 4 种可选样式：极简左竖线大纲(rail) / 柔和胶囊高亮(pill) / 可折叠收起窄图标条(collapsible) / 悬浮带进度条目录卡(floating)。"
+    },
+    {
+      "id": "nav-inpage-tabs",
+      "name": "页面内 Tab 导航样式（5 种经典风格）",
+      "enName": "In-Page Tab Navigation Styles (5 Variants)",
+      "category": "layout-nav",
+      "tags": [
+        "layout-nav"
+      ],
+      "categoryZh": "页面宽度与导航",
+      "whenToUse": "在同一页面内切换不同业务视角（如「经营概览 / 区域拆解 / 异常明细 / 口径说明」），不同层级用不同 Tab 形态，避免主次混淆。",
+      "specs": [
+        "① 底部下划线 Tab（underline）：最清爽通用，适合页面顶层一级板块切换（可带数量角标）。",
+        "② 胶囊填充 Tab（pill）：圆润轻快，适合页面中层维度/子主题切换。",
+        "③ 分段控制槽 Tab（segmented）：浅灰凹槽 + 浮起高亮滑块，适合 2~4 个互斥视图（如按日/按周/按月或图表/表格切换）。",
+        "④ 卡片连接页签（card）：当前页签与下方内容卡片边框融为一体，适合多明细表或表单分块。",
+        "⑤ 左侧竖排 Tab（vertical）：适合 5~10 个较长中文标题的专题报告或系统配置。"
+      ],
+      "promptSnippet": "【页面内 Tab 导航规范（ID: nav-inpage-tabs）】提供 5 种语义分明的页内 Tab 样式：底部下划线(underline) / 胶囊填充(pill) / 分段控制槽(segmented) / 卡片连接页签(card) / 左侧竖排页签(vertical)。"
     }
   ]
 }
