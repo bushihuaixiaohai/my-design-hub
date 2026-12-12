@@ -16,7 +16,8 @@ const OUT_BI_JSON = path.join(REPO_ROOT, 'bi-patterns.json');
 const OUT_BI_HTML = path.join(REPO_ROOT, 'bi-patterns.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部 BI 规范 (28)' },
+  { id: 'all', label: '全部 BI 规范 (36)' },
+  { id: 'fonts', label: '字体搭配参考 (8)' },
   { id: 'charts', label: '图表选型图鉴 (7)' },
   { id: 'palettes', label: '数据配色与语义 (3)' },
   { id: 'layouts', label: '看板与报告骨架 (9)' },
@@ -417,6 +418,163 @@ const PATTERNS = [
     ],
     promptSnippet: '【BI 状态规范：完整数据异常态设计（ID: bi-data-states）】完整覆盖 4 种非理想状态：等高加载骨架屏(Skeleton)、带“重置筛选”按钮的友好空态(Empty)、T+1 延迟警告横幅(Stale Warning)以及无权限敏感字段脱敏(**** + 申请权限入口)。',
   },
+  // --- 8 Commercial-Free Bilingual Font Pairings (CJK + Latin + Numbers) ---
+  {
+    id: 'bi-font-inter',
+    name: '现代极简 BI 字体：Inter + 思源黑体 + JetBrains Mono',
+    enName: 'Inter + Noto Sans SC + JetBrains Mono (SIL OFL 免费商用)',
+    category: 'fonts',
+    categoryZh: '字体搭配参考',
+    whenToUse: '最稳妥的现代 BI 看板、SaaS 后台与通用数据报告默认首选（Linear / Vercel / Notion 同源），小字号清晰、等宽数字极其利落。',
+    fontSpec: {
+      display: "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+      body: "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+      num: "'JetBrains Mono', 'Inter', monospace",
+      license: 'SIL OFL 免费可商用',
+      cdn: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;600;700&display=swap',
+    },
+    specs: [
+      '西文与数字走 Inter，中文自动回退思源黑体（Noto Sans SC），编码与精确财务列走 JetBrains Mono。',
+      '推荐中文正文 14px / 行高 1.7，标题 20~32px / 字距 -0.02em。',
+    ],
+    promptSnippet: "【字体搭配：现代极简 BI 组合（ID: bi-font-inter）】引入 Google Fonts Inter + Noto Sans SC + JetBrains Mono；标题/正文 font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif；编号与精确数字用 'JetBrains Mono', monospace 并开启 tabular-nums。",
+  },
+  {
+    id: 'bi-font-ibm-plex',
+    name: '企业财务高密报表字体：IBM Plex Sans + 思源黑体 + IBM Plex Mono',
+    enName: 'IBM Plex Sans + Noto Sans SC + IBM Plex Mono (SIL OFL 免费商用)',
+    category: 'fonts',
+    categoryZh: '字体搭配参考',
+    whenToUse: '财务台账、高密度内部深度报告、ERP 与咨询级数据大表：IBM Carbon 官方字体，数字 0/O 与 1/l 辨识度极强，冷静克制。',
+    fontSpec: {
+      display: "'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', sans-serif",
+      body: "'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', sans-serif",
+      num: "'IBM Plex Mono', monospace",
+      license: 'SIL OFL 免费可商用',
+      cdn: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap',
+    },
+    specs: [
+      '工业级中立人文无衬线，特别耐看且适合长时间阅读密集数字表格。',
+      '搭配 IBM Plex Mono 处理财务对账单、公式与指标编码，整体质感非常统一。',
+    ],
+    promptSnippet: "【字体搭配：IBM 企业财务报表组合（ID: bi-font-ibm-plex）】引入 Google Fonts IBM Plex Sans + IBM Plex Mono + Noto Sans SC；正文用 'IBM Plex Sans', 'Noto Sans SC', sans-serif，数字与编码列用 'IBM Plex Mono', monospace。",
+  },
+  {
+    id: 'bi-font-serif-editorial',
+    name: '高管咨询 / 复盘衬线风：Newsreader + 思源宋体 + 思源黑体',
+    enName: 'Newsreader + Noto Serif SC (Title) + Inter + Noto Sans SC (Body)',
+    category: 'fonts',
+    categoryZh: '字体搭配参考',
+    whenToUse: '发给管理层的季度/年度复盘长报告、专题洞察、导出 PDF 的麦肯锡/经济学人质感报告：标题用优雅宋体立住权威，正文与表格用无衬线保持清晰。',
+    fontSpec: {
+      display: "'Newsreader', 'Noto Serif SC', Georgia, serif",
+      body: "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+      num: "'Inter', 'JetBrains Mono', sans-serif",
+      license: 'SIL OFL 免费可商用',
+      cdn: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:wght@600;700&family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap',
+    },
+    specs: [
+      '仅 H1/H2 章节标题与封面引言使用衬线体（Newsreader + 思源宋体），切忌把 12px 小表格字也设为宋体。',
+      '正文、表格与 KPI 仍保持 Inter + 思源黑体，兼顾高级杂志感与数据可读性。',
+    ],
+    promptSnippet: "【字体搭配：高管咨询衬线组合（ID: bi-font-serif-editorial）】封面与章节大标题使用衬线体 'Newsreader', 'Noto Serif SC', serif；正文、图表与表格使用无衬线 'Inter', 'Noto Sans SC', sans-serif。",
+  },
+  {
+    id: 'bi-font-din-condensed',
+    name: 'BI 监控大屏 / 大数字冲击风：Barlow Condensed（开源 DIN）+ 思源黑体',
+    enName: 'Barlow Condensed (KPI) + Inter + Noto Sans SC (SIL OFL 免费商用)',
+    category: 'fonts',
+    categoryZh: '字体搭配参考',
+    whenToUse: '大促指挥大屏、KPI 指标卡、演讲 Deck 超大数字页：类似经典 DIN 工业窄体，数字修长挺拔，同样宽度能塞下更大更震撼的亿级 GMV！',
+    fontSpec: {
+      display: "'Barlow Condensed', 'Noto Sans SC', sans-serif",
+      body: "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+      num: "'Barlow Condensed', sans-serif",
+      license: 'SIL OFL 免费可商用',
+      cdn: 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap',
+    },
+    specs: [
+      'KPI 核心大数字（36~56px）专配 Barlow Condensed（weight 700/800），视觉张力与大屏工业感最强。',
+      '表格与说明文字回落 Inter + 思源黑体，保证中文清晰易读。',
+    ],
+    promptSnippet: "【字体搭配：BI 大屏高冲击窄体数字（ID: bi-font-din-condensed）】KPI 核心大数字与英文主标题使用 'Barlow Condensed', sans-serif（weight 700, 紧凑字距）；中文与正文表格使用 'Inter', 'Noto Sans SC', sans-serif。",
+  },
+  {
+    id: 'bi-font-space-tech',
+    name: '前沿 AI / 科技几何风：Space Grotesk + Plus Jakarta + 思源黑体',
+    enName: 'Space Grotesk + Plus Jakarta Sans + Noto Sans SC (SIL OFL 免费商用)',
+    category: 'fonts',
+    categoryZh: '字体搭配参考',
+    whenToUse: 'AI 产品数据报告、创新业务发布会、演讲 Deck 网页：英文字母与数字带有独特几何切削感，一眼看出前沿科技气质。',
+    fontSpec: {
+      display: "'Space Grotesk', 'Noto Sans SC', sans-serif",
+      body: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+      num: "'Space Grotesk', 'JetBrains Mono', monospace",
+      license: 'SIL OFL 免费可商用',
+      cdn: 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap',
+    },
+    specs: [
+      '标题与 KPI 数字用 Space Grotesk，自带现代几何锐度；正文用更柔和的 Plus Jakarta Sans + 思源黑体平衡阅读体验。',
+    ],
+    promptSnippet: "【字体搭配：前沿 AI 几何科技组合（ID: bi-font-space-tech）】标题与大数字用 'Space Grotesk', 'Noto Sans SC', sans-serif；正文用 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif。",
+  },
+  {
+    id: 'bi-font-jakarta-friendly',
+    name: '亲和现代商业风：Plus Jakarta Sans + 思源黑体 + DM Mono',
+    enName: 'Plus Jakarta Sans + Noto Sans SC + DM Mono (SIL OFL 免费商用)',
+    category: 'fonts',
+    categoryZh: '字体搭配参考',
+    whenToUse: '跨部门周报、市场增长分析、HR/运营日常看板：比 Inter 更柔和圆润，不冰冷、亲和力强。',
+    fontSpec: {
+      display: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+      body: "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+      num: "'DM Mono', monospace",
+      license: 'SIL OFL 免费可商用',
+      cdn: 'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap',
+    },
+    specs: [
+      '几何微圆角骨架，在浅色卡片和温暖配色（如 Claude / Notion / Airbnb 皮肤）下尤为出彩。',
+    ],
+    promptSnippet: "【字体搭配：亲和现代商业组合（ID: bi-font-jakarta-friendly）】标题与正文使用 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif；辅助数字与标签使用 'DM Mono', monospace。",
+  },
+  {
+    id: 'bi-font-xiaowei-editorial',
+    name: '温润人文书卷风：站酷小薇体 + 思源黑体',
+    enName: 'ZCOOL XiaoWei (Title) + Noto Sans SC (Body) (免费可商用)',
+    category: 'fonts',
+    categoryZh: '字体搭配参考',
+    whenToUse: '品牌年度回顾、客户成功故事、文化总结或温和极简风格 HTML 报告：中文标题自带精致小衬线笔锋，告别千篇一律的纯黑体。',
+    fontSpec: {
+      display: "'ZCOOL XiaoWei', 'Noto Serif SC', serif",
+      body: "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+      num: "'DM Mono', 'Inter', monospace",
+      license: '免费可商用',
+      cdn: 'https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=ZCOOL+XiaoWei&display=swap',
+    },
+    specs: [
+      '站酷小薇体仅用于 22px 以上的中文大标题与金句引言，笔画细腻优雅；数据表格与正文依然保持思源黑体。',
+    ],
+    promptSnippet: "【字体搭配：温润人文中文标题组合（ID: bi-font-xiaowei-editorial）】中文封面与大章标题（≥22px）使用 'ZCOOL XiaoWei', 'Noto Serif SC', serif；正文与数据表格使用 'Inter', 'Noto Sans SC', sans-serif。",
+  },
+  {
+    id: 'bi-font-mono-engineer',
+    name: '极客技术 / 运维审计风：JetBrains Mono + 思源黑体',
+    enName: 'JetBrains Mono + Noto Sans SC (SIL OFL 免费商用)',
+    category: 'fonts',
+    categoryZh: '字体搭配参考',
+    whenToUse: '研发效能看板、SLA 稳定性报告、系统架构复盘与审计账单（PlanetScale / 终端风格），极致冷静理性、字符严格对齐。',
+    fontSpec: {
+      display: "'JetBrains Mono', 'Noto Sans SC', monospace",
+      body: "'JetBrains Mono', 'Noto Sans SC', monospace",
+      num: "'JetBrains Mono', monospace",
+      license: 'SIL OFL 免费可商用',
+      cdn: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap',
+    },
+    specs: [
+      '英文、数字、版本号与时间戳全部等宽对齐，配合细线框与低饱和度深/浅灰画布极具工程专业感。',
+    ],
+    promptSnippet: "【字体搭配：极客工程等宽组合（ID: bi-font-mono-engineer）】全局英文与数字使用 'JetBrains Mono', monospace，中文配 'Noto Sans SC', sans-serif，呈现冷静精准的工程与审计气质。",
+  },
 ];
 
 // Load 134 brand skins from index.json
@@ -478,7 +636,7 @@ const html = `<!DOCTYPE html>
 <title>BI 看板与数据分析汇报规范 — My Design Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:wght@600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
 <style>
   :root {
     --c-canvas: #f6f7f9;
@@ -665,7 +823,7 @@ const html = `<!DOCTYPE html>
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
         <a class="nav-pill" href="./components.html">表单与组件图鉴 (45)</a>
-        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (28)</a>
+        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (36)</a>
         <a class="nav-pill" href="./effects.html">视觉与动效词典 (72)</a>
       </nav>
 
@@ -686,8 +844,14 @@ const html = `<!DOCTYPE html>
     </div>
 
     <div class="controls-bar">
-      <input id="searchInput" class="search-input" type="text" placeholder="搜索 BI 规范（如 瀑布图、子弹图、漏斗、热力图、色板、F型、摘要、IBCS）..." oninput="renderGrid()" />
+      <input id="searchInput" class="search-input" type="text" placeholder="搜索 BI 规范（如 字体、思源、瀑布图、子弹图、热力图、色板、F型、摘要）..." oninput="renderGrid()" />
       <div class="cat-bar" id="catBar"></div>
+    </div>
+
+    <div id="fontPlaygroundBar" style="display:none;margin-bottom:16px;padding:12px 16px;border-radius:var(--r-card);background:var(--c-surface);border:1px solid var(--c-border);align-items:center;gap:10px;flex-wrap:wrap;">
+      <strong style="font-size:12.5px;">实时试字预览：</strong>
+      <input id="fontSampleInput" class="search-input" style="max-width:460px;height:34px;" value="2026 Q4 华东区经营分析复盘报告" oninput="ui.fontSample=this.value;renderGrid();const el=document.getElementById('fontSampleInput');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}" placeholder="输入你自己的报告标题，实时对比下方 8 套字体效果..." />
+      <span style="font-size:12px;color:var(--c-muted);">全部 8 套均为免费可商用开源字体（点击卡片可复制 CDN 与 CSS）</span>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -735,6 +899,7 @@ const ui = {
   cmpBench: 'budget',
   dataState: 'skeleton',
   typoGood: true,
+  fontSample: '2026 Q4 华东区经营分析复盘报告',
 };
 
 let toastTimer = null;
@@ -798,6 +963,9 @@ function copySingle(id) {
   let txt = p.promptSnippet;
   if (id === 'bi-layout-dense-report') txt += \`\\n当前选定章节尺度：\${denseMap[ui.denseScale]}\`;
   if (id === 'bi-layout-pitch-deck') txt += \`\\n当前选定演讲翻页方式：\${deckMap[ui.deckNav]}\`;
+  if (p.fontSpec) {
+    txt += \`\\nGoogle Fonts CDN：<link href="\${p.fontSpec.cdn}" rel="stylesheet" />\\n标题 font-family: \${p.fontSpec.display}\\n正文 font-family: \${p.fontSpec.body}\\n数字/代码 font-family: \${p.fontSpec.num}\`;
+  }
   txt += '\\n执行要点：\\n' + p.specs.map((s,i) => \`\${i+1}. \${s}\`).join('\\n');
   txt += \`\\n涨跌色系约定：\${ui.polarity==='green-up'?'绿涨红跌（正向绿 / 负向红）':'红涨绿跌（正向红 / 负向绿）'}\`;
   if (skin && skin.rawUrl) {
@@ -842,6 +1010,30 @@ function copyBundlePrompt() {
 
 function renderDemo(id) {
   const pos = posColor(), neg = negColor();
+  const patObj = PATTERNS.find(x => x.id === id);
+
+  // --- 8 Live Bilingual Font Pairing Specimens ---
+  if (patObj && patObj.fontSpec) {
+    const f = patObj.fontSpec;
+    const sampleTitle = ui.fontSample.trim() || '2026 Q4 华东区经营分析复盘报告';
+    const isDin = id === 'bi-font-din-condensed';
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill">\${f.license}</span>
+        <button class="btn btn-xs" onclick="copyText('<link href=\\&quot;\${f.cdn}\\&quot; rel=\\&quot;stylesheet\\&quot; />','已复制 Google Fonts 引入链接')">复制 CDN Link</button>
+      </div>
+      <div style="padding:12px 14px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);display:flex;flex-direction:column;gap:8px;">
+        <div style="font-family:\${f.display};font-size:\${isDin?'26px':'21px'};font-weight:700;line-height:1.25;letter-spacing:-0.01em;color:var(--c-ink);">\${sampleTitle}</div>
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:\${f.num};font-size:\${isDin?'34px':'24px'};font-weight:700;font-variant-numeric:tabular-nums;color:var(--c-primary);letter-spacing:\${isDin?'0.01em':'-0.02em'};">¥ 1,284,590.40</span>
+          <span style="font-family:\${f.num};font-size:13px;font-weight:700;color:\${pos};">↑ +24.6% YoY</span>
+          <span style="font-family:\${f.num};font-size:11.5px;color:var(--c-muted);">SKU-2026-0819</span>
+        </div>
+        <div style="font-family:\${f.body};font-size:13px;line-height:1.7;color:var(--c-muted);">正文样例：本季度华东大区净营收超目标 12.0%，企业版续费率提升至 94.2%。中西文与等宽数字对齐自然清晰。</div>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--c-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="\${f.display}">Display: \${f.display}</div>
+    </div>\`;
+  }
 
   if (id === 'bi-chart-waterfall') {
     // 6 bars: Start 100, +42, +18, -14, -6, End 140 (scale: 160 -> 110px height)
@@ -1669,6 +1861,8 @@ function renderCatBar() {
 
 function renderGrid() {
   const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const fpBar = document.getElementById('fontPlaygroundBar');
+  if (fpBar) fpBar.style.display = (ui.cat === 'fonts' || q.includes('字') || q.includes('font')) ? 'flex' : 'none';
   const list = PATTERNS.filter(p => {
     if (ui.cat !== 'all' && p.category !== ui.cat) return false;
     if (q && !(p.id + ' ' + p.name + ' ' + p.enName + ' ' + p.whenToUse + ' ' + p.specs.join(' ')).toLowerCase().includes(q)) return false;

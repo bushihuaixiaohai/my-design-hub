@@ -1212,7 +1212,7 @@ const html = `<!DOCTYPE html>
           表单与组件图鉴 <span class="view-count">45</span>
         </a>
         <a class="view-btn" href="./bi-patterns.html" style="text-decoration:none;">
-          BI 与汇报规范 <span class="view-count">28</span>
+          BI 与汇报规范 <span class="view-count">36</span>
         </a>
         <a class="view-btn" href="./effects.html" style="text-decoration:none;">
           视觉与动效词典 <span class="view-count">72</span>

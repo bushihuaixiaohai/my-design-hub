@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/bi-patterns.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/bi-patterns.html",
-  "total": 28,
-  "generatedAt": "2026-12-12T19:28:37.075Z",
+  "total": 36,
+  "generatedAt": "2026-12-12T19:37:56.832Z",
   "palettes": {
     "categorical": [
       "#2563eb",
@@ -431,6 +431,162 @@
         "④ 权限脱敏态（Masked）：无权查看的敏感列（如毛利/薪资）统一显示 \"****\" 并提供「申请查看权限」入口。"
       ],
       "promptSnippet": "【BI 状态规范：完整数据异常态设计（ID: bi-data-states）】完整覆盖 4 种非理想状态：等高加载骨架屏(Skeleton)、带“重置筛选”按钮的友好空态(Empty)、T+1 延迟警告横幅(Stale Warning)以及无权限敏感字段脱敏(**** + 申请权限入口)。"
+    },
+    {
+      "id": "bi-font-inter",
+      "name": "现代极简 BI 字体：Inter + 思源黑体 + JetBrains Mono",
+      "enName": "Inter + Noto Sans SC + JetBrains Mono (SIL OFL 免费商用)",
+      "category": "fonts",
+      "categoryZh": "字体搭配参考",
+      "whenToUse": "最稳妥的现代 BI 看板、SaaS 后台与通用数据报告默认首选（Linear / Vercel / Notion 同源），小字号清晰、等宽数字极其利落。",
+      "fontSpec": {
+        "display": "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+        "body": "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+        "num": "'JetBrains Mono', 'Inter', monospace",
+        "license": "SIL OFL 免费可商用",
+        "cdn": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      },
+      "specs": [
+        "西文与数字走 Inter，中文自动回退思源黑体（Noto Sans SC），编码与精确财务列走 JetBrains Mono。",
+        "推荐中文正文 14px / 行高 1.7，标题 20~32px / 字距 -0.02em。"
+      ],
+      "promptSnippet": "【字体搭配：现代极简 BI 组合（ID: bi-font-inter）】引入 Google Fonts Inter + Noto Sans SC + JetBrains Mono；标题/正文 font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif；编号与精确数字用 'JetBrains Mono', monospace 并开启 tabular-nums。"
+    },
+    {
+      "id": "bi-font-ibm-plex",
+      "name": "企业财务高密报表字体：IBM Plex Sans + 思源黑体 + IBM Plex Mono",
+      "enName": "IBM Plex Sans + Noto Sans SC + IBM Plex Mono (SIL OFL 免费商用)",
+      "category": "fonts",
+      "categoryZh": "字体搭配参考",
+      "whenToUse": "财务台账、高密度内部深度报告、ERP 与咨询级数据大表：IBM Carbon 官方字体，数字 0/O 与 1/l 辨识度极强，冷静克制。",
+      "fontSpec": {
+        "display": "'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', sans-serif",
+        "body": "'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', sans-serif",
+        "num": "'IBM Plex Mono', monospace",
+        "license": "SIL OFL 免费可商用",
+        "cdn": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      },
+      "specs": [
+        "工业级中立人文无衬线，特别耐看且适合长时间阅读密集数字表格。",
+        "搭配 IBM Plex Mono 处理财务对账单、公式与指标编码，整体质感非常统一。"
+      ],
+      "promptSnippet": "【字体搭配：IBM 企业财务报表组合（ID: bi-font-ibm-plex）】引入 Google Fonts IBM Plex Sans + IBM Plex Mono + Noto Sans SC；正文用 'IBM Plex Sans', 'Noto Sans SC', sans-serif，数字与编码列用 'IBM Plex Mono', monospace。"
+    },
+    {
+      "id": "bi-font-serif-editorial",
+      "name": "高管咨询 / 复盘衬线风：Newsreader + 思源宋体 + 思源黑体",
+      "enName": "Newsreader + Noto Serif SC (Title) + Inter + Noto Sans SC (Body)",
+      "category": "fonts",
+      "categoryZh": "字体搭配参考",
+      "whenToUse": "发给管理层的季度/年度复盘长报告、专题洞察、导出 PDF 的麦肯锡/经济学人质感报告：标题用优雅宋体立住权威，正文与表格用无衬线保持清晰。",
+      "fontSpec": {
+        "display": "'Newsreader', 'Noto Serif SC', Georgia, serif",
+        "body": "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+        "num": "'Inter', 'JetBrains Mono', sans-serif",
+        "license": "SIL OFL 免费可商用",
+        "cdn": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:wght@600;700&family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@600;700&display=swap"
+      },
+      "specs": [
+        "仅 H1/H2 章节标题与封面引言使用衬线体（Newsreader + 思源宋体），切忌把 12px 小表格字也设为宋体。",
+        "正文、表格与 KPI 仍保持 Inter + 思源黑体，兼顾高级杂志感与数据可读性。"
+      ],
+      "promptSnippet": "【字体搭配：高管咨询衬线组合（ID: bi-font-serif-editorial）】封面与章节大标题使用衬线体 'Newsreader', 'Noto Serif SC', serif；正文、图表与表格使用无衬线 'Inter', 'Noto Sans SC', sans-serif。"
+    },
+    {
+      "id": "bi-font-din-condensed",
+      "name": "BI 监控大屏 / 大数字冲击风：Barlow Condensed（开源 DIN）+ 思源黑体",
+      "enName": "Barlow Condensed (KPI) + Inter + Noto Sans SC (SIL OFL 免费商用)",
+      "category": "fonts",
+      "categoryZh": "字体搭配参考",
+      "whenToUse": "大促指挥大屏、KPI 指标卡、演讲 Deck 超大数字页：类似经典 DIN 工业窄体，数字修长挺拔，同样宽度能塞下更大更震撼的亿级 GMV！",
+      "fontSpec": {
+        "display": "'Barlow Condensed', 'Noto Sans SC', sans-serif",
+        "body": "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+        "num": "'Barlow Condensed', sans-serif",
+        "license": "SIL OFL 免费可商用",
+        "cdn": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      },
+      "specs": [
+        "KPI 核心大数字（36~56px）专配 Barlow Condensed（weight 700/800），视觉张力与大屏工业感最强。",
+        "表格与说明文字回落 Inter + 思源黑体，保证中文清晰易读。"
+      ],
+      "promptSnippet": "【字体搭配：BI 大屏高冲击窄体数字（ID: bi-font-din-condensed）】KPI 核心大数字与英文主标题使用 'Barlow Condensed', sans-serif（weight 700, 紧凑字距）；中文与正文表格使用 'Inter', 'Noto Sans SC', sans-serif。"
+    },
+    {
+      "id": "bi-font-space-tech",
+      "name": "前沿 AI / 科技几何风：Space Grotesk + Plus Jakarta + 思源黑体",
+      "enName": "Space Grotesk + Plus Jakarta Sans + Noto Sans SC (SIL OFL 免费商用)",
+      "category": "fonts",
+      "categoryZh": "字体搭配参考",
+      "whenToUse": "AI 产品数据报告、创新业务发布会、演讲 Deck 网页：英文字母与数字带有独特几何切削感，一眼看出前沿科技气质。",
+      "fontSpec": {
+        "display": "'Space Grotesk', 'Noto Sans SC', sans-serif",
+        "body": "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+        "num": "'Space Grotesk', 'JetBrains Mono', monospace",
+        "license": "SIL OFL 免费可商用",
+        "cdn": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      },
+      "specs": [
+        "标题与 KPI 数字用 Space Grotesk，自带现代几何锐度；正文用更柔和的 Plus Jakarta Sans + 思源黑体平衡阅读体验。"
+      ],
+      "promptSnippet": "【字体搭配：前沿 AI 几何科技组合（ID: bi-font-space-tech）】标题与大数字用 'Space Grotesk', 'Noto Sans SC', sans-serif；正文用 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif。"
+    },
+    {
+      "id": "bi-font-jakarta-friendly",
+      "name": "亲和现代商业风：Plus Jakarta Sans + 思源黑体 + DM Mono",
+      "enName": "Plus Jakarta Sans + Noto Sans SC + DM Mono (SIL OFL 免费商用)",
+      "category": "fonts",
+      "categoryZh": "字体搭配参考",
+      "whenToUse": "跨部门周报、市场增长分析、HR/运营日常看板：比 Inter 更柔和圆润，不冰冷、亲和力强。",
+      "fontSpec": {
+        "display": "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+        "body": "'Plus Jakarta Sans', 'Noto Sans SC', sans-serif",
+        "num": "'DM Mono', monospace",
+        "license": "SIL OFL 免费可商用",
+        "cdn": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      },
+      "specs": [
+        "几何微圆角骨架，在浅色卡片和温暖配色（如 Claude / Notion / Airbnb 皮肤）下尤为出彩。"
+      ],
+      "promptSnippet": "【字体搭配：亲和现代商业组合（ID: bi-font-jakarta-friendly）】标题与正文使用 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif；辅助数字与标签使用 'DM Mono', monospace。"
+    },
+    {
+      "id": "bi-font-xiaowei-editorial",
+      "name": "温润人文书卷风：站酷小薇体 + 思源黑体",
+      "enName": "ZCOOL XiaoWei (Title) + Noto Sans SC (Body) (免费可商用)",
+      "category": "fonts",
+      "categoryZh": "字体搭配参考",
+      "whenToUse": "品牌年度回顾、客户成功故事、文化总结或温和极简风格 HTML 报告：中文标题自带精致小衬线笔锋，告别千篇一律的纯黑体。",
+      "fontSpec": {
+        "display": "'ZCOOL XiaoWei', 'Noto Serif SC', serif",
+        "body": "'Inter', 'Noto Sans SC', 'PingFang SC', sans-serif",
+        "num": "'DM Mono', 'Inter', monospace",
+        "license": "免费可商用",
+        "cdn": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=ZCOOL+XiaoWei&display=swap"
+      },
+      "specs": [
+        "站酷小薇体仅用于 22px 以上的中文大标题与金句引言，笔画细腻优雅；数据表格与正文依然保持思源黑体。"
+      ],
+      "promptSnippet": "【字体搭配：温润人文中文标题组合（ID: bi-font-xiaowei-editorial）】中文封面与大章标题（≥22px）使用 'ZCOOL XiaoWei', 'Noto Serif SC', serif；正文与数据表格使用 'Inter', 'Noto Sans SC', sans-serif。"
+    },
+    {
+      "id": "bi-font-mono-engineer",
+      "name": "极客技术 / 运维审计风：JetBrains Mono + 思源黑体",
+      "enName": "JetBrains Mono + Noto Sans SC (SIL OFL 免费商用)",
+      "category": "fonts",
+      "categoryZh": "字体搭配参考",
+      "whenToUse": "研发效能看板、SLA 稳定性报告、系统架构复盘与审计账单（PlanetScale / 终端风格），极致冷静理性、字符严格对齐。",
+      "fontSpec": {
+        "display": "'JetBrains Mono', 'Noto Sans SC', monospace",
+        "body": "'JetBrains Mono', 'Noto Sans SC', monospace",
+        "num": "'JetBrains Mono', monospace",
+        "license": "SIL OFL 免费可商用",
+        "cdn": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      },
+      "specs": [
+        "英文、数字、版本号与时间戳全部等宽对齐，配合细线框与低饱和度深/浅灰画布极具工程专业感。"
+      ],
+      "promptSnippet": "【字体搭配：极客工程等宽组合（ID: bi-font-mono-engineer）】全局英文与数字使用 'JetBrains Mono', monospace，中文配 'Noto Sans SC', sans-serif，呈现冷静精准的工程与审计气质。"
     }
   ]
 }
