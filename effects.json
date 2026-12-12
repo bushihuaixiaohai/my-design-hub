@@ -1,0 +1,692 @@
+{
+  "repo": "bushihuaixiaohai/my-design-hub",
+  "branch": "main",
+  "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/effects.json",
+  "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/effects.html",
+  "total": 72,
+  "generatedAt": "2026-12-12T19:10:00.767Z",
+  "categories": [
+    {
+      "id": "all",
+      "label": "全部效果 (72)"
+    },
+    {
+      "id": "style",
+      "label": "1. 视觉风格 (10)"
+    },
+    {
+      "id": "light",
+      "label": "2. 光影与纹理 (10)"
+    },
+    {
+      "id": "motion",
+      "label": "3. 动画 (12)"
+    },
+    {
+      "id": "mouse",
+      "label": "4. 鼠标交互 (10)"
+    },
+    {
+      "id": "scroll",
+      "label": "5. 滚动 (10)"
+    },
+    {
+      "id": "type",
+      "label": "6. 字体排印 (10)"
+    },
+    {
+      "id": "layout",
+      "label": "7. 布局 (10)"
+    }
+  ],
+  "effects": [
+    {
+      "id": "fx-bento-grid",
+      "name": "便当网格",
+      "en": "Bento Grid",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "苹果风格大小错落的圆角模块化卡片网格",
+      "tech": "CSS Grid, asymmetric col/row spans, 16px+ radius"
+    },
+    {
+      "id": "fx-glassmorphism",
+      "name": "玻璃拟态",
+      "en": "Glassmorphism",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "半透明背景 + 高斯模糊 + 1px 亮边模拟磨砂玻璃",
+      "tech": "backdrop-filter: blur(16px), rgba surface, hairline top highlight"
+    },
+    {
+      "id": "fx-neumorphism",
+      "name": "新拟物化",
+      "en": "Neumorphism",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "同色底面搭配左上亮影与右下暗影的柔和浮雕质感",
+      "tech": "Dual soft shadows (-6px -6px light, +6px +6px dark) on low-contrast base"
+    },
+    {
+      "id": "fx-claymorphism",
+      "name": "黏土拟态",
+      "en": "Claymorphism",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "超大圆角 + 双重内阴影 + 柔和外阴影打造的蓬松 3D 黏土感",
+      "tech": "border-radius: 28px, inset top highlight + inset bottom shade + soft drop shadow"
+    },
+    {
+      "id": "fx-neobrutalism",
+      "name": "新粗野主义",
+      "en": "Neo-Brutalism",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "高饱和撞色 + 粗黑实线边框 + 无模糊硬偏移阴影",
+      "tech": "3px solid #000 border, box-shadow: 5px 5px 0 #000, zero blur, bold typography"
+    },
+    {
+      "id": "fx-mesh-gradient",
+      "name": "网格渐变",
+      "en": "Mesh Gradient",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "多个色彩锚点有机融合形成的柔和弥散背景",
+      "tech": "Layered multi-point radial-gradient blobs blended smoothly"
+    },
+    {
+      "id": "fx-aurora-gradient",
+      "name": "极光渐变",
+      "en": "Aurora Gradient",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "如北极光般缓慢流动呼吸的青/紫/绿大面积发光色带",
+      "tech": "Animated blurred conic/radial light ribbons on deep dark canvas"
+    },
+    {
+      "id": "fx-film-grain",
+      "name": "胶片颗粒",
+      "en": "Film Grain",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "在渐变或背景上叠加细微随机噪点，营造复古电影胶片质感",
+      "tech": "SVG feTurbulence fractalNoise overlay with low opacity & mix-blend-mode"
+    },
+    {
+      "id": "fx-halftone",
+      "name": "半调",
+      "en": "Halftone",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "用规则排列的网点疏密模拟印刷明暗的复古波普质感",
+      "tech": "radial-gradient dot matrix pattern with size/contrast modulation"
+    },
+    {
+      "id": "fx-duotone",
+      "name": "双色调",
+      "en": "Duotone",
+      "cat": "style",
+      "catZh": "视觉风格",
+      "brief": "将画面高光与暗部强行映射到两种对比鲜明的主题色",
+      "tech": "Grayscale contrast map + mix-blend-mode multiply/screen dual color overlay"
+    },
+    {
+      "id": "fx-glow",
+      "name": "发光效果",
+      "en": "Glow Effect",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "元素边缘向外柔和散发彩色霓虹光晕，突出核心焦点",
+      "tech": "Multi-layered colored box-shadow / drop-shadow bloom"
+    },
+    {
+      "id": "fx-inner-shadow",
+      "name": "内阴影",
+      "en": "Inner Shadow",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "阴影投射在容器内部，制造按压凹陷或嵌入式纵深感",
+      "tech": "box-shadow: inset 0 4px 12px rgba(0,0,0,0.45)"
+    },
+    {
+      "id": "fx-layered-shadow",
+      "name": "多层阴影",
+      "en": "Layered Shadow",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "叠加 4~6 层由小到大逐级扩散的阴影，模拟真实物理衰减",
+      "tech": "Stacked multi-step box-shadow (1px, 4px, 12px, 28px blur progression)"
+    },
+    {
+      "id": "fx-ambient-shadow",
+      "name": "环境阴影",
+      "en": "Ambient Shadow",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "超大模糊半径、极低不透明度的染色漫反射柔和阴影",
+      "tech": "Colored blurred pseudo-element beneath card (filter: blur(22px))"
+    },
+    {
+      "id": "fx-backdrop-blur",
+      "name": "背景模糊",
+      "en": "Backdrop Blur",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "仅对元素背后透出的内容做实时高斯模糊，保持前景文字锐利",
+      "tech": "backdrop-filter: blur(12px) saturate(160%)"
+    },
+    {
+      "id": "fx-spotlight",
+      "name": "聚光灯效果",
+      "en": "Spotlight Effect",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "光标化作手电筒，移动时实时照亮卡片表面与微弱边框（移入体验）",
+      "tech": "CSS radial-gradient centered at mouse --x/--y coordinates"
+    },
+    {
+      "id": "fx-gradient-border",
+      "name": "渐变边框",
+      "en": "Gradient Border",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "卡片或按钮外缘呈现流动彩色渐变细边，科技感极强",
+      "tech": "Conic/linear gradient wrapper with 1.5px padding or border-box mask"
+    },
+    {
+      "id": "fx-specular-highlight",
+      "name": "高光",
+      "en": "Specular Highlight",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "如玻璃或金属表面划过的锐利斜向反光扫光带",
+      "tech": "Skewed linear-gradient sheen sweeping across surface on hover/loop"
+    },
+    {
+      "id": "fx-chromatic-aberration",
+      "name": "色差",
+      "en": "Chromatic Aberration",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "模仿镜头光学色散，红/青通道轻微错位产生赛博视觉张力",
+      "tech": "Offset red (#ff2a5f) and cyan (#00f0ff) text-shadow / drop-shadow channels"
+    },
+    {
+      "id": "fx-liquid-glass",
+      "name": "液态玻璃",
+      "en": "Liquid Glass",
+      "cat": "light",
+      "catZh": "光影与纹理",
+      "brief": "通透折射玻璃球/胶囊，带高对比边缘反光、内折射与流动感",
+      "tech": "Backdrop blur + bright inner rim highlight + curved specular reflection"
+    },
+    {
+      "id": "fx-stagger",
+      "name": "交错动画",
+      "en": "Stagger Animation",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "列表或卡片按固定时间间隔（如 60ms）依次入场，形成波浪节奏",
+      "tech": "Sequential animation-delay: calc(var(--i) * 70ms)"
+    },
+    {
+      "id": "fx-spring",
+      "name": "弹簧动画",
+      "en": "Spring Physics",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "基于真实弹簧阻尼物理曲线，带有生动回弹与自然惯性",
+      "tech": "Spring cubic-bezier(0.34, 1.56, 0.64, 1) or spring physics solver"
+    },
+    {
+      "id": "fx-easing",
+      "name": "缓动",
+      "en": "Easing Curves",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "对比机械匀速（Linear）与自然先快后慢缓动（Ease-Out Expo）的质感差距",
+      "tech": "cubic-bezier(0.16, 1, 0.3, 1) vs linear"
+    },
+    {
+      "id": "fx-fade-in",
+      "name": "淡入",
+      "en": "Fade In",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "透明度从 0 平滑过渡至 1 的克制显形效果",
+      "tech": "opacity: 0 -> 1 with smooth ease-out"
+    },
+    {
+      "id": "fx-slide-in",
+      "name": "滑入",
+      "en": "Slide In",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "元素从方向边缘（下/左/右）伴随淡入平稳滑入到位",
+      "tech": "transform: translateY(20px) -> 0 + opacity: 0 -> 1"
+    },
+    {
+      "id": "fx-scale-anim",
+      "name": "缩放动画",
+      "en": "Scale Animation",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "弹窗、徽章或按钮从小到大弹性展开的聚焦动效",
+      "tech": "transform: scale(0.72) -> 1 + opacity"
+    },
+    {
+      "id": "fx-morphing",
+      "name": "变形",
+      "en": "Morphing",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "几何轮廓在不同形状（圆/方/有机液滴）之间无缝连续变形",
+      "tech": "Animated border-radius 8-value organic morph or SVG path interpolation"
+    },
+    {
+      "id": "fx-shared-element",
+      "name": "共享元素转场",
+      "en": "Shared Element Transition",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "点击缩略卡时，元素本身平滑放大演变为详情视图，保持空间连续性",
+      "tech": "View Transitions API or matched-geometry FLIP expansion"
+    },
+    {
+      "id": "fx-flip",
+      "name": "FLIP 动画",
+      "en": "FLIP Layout Animation",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "列表排序或网格重排时，每个元素从旧位置平滑飞到新位置（点按钮体验）",
+      "tech": "First-Last-Invert-Play getBoundingClientRect() transform delta"
+    },
+    {
+      "id": "fx-overshoot",
+      "name": "过冲",
+      "en": "Overshoot",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "运动故意略微冲过终点线后再回落到位，增强弹性活力",
+      "tech": "Keyframe 0% -> 70% (114%) -> 100% (100%)"
+    },
+    {
+      "id": "fx-hitstop",
+      "name": "顿帧",
+      "en": "Hitstop / Freeze Frame",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "撞击瞬间刻意停顿 80~140ms + 微震，赋予动作沉重打击感",
+      "tech": "Impact pause frame + micro screen-shake before follow-through"
+    },
+    {
+      "id": "fx-impact-frame",
+      "name": "冲击帧",
+      "en": "Impact Frame",
+      "cat": "motion",
+      "catZh": "动画",
+      "brief": "爆发瞬间插入 1~2 帧高反差黑白/反色放射闪烁，拉满视觉冲击力",
+      "tech": "Brief high-contrast inverted flash frame + radial burst lines on peak"
+    },
+    {
+      "id": "fx-magnetic-button",
+      "name": "磁性按钮",
+      "en": "Magnetic Button",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "光标靠近时按钮像带磁力般轻微向指针方向吸附偏移（移入体验）",
+      "tech": "Mouse offset vector * attraction factor applied to transform: translate()"
+    },
+    {
+      "id": "fx-3d-tilt",
+      "name": "3D 倾斜",
+      "en": "3D Perspective Tilt",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "随鼠标在卡片上的位置实时计算 X/Y 轴透视倾斜与反光（移入体验）",
+      "tech": "perspective(600px) rotateX() rotateY() + dynamic glare overlay"
+    },
+    {
+      "id": "fx-hover-reveal",
+      "name": "悬停显现",
+      "en": "Hover Reveal",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "默认只看干净封面，鼠标悬停时优雅滑出隐藏的操作按钮与详情",
+      "tech": "Overlay translateY(100%) -> 0 & opacity 0 -> 1 on :hover"
+    },
+    {
+      "id": "fx-hover-lift",
+      "name": "悬停浮起",
+      "en": "Hover Lift",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "悬停时卡片轻微上浮 6px 并加深扩散投影，反馈清晰可点击",
+      "tech": "transform: translateY(-6px) + elevated box-shadow transition"
+    },
+    {
+      "id": "fx-cursor-trail",
+      "name": "光标轨迹",
+      "en": "Cursor Trail",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "鼠标移动时身后留下一串逐级缩小并淡出的柔和光点拖尾（移入体验）",
+      "tech": "Interpolated trailing nodes following pointer with staggered decay"
+    },
+    {
+      "id": "fx-custom-cursor",
+      "name": "自定义光标",
+      "en": "Custom Cursor",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "区域内隐藏系统箭头，换为带反色或磁吸放大态的定制圆环指针（移入体验）",
+      "tech": "cursor: none + floating ring synced to mouse coords with hover state scale"
+    },
+    {
+      "id": "fx-image-magnifier",
+      "name": "图像放大镜",
+      "en": "Image Magnifier Loupe",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "鼠标悬停处出现圆形放大镜，2.5× 局部放大细节（移入体验）",
+      "tech": "Circular loupe lens mapping cursor ratio to zoomed background-position"
+    },
+    {
+      "id": "fx-ripple",
+      "name": "涟漪效果",
+      "en": "Click Ripple",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "点击任意位置从落点向外扩散水波涟漪，Material 经典触控反馈（点击体验）",
+      "tech": "Dynamic circle span spawned at click (x,y) scaling 0 -> 4 with fade"
+    },
+    {
+      "id": "fx-particle-trail",
+      "name": "粒子拖尾",
+      "en": "Particle Trail",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "光标划过时持续迸发四散飘落并渐隐的彩色微粒（移入体验）",
+      "tech": "Pointer-spawned lightweight DOM/Canvas particles with velocity & gravity"
+    },
+    {
+      "id": "fx-cursor-gradient",
+      "name": "跟随光标的渐变",
+      "en": "Cursor-Following Gradient",
+      "cat": "mouse",
+      "catZh": "鼠标交互",
+      "brief": "整片背景的多彩光晕随鼠标平滑游走，营造动态交互氛围（移入体验）",
+      "tech": "Live radial-gradient CSS variables --mx/--my updated on pointermove"
+    },
+    {
+      "id": "fx-parallax",
+      "name": "视差滚动",
+      "en": "Parallax Scroll",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "背景、中景、前景以不同速度随滚动移动，创造立体景深（框内滚动体验）",
+      "tech": "Layer translateY(scrollTop * speedFactor) with distinct depth multipliers"
+    },
+    {
+      "id": "fx-scroll-reveal",
+      "name": "滚动显现",
+      "en": "Scroll Reveal",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "内容块进入视口时触发淡入上移入场动画（框内向下滚体验）",
+      "tech": "IntersectionObserver toggling .visible class on viewport entry"
+    },
+    {
+      "id": "fx-scroll-snap",
+      "name": "滚动吸附",
+      "en": "Scroll Snap",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "滚动松手后自动精准对齐吸附到每一页/每一张卡片边界（框内滚体验）",
+      "tech": "scroll-snap-type: y mandatory + scroll-snap-align: start"
+    },
+    {
+      "id": "fx-scroll-driven",
+      "name": "滚动驱动动画",
+      "en": "Scroll-Driven Animation",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "旋转、缩放、位移进度直接与滚动条位置 1:1 绑定，回滚即倒放（框内滚体验）",
+      "tech": "Scroll progress ratio (0..1) directly driving transform/rotate/scale"
+    },
+    {
+      "id": "fx-sticky-scroll",
+      "name": "粘性滚动",
+      "en": "Sticky Scroll",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "标题或导航滚到顶部后自动吸顶固定，直到离开所属章节（框内滚体验）",
+      "tech": "position: sticky; top: 0 inside scrolling container"
+    },
+    {
+      "id": "fx-horizontal-scroll",
+      "name": "横向滚动",
+      "en": "Horizontal Scroll",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "卡片轨道沿水平方向流畅滑动并支持吸附对齐（左右拖动/滚轮体验）",
+      "tech": "overflow-x: auto; display: flex; scroll-snap-type: x mandatory"
+    },
+    {
+      "id": "fx-scroll-progress",
+      "name": "滚动进度",
+      "en": "Scroll Progress Bar",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "顶部细进度条实时显示当前长文档/报告的阅读百分比（框内滚体验）",
+      "tech": "Fixed top bar width = (scrollTop / (scrollHeight - clientHeight)) * 100%"
+    },
+    {
+      "id": "fx-scroll-scrub",
+      "name": "滚动逐帧控制",
+      "en": "Scroll Scrubbing",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "像苹果产品页一样，用滚动条精准控制序列帧 / 动画播放帧（框内滚体验）",
+      "tech": "Map scroll progress to frame index (0..N) or SVG path dashoffset"
+    },
+    {
+      "id": "fx-scrollytelling",
+      "name": "滚动叙事",
+      "en": "Scrollytelling",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "左侧画面固定不动，右侧文字随滚动推进实时切换左侧高亮状态（框内滚体验）",
+      "tech": "Sticky visual stage paired with scroll-tracked narrative step cards"
+    },
+    {
+      "id": "fx-infinite-scroll",
+      "name": "无限滚动",
+      "en": "Infinite Scroll",
+      "cat": "scroll",
+      "catZh": "滚动",
+      "brief": "列表滑到底部自动无缝追加加载下一批数据，无需点翻页（滚到底体验）",
+      "tech": "Bottom sentinel check appending next batch with loading shimmer"
+    },
+    {
+      "id": "fx-kinetic-type",
+      "name": "动态字体",
+      "en": "Kinetic Typography",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "把文字本身作为主角进行波浪律动、弹性起伏的动态排印",
+      "tech": "Per-character span animation with staggered wave keyframes"
+    },
+    {
+      "id": "fx-typewriter",
+      "name": "打字机效果",
+      "en": "Typewriter Effect",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "文字逐字敲出并配闪烁竖线光标，常用于 AI 界面与标语演示",
+      "tech": "Timed character slice + blinking caret border-right"
+    },
+    {
+      "id": "fx-text-scramble",
+      "name": "文字乱码",
+      "en": "Text Scramble Decode",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "字符先经过随机符号快速跳动再逐位锁定解码为真实文案（点击/悬停重播）",
+      "tech": "RequestAnimationFrame glyph substitution resolving left-to-right"
+    },
+    {
+      "id": "fx-gradient-text",
+      "name": "渐变文字",
+      "en": "Gradient Text",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "用彩色流光渐变填充大号标题字形内部，提升首屏视觉吸睛度",
+      "tech": "background-clip: text; color: transparent; animated background-position"
+    },
+    {
+      "id": "fx-text-reveal",
+      "name": "文字显现",
+      "en": "Text Mask Reveal",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "文字藏在不可见裁切遮罩下方，自下而上干净利落滑出显现",
+      "tech": "overflow: hidden wrapper + inner translateY(110%) -> 0"
+    },
+    {
+      "id": "fx-marquee",
+      "name": "文字跑马灯",
+      "en": "Infinite Marquee",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "无缝循环横向滚动的品牌 Logo 或公告文字带，悬停可暂停",
+      "tech": "Duplicated flex track translating 0% -> -50% continuously"
+    },
+    {
+      "id": "fx-count-up",
+      "name": "数字递增动画",
+      "en": "Count-Up Number",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "核心 KPI 数值从 0 伴随缓动快速滚动攀升到目标值（点击重播）",
+      "tech": "Ease-out RAF counter with tabular-nums & locale thousand separators"
+    },
+    {
+      "id": "fx-variable-font",
+      "name": "可变字体动画",
+      "en": "Variable Font Animation",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "字重（Weight）与字距（Tracking）平滑呼吸变化，富有生命力",
+      "tech": "Animated font-variation-settings \"wght\" / letter-spacing"
+    },
+    {
+      "id": "fx-text-stroke",
+      "name": "文字描边",
+      "en": "Text Stroke / Outline",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "空心描边大字排版，悬停时可丝滑填充实心色彩，杂志感十足",
+      "tech": "-webkit-text-stroke: 1.5px; color: transparent; hover fill"
+    },
+    {
+      "id": "fx-glitch-text",
+      "name": "故障效果",
+      "en": "Glitch Text",
+      "cat": "type",
+      "catZh": "字体排印",
+      "brief": "模拟信号干扰的切片错位与红青双色抖动，适合科技/游戏风",
+      "tech": "Dual ::before/::after clip-path slices with erratic translate jitter"
+    },
+    {
+      "id": "fx-masonry",
+      "name": "瀑布流布局",
+      "en": "Masonry Grid",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "Pinterest 风格不等高卡片紧密咬合排布，告别传统等高留白空洞",
+      "tech": "CSS columns / masonry layout packing variable-height items cleanly"
+    },
+    {
+      "id": "fx-split-screen",
+      "name": "分屏",
+      "en": "Split Screen",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "页面左右 50/50 强对比分割（如左深色视觉 + 右浅色表单或文案）",
+      "tech": "grid-template-columns: 1fr 1fr full-height contrasting halves"
+    },
+    {
+      "id": "fx-asymmetric",
+      "name": "非对称布局",
+      "en": "Asymmetric Layout",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "刻意打破对称均衡（如 7:3 偏置 + 错位留白），营造高端杂志艺术张力",
+      "tech": "Intentional uneven grid tracks + offset vertical rhythm"
+    },
+    {
+      "id": "fx-hero-section",
+      "name": "首屏区域",
+      "en": "Hero Section",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "打开网页第一眼的主视觉舞台：眉标 + 大标题 + 副文案 + 主/次 CTA 按钮",
+      "tech": "Above-the-fold focal hierarchy with eyebrow, display H1, and dual CTAs"
+    },
+    {
+      "id": "fx-sticky-nav",
+      "name": "粘性导航",
+      "en": "Sticky Navbar",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "顶部导航栏随页面滚动始终固定在视口顶端并带毛玻璃底色（框内滚体验）",
+      "tech": "position: sticky; top: 0; backdrop-filter: blur(10px)"
+    },
+    {
+      "id": "fx-responsive-grid",
+      "name": "响应式网格",
+      "en": "Responsive Grid",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "同一套卡片在桌面 4 列 / 平板 2 列 / 手机 1 列之间自动流畅折行（点按钮切）",
+      "tech": "grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))"
+    },
+    {
+      "id": "fx-fab",
+      "name": "悬浮操作按钮",
+      "en": "Floating Action Button (FAB)",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "固定在右下角的圆形主操作按钮，点击可扇形展开快捷新建菜单（点击体验）",
+      "tech": "Fixed bottom-right circular primary button + expandable speed-dial items"
+    },
+    {
+      "id": "fx-bottom-sheet",
+      "name": "底部面板",
+      "en": "Bottom Sheet",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "从视口底部向上滑出的圆角操作/详情面板，顶部带拖拽把手（点击体验）",
+      "tech": "Slide-up panel with top drag handle & backdrop dim (mobile/tablet friendly)"
+    },
+    {
+      "id": "fx-drawer",
+      "name": "抽屉",
+      "en": "Side Drawer",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "从左侧或右侧平滑拉出的全高侧边面板，适合目录导航或详情编辑（点击体验）",
+      "tech": "Off-canvas translateX(-100%/100%) -> 0 slide panel with backdrop"
+    },
+    {
+      "id": "fx-lightbox",
+      "name": "灯箱",
+      "en": "Media Lightbox",
+      "cat": "layout",
+      "catZh": "布局",
+      "brief": "点击小图/图表后在暗色遮罩正中全尺寸放大聚焦查看（点击体验）",
+      "tech": "Dark overlay zoom preview with caption & close control"
+    }
+  ]
+}

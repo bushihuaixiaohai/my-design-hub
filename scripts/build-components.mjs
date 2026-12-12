@@ -1061,6 +1061,7 @@ const html = `<!DOCTYPE html>
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
         <a class="nav-pill active" href="./components.html">表单与组件图鉴 (44)</a>
         <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (26)</a>
+        <a class="nav-pill" href="./effects.html">视觉与动效词典 (72)</a>
       </nav>
 
       <div class="skin-wrap">

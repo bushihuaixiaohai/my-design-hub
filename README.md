@@ -7,9 +7,11 @@
 * **在线可视化画廊（134 品牌风格）**：https://bushihuaixiaohai.github.io/my-design-hub/
 * **在线表单与结构组件图鉴（44 类交互组件：含 16 种表格与币种/单位/列配置、5 种 KPI、页面宽度与导航、弹窗与浮层）**：https://bushihuaixiaohai.github.io/my-design-hub/components.html
 * **在线 BI 看板与数据分析汇报规范（26 类：图表、叠加热力图、9 种看板/报告/演讲骨架、对比基准、口径字典与异常态）**：https://bushihuaixiaohai.github.io/my-design-hub/bi-patterns.html
+* **在线视觉风格与交互动效词典（72 项：视觉风格 / 光影纹理 / 动画 / 鼠标交互 / 滚动 / 字体排印 / 布局）**：https://bushihuaixiaohai.github.io/my-design-hub/effects.html
 * **机器可读风格总索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/index.json`
 * **机器可读组件规范索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json`
 * **机器可读 BI 与汇报规范索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/bi-patterns.json`
+* **机器可读视觉与动效词典索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/effects.json`
 * **单套规范直链模板**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/styles/<slug>/DESIGN.md`
 * **UI/UX 设计资源目录**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/resources/awesome-design.md`
 
