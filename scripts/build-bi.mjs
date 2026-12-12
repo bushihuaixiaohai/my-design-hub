@@ -16,12 +16,12 @@ const OUT_BI_JSON = path.join(REPO_ROOT, 'bi-patterns.json');
 const OUT_BI_HTML = path.join(REPO_ROOT, 'bi-patterns.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部 BI 规范 (23)' },
+  { id: 'all', label: '全部 BI 规范 (26)' },
   { id: 'charts', label: '图表选型图鉴 (7)' },
   { id: 'palettes', label: '数据配色与语义 (3)' },
   { id: 'layouts', label: '看板与报告骨架 (9)' },
   { id: 'storytelling', label: '结论与洞察排版 (2)' },
-  { id: 'governance', label: '口径、筛选与数值 (2)' },
+  { id: 'governance', label: '口径、筛选与状态 (5)' },
 ];
 
 const BI_REFS = [
@@ -349,6 +349,47 @@ const PATTERNS = [
     ],
     promptSnippet: '【BI 数值规范：IBCS 数字与单位统一标准（ID: bi-ibcs-number-rules）】所有数值启用 tabular-nums 等宽且右对齐；统一千分位与 1 位小数百分比；大额单位统一写在表头（如“单位：万元”）；缺失值统一用 "—" 表示而非 0 或 null。',
   },
+  {
+    id: 'bi-compare-period-picker',
+    name: 'BI 对比基准选择器（环比 / 同比 / 对比预算）',
+    enName: 'Period-over-Period & Budget Comparison Bar',
+    category: 'governance',
+    categoryZh: '口径、筛选与状态',
+    whenToUse: '任何经营看板和复盘报告都离不开“和谁比”：让用户一键切换对比基准（无对比 / 环比上期 PoP / 同比去年 YoY / 对比预算 Target），KPI 与表格自动联动显示基准列与差异 Δ。',
+    specs: [
+      '顶栏并排展示「主周期（如 2026 Q4）」+「对比基准切换器（无对比 / 环比 PoP / 同比 YoY / 对比预算）」。',
+      '选中对比基准后，卡片和表格动态展开基准值与差值徽章（如“实际 ¥1,400w vs 预算 ¥1,250w · +12.0%”），关闭对比时恢复极简视图。',
+    ],
+    promptSnippet: '【BI 顶栏规范：对比基准选择器（ID: bi-compare-period-picker）】在主时间周期旁提供对比基准切换（无对比 / 环比 PoP / 同比 YoY / 对比预算 Target），开启后 KPI 与表格自动联动展示基准列与达成差 Δ。',
+  },
+  {
+    id: 'bi-metric-glossary',
+    name: '报告附录：指标口径字典 & 数据血缘卡',
+    enName: 'Metric Glossary & Data Lineage Appendix',
+    category: 'governance',
+    categoryZh: '口径、筛选与状态',
+    whenToUse: '内部深度报告或经营评审会最容易被质疑“这个数怎么算的、含不含退费、哪张表出的”。在报告文末或抽屉附一份标准化口径字典，一劳永逸消除口水仗。',
+    specs: [
+      '每条指标规范包含 4 个固定要素：① 指标名称与英文缩写、② 精确计算公式（等宽代码样式）、③ 包含/排除边界说明、④ 数仓来源表与更新频率（如 dws_rev_daily · T+1）。',
+      '支持在长报告末尾折叠展示或在顶部「口径字典」抽屉里按关键词搜索。',
+    ],
+    promptSnippet: '【报告规范：指标口径字典与数据血缘（ID: bi-metric-glossary）】在报告末尾或侧边抽屉提供结构化口径字典，逐项列明“指标名 / 精确公式 / 包含与排除边界 / 数据源表与 T+1 更新频率”。',
+  },
+  {
+    id: 'bi-data-states',
+    name: 'BI 数据异常态规范（骨架屏 / 空态 / 延迟 / 脱敏）',
+    enName: 'BI Data States: Skeleton, Empty, Delay & Masked',
+    category: 'governance',
+    categoryZh: '口径、筛选与状态',
+    whenToUse: '防止线上 Agent 只画“有数据时的完美画面”：提前把加载中、筛选无结果、数仓任务延迟、无权限脱敏 4 种真实生产状态规范清楚。',
+    specs: [
+      '① 加载骨架屏（Skeleton）：与真实图表/表格等高占位，避免加载完页面剧烈跳动。',
+      '② 筛无结果空态（Empty）：明确区分“真的没有数据”与“筛选条件太窄”，附一键「重置筛选」按钮。',
+      '③ 数据延迟警告（Stale Data）：顶部醒目黄色状态条告知延迟原因与预计恢复时间，防止误用旧数决策。',
+      '④ 权限脱敏态（Masked）：无权查看的敏感列（如毛利/薪资）统一显示 "****" 并提供「申请查看权限」入口。',
+    ],
+    promptSnippet: '【BI 状态规范：完整数据异常态设计（ID: bi-data-states）】完整覆盖 4 种非理想状态：等高加载骨架屏(Skeleton)、带“重置筛选”按钮的友好空态(Empty)、T+1 延迟警告横幅(Stale Warning)以及无权限敏感字段脱敏(**** + 申请权限入口)。',
+  },
 ];
 
 // Load 134 brand skins from index.json
@@ -595,8 +636,8 @@ const html = `<!DOCTYPE html>
 
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
-        <a class="nav-pill" href="./components.html">表单与组件图鉴 (40)</a>
-        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (23)</a>
+        <a class="nav-pill" href="./components.html">表单与组件图鉴 (44)</a>
+        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (26)</a>
       </nav>
 
       <div class="skin-wrap">
@@ -662,6 +703,8 @@ const ui = {
   deckSlide: 0,
   deckNav: 'keys',
   storyStep: 0,
+  cmpBench: 'budget',
+  dataState: 'skeleton',
 };
 
 let toastTimer = null;
@@ -1401,6 +1444,94 @@ function renderDemo(id) {
       \${ui.biShowFormula ? \`<div style="padding:10px 12px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);font-size:12px;color:var(--c-muted);line-height:1.55;">
         <strong>净营收 MRR 口径：</strong>统计周期内已激活订阅合同月均摊金额 − 退款与折扣让利（不含一次性实施费）；数据每日凌晨 01:00 由数仓 T+1 同步。
       </div>\` : '<div style="font-size:11.5px;color:var(--c-muted);">点击右上角「? 口径说明」可展开查看指标计算公式，提升报告可信度。</div>'}
+    </div>\`;
+  }
+
+  if (id === 'bi-compare-period-picker') {
+    const benches = {
+      none:   { label: '无对比', baseTitle: '', baseVal: '', delta: '', good: true },
+      pop:    { label: '环比上季 (PoP)', baseTitle: '2026 Q3', baseVal: '¥1,180 万', delta: '+18.6%', good: true },
+      yoy:    { label: '同比去年 (YoY)', baseTitle: '2025 Q4', baseVal: '¥1,060 万', delta: '+32.1%', good: true },
+      budget: { label: '对比预算 (Target)', baseTitle: 'Q4 预算目标', baseVal: '¥1,250 万', delta: '+12.0% 超额', good: true },
+    };
+    const b = benches[ui.cmpBench];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+        <span class="pill">主周期：2026 Q4</span>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          \${Object.entries(benches).map(([k,v])=>\`<button class="btn btn-xs \${ui.cmpBench===k?'primary':''}" onclick="ui.cmpBench='\${k}';renderGrid()">\${v.label}</button>\`).join('')}
+        </div>
+      </div>
+      <div style="padding:12px 14px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:11.5px;color:var(--c-muted);">Q4 净签约总额</div>
+          <div class="num" style="font-size:24px;font-weight:800;margin-top:2px;">¥1,400 万</div>
+        </div>
+        \${ui.cmpBench !== 'none' ? \`
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="text-align:right;">
+              <div style="font-size:11px;color:var(--c-muted);">\${b.baseTitle}</div>
+              <div class="num" style="font-size:14px;font-weight:700;">\${b.baseVal}</div>
+            </div>
+            <span class="num" style="padding:5px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,\${pos} 14%,var(--c-surface));color:\${pos};">\${b.delta}</span>
+          </div>
+        \` : '<span style="font-size:12px;color:var(--c-muted);">当前为纯实绩模式（点击上方切换环比/同比/预算对比）</span>'}
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-metric-glossary') {
+    const items = [
+      { name: '净毛利率 (Net Margin)', formula: '(确认净营收 − 直接云/实施成本) ÷ 确认净营收', scope: '包含：订阅+API；排除：一次性硬件代采与研发摊销', src: 'dws_fin_margin_d · T+1' },
+      { name: '净金额留存率 (NDR)', formula: '(期初ARR + 增购 − 降配 − 流失) ÷ 期初ARR', scope: '仅统计满 12 个月的企业版签约客户群组', src: 'dws_crm_ndr_m · 月更' },
+    ];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:8px;">
+      \${items.map(it=>\`<div style="padding:10px 12px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);font-size:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+          <strong>\${it.name}</strong>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--c-muted);background:var(--c-surface);padding:2px 6px;border-radius:4px;border:1px solid var(--c-border);">\${it.src}</span>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--c-primary);margin-bottom:4px;">公式：\${it.formula}</div>
+        <div style="font-size:11.5px;color:var(--c-muted);">边界：\${it.scope}</div>
+      </div>\`).join('')}
+    </div>\`;
+  }
+
+  if (id === 'bi-data-states') {
+    const st = ui.dataState;
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        \${[['skeleton','① 加载骨架屏'],['empty','② 筛无结果空态'],['stale','③ 数据延迟警告'],['masked','④ 无权限脱敏']].map(([k,l])=>\`<button class="btn btn-xs \${st===k?'primary':''}" onclick="ui.dataState='\${k}';renderGrid()">\${l}</button>\`).join('')}
+      </div>
+      \${st === 'skeleton' ? \`
+        <div style="padding:12px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);display:flex;flex-direction:column;gap:8px;">
+          <div style="height:14px;width:36%;background:var(--c-border);border-radius:4px;"></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <div style="height:54px;background:var(--c-surface-2);border-radius:6px;"></div>
+            <div style="height:54px;background:var(--c-surface-2);border-radius:6px;"></div>
+            <div style="height:54px;background:var(--c-surface-2);border-radius:6px;"></div>
+          </div>
+          <div style="font-size:11px;color:var(--c-muted);">等高占位骨架屏，避免图表加载前后页面剧烈跳动</div>
+        </div>
+      \` : st === 'empty' ? \`
+        <div style="padding:20px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px dashed var(--c-border);text-align:center;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:4px;">当前筛选条件下暂无匹配数据</div>
+          <div style="font-size:11.5px;color:var(--c-muted);margin-bottom:10px;">已选条件：华北大区 + 仅看逾期单（0 条记录）</div>
+          <button class="btn btn-xs primary" onclick="showToast('已一键重置全部筛选条件')">一键重置筛选</button>
+        </div>
+      \` : st === 'stale' ? \`
+        <div style="padding:12px 14px;border-radius:var(--r-btn);background:color-mix(in srgb,var(--c-warning) 14%,var(--c-surface));border:1px solid color-mix(in srgb,var(--c-warning) 40%,transparent);font-size:12px;line-height:1.5;">
+          <strong style="color:var(--c-warning);">⚠ 数据时效预警（Stale Data）：</strong>底层数仓表 <code>dws_orders</code> 仍在重跑中，当前展示为昨日 01:00 快照（延迟 3 小时），请勿用于今日实时结算。
+        </div>
+      \` : \`
+        <div style="padding:12px 14px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;">
+          <div>
+            <div style="color:var(--c-muted);">华东大区净毛利额（受限字段）</div>
+            <div class="num" style="font-size:18px;font-weight:700;letter-spacing:0.15em;margin-top:3px;">¥ ****</div>
+          </div>
+          <button class="btn btn-xs primary" onclick="showToast('已发起财务数据权限申请')">🔒 申请查看权限</button>
+        </div>
+      \`}
     </div>\`;
   }
 

@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/bi-patterns.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/bi-patterns.html",
-  "total": 23,
-  "generatedAt": "2026-12-12T18:46:58.230Z",
+  "total": 26,
+  "generatedAt": "2026-12-12T18:57:11.751Z",
   "palettes": {
     "categorical": [
       "#2563eb",
@@ -363,6 +363,47 @@
         "空值/缺失数据统一显示短横线 \"—\"，严禁显示 NaN、null 或把缺失数据误标为 0。"
       ],
       "promptSnippet": "【BI 数值规范：IBCS 数字与单位统一标准（ID: bi-ibcs-number-rules）】所有数值启用 tabular-nums 等宽且右对齐；统一千分位与 1 位小数百分比；大额单位统一写在表头（如“单位：万元”）；缺失值统一用 \"—\" 表示而非 0 或 null。"
+    },
+    {
+      "id": "bi-compare-period-picker",
+      "name": "BI 对比基准选择器（环比 / 同比 / 对比预算）",
+      "enName": "Period-over-Period & Budget Comparison Bar",
+      "category": "governance",
+      "categoryZh": "口径、筛选与状态",
+      "whenToUse": "任何经营看板和复盘报告都离不开“和谁比”：让用户一键切换对比基准（无对比 / 环比上期 PoP / 同比去年 YoY / 对比预算 Target），KPI 与表格自动联动显示基准列与差异 Δ。",
+      "specs": [
+        "顶栏并排展示「主周期（如 2026 Q4）」+「对比基准切换器（无对比 / 环比 PoP / 同比 YoY / 对比预算）」。",
+        "选中对比基准后，卡片和表格动态展开基准值与差值徽章（如“实际 ¥1,400w vs 预算 ¥1,250w · +12.0%”），关闭对比时恢复极简视图。"
+      ],
+      "promptSnippet": "【BI 顶栏规范：对比基准选择器（ID: bi-compare-period-picker）】在主时间周期旁提供对比基准切换（无对比 / 环比 PoP / 同比 YoY / 对比预算 Target），开启后 KPI 与表格自动联动展示基准列与达成差 Δ。"
+    },
+    {
+      "id": "bi-metric-glossary",
+      "name": "报告附录：指标口径字典 & 数据血缘卡",
+      "enName": "Metric Glossary & Data Lineage Appendix",
+      "category": "governance",
+      "categoryZh": "口径、筛选与状态",
+      "whenToUse": "内部深度报告或经营评审会最容易被质疑“这个数怎么算的、含不含退费、哪张表出的”。在报告文末或抽屉附一份标准化口径字典，一劳永逸消除口水仗。",
+      "specs": [
+        "每条指标规范包含 4 个固定要素：① 指标名称与英文缩写、② 精确计算公式（等宽代码样式）、③ 包含/排除边界说明、④ 数仓来源表与更新频率（如 dws_rev_daily · T+1）。",
+        "支持在长报告末尾折叠展示或在顶部「口径字典」抽屉里按关键词搜索。"
+      ],
+      "promptSnippet": "【报告规范：指标口径字典与数据血缘（ID: bi-metric-glossary）】在报告末尾或侧边抽屉提供结构化口径字典，逐项列明“指标名 / 精确公式 / 包含与排除边界 / 数据源表与 T+1 更新频率”。"
+    },
+    {
+      "id": "bi-data-states",
+      "name": "BI 数据异常态规范（骨架屏 / 空态 / 延迟 / 脱敏）",
+      "enName": "BI Data States: Skeleton, Empty, Delay & Masked",
+      "category": "governance",
+      "categoryZh": "口径、筛选与状态",
+      "whenToUse": "防止线上 Agent 只画“有数据时的完美画面”：提前把加载中、筛选无结果、数仓任务延迟、无权限脱敏 4 种真实生产状态规范清楚。",
+      "specs": [
+        "① 加载骨架屏（Skeleton）：与真实图表/表格等高占位，避免加载完页面剧烈跳动。",
+        "② 筛无结果空态（Empty）：明确区分“真的没有数据”与“筛选条件太窄”，附一键「重置筛选」按钮。",
+        "③ 数据延迟警告（Stale Data）：顶部醒目黄色状态条告知延迟原因与预计恢复时间，防止误用旧数决策。",
+        "④ 权限脱敏态（Masked）：无权查看的敏感列（如毛利/薪资）统一显示 \"****\" 并提供「申请查看权限」入口。"
+      ],
+      "promptSnippet": "【BI 状态规范：完整数据异常态设计（ID: bi-data-states）】完整覆盖 4 种非理想状态：等高加载骨架屏(Skeleton)、带“重置筛选”按钮的友好空态(Empty)、T+1 延迟警告横幅(Stale Warning)以及无权限敏感字段脱敏(**** + 申请权限入口)。"
     }
   ]
 }

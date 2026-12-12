@@ -16,10 +16,11 @@ const OUT_COMP_JSON = path.join(REPO_ROOT, 'components.json');
 const OUT_COMP_HTML = path.join(REPO_ROOT, 'components.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部组件 (40)' },
-  { id: 'table', label: '表格展示方式 (14)' },
+  { id: 'all', label: '全部组件 (44)' },
+  { id: 'table', label: '表格展示方式 (16)' },
   { id: 'kpi', label: 'KPI 指标卡 (5)' },
   { id: 'layout-nav', label: '页面宽度与导航 (4)' },
+  { id: 'overlay', label: '弹窗与浮层交互 (2)' },
   { id: 'section-divider', label: '页面章节分隔 (5)' },
   { id: 'hierarchy', label: '树状与层级结构' },
   { id: 'detail-form', label: '明细表与复杂表单' },
@@ -350,6 +351,35 @@ const COMPONENTS = [
     promptSnippet: '【表格样式：四向冻结与左上角搜索明细表（ID: table-sticky-quad-search）】支持纵向冻结表头与按需冻结底部合计行，横向同时冻结最左侧名称列与最右侧“小计/总计”列（四角 z-index:5~6 防穿帮并配边界投影）；左上角首列单元格内置搜索输入框，实时过滤行并动态重算底部合计。',
   },
   {
+    id: 'table-unit-currency-switcher',
+    name: '币种 / 单位量级 / 数值形态切换表格',
+    enName: 'Currency, Unit Scale & Display Mode Table',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '跨国业务、财务营收与经营看板必备：同一张表支持随时切换币种（CNY/USD/EUR）、量级（元/千/万/百万）以及展示形态（绝对值/占比%/环比Δ%），无需做多张重复报表。',
+    specs: [
+      '控制组置于表格右上角工具栏：币种选择 + 量级单位分段 + 数值形态分段（绝对值 / 列占比 % / 环比 Δ%）。',
+      '切换量级后自动更新表头括号内单位（如“营收(万元)”）并统一小数位；单元格内不重复写单位。',
+      '切换非本币时，表尾/表头副标题强制显示换算汇率与基准日（如 1 USD = 7.25 CNY），确保审计与汇报口径无争议。',
+    ],
+    promptSnippet: '【表格功能：币种/单位/形态切换栏（ID: table-unit-currency-switcher）】表格右上角提供三合一紧凑切换条（币种 CNY/USD/EUR + 单位量级 元/千/万/百万 + 展示形态 绝对值/占比%/环比Δ%）；切换即时重算数值、同步更新表头单位，并在表尾标明汇率基准日。',
+  },
+  {
+    id: 'table-column-customizer',
+    name: '自定义列显隐 & 角色视图方案表格',
+    enName: 'Column Chooser & Role-Based Saved Views',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '一张表包含 15~30 个字段，但老板只想看 4 个核心列、财务要看成本税率、运营要看转化指标：通过“角色预设视图 + 齿轮列配置”让每个人只看自己关心的列。',
+    specs: [
+      '左上角提供快捷「角色视图胶囊」（如老板精简 / 财务全量 / 运营视图），一键切换整套列组合。',
+      '右上角提供「⚙ 列配置」浮层：可自由勾选显示/隐藏单列、恢复默认列配置，并实时显示“当前展示 X / N 列”。',
+    ],
+    promptSnippet: '【表格功能：自定义列配置与角色视图（ID: table-column-customizer）】表格顶部提供角色预设视图切换（老板精简/财务全量/运营视图）以及右上角“⚙ 列配置”浮层，支持勾选显隐任意列、重置默认并实时提示已显示列数。',
+  },
+  {
     id: 'table-inline-click-edit',
     name: '单元格点击即编辑表格（类 Excel）',
     enName: 'Inline Click-to-Edit Spreadsheet Grid',
@@ -610,6 +640,39 @@ const COMPONENTS = [
       '⑤ 左侧竖排 Tab（vertical）：适合 5~10 个较长中文标题的专题报告或系统配置。',
     ],
     promptSnippet: '【页面内 Tab 导航规范（ID: nav-inpage-tabs）】提供 5 种语义分明的页内 Tab 样式：底部下划线(underline) / 胶囊填充(pill) / 分段控制槽(segmented) / 卡片连接页签(card) / 左侧竖排页签(vertical)。',
+  },
+  // --- 2 Overlay / Modal / Drawer Patterns ---
+  {
+    id: 'overlay-modal-drawer',
+    name: '弹窗与抽屉规范（居中弹窗 / 右侧抽屉 / 二次确认 / 全屏）',
+    enName: 'Modal Dialog, Side Drawer, Confirm & Fullscreen Overlay',
+    category: 'overlay',
+    tags: ['overlay'],
+    categoryZh: '弹窗与浮层交互',
+    whenToUse: '区分 4 种阻断式浮层的正确用法：短表单用居中弹窗；不挡主表看详情/改复杂表单用右侧抽屉；删除/发布等危险操作用二次确认框；放大看宽表/大图表用全屏弹窗。',
+    specs: [
+      '① 居中弹窗（Modal · 480~640px）：带半透明暗色遮罩，右上角 × 关闭，底部右对齐「次按钮取消 + 主按钮确认」。',
+      '② 右侧滑出抽屉（Drawer · 480~720px，BI 最推荐）：紧贴右侧全高滑出，保留左侧表格上下文，适合查明细、改配置、看指标口径。',
+      '③ 二次确认框（Confirm · 400px）：带语义警示图标，主按钮写具体动词（如“确认删除 3 条”）而非模糊的“确定”。',
+      '④ 全屏分析弹窗（Fullscreen · 94vw×92vh）：专用于图表放大钻取或超宽明细表专注编辑。',
+    ],
+    promptSnippet: '【弹窗规范：阻断式浮层体系（ID: overlay-modal-drawer）】按场景精确选用：短表单用居中弹窗(Modal 520px)、查详情/多字段编辑用右侧滑出抽屉(Side Drawer 560px)、高危操作用带明确动词主按钮的二次确认框(Confirm 400px)、图表/宽表放大用全屏弹窗(Fullscreen)。',
+  },
+  {
+    id: 'overlay-popover-toast',
+    name: '轻浮层与反馈规范（气泡卡 / 悬停提示 / Toast / 顶部横幅）',
+    enName: 'Non-Blocking Overlays: Popover, Tooltip, Toast & Banner',
+    category: 'overlay',
+    tags: ['overlay'],
+    categoryZh: '弹窗与浮层交互',
+    whenToUse: '不需要打断用户当前操作的轻提示与快捷交互：查看指标公式用 Popover、解释图标用 Tooltip、操作成功回执用 Toast、系统/数据延迟公告用顶部 Banner。',
+    specs: [
+      '① 气泡交互卡（Popover）：点击触发，带小三角指向源元素，可承载公式说明、快捷筛选或微型表单，点外部即关。',
+      '② 悬停文字提示（Tooltip）：仅放 1~2 行纯文本解释，深色高对比小胶囊，绝不在里面放按钮。',
+      '③ 轻量反馈 Toast：右上角/顶部弹出并在 2~3 秒自动消失（成功绿 ✓ / 报错红 ✕），不阻断操作。',
+      '④ 顶部全局横幅（Alert Banner）：常驻页面顶部通栏（如数据延迟/维护通知），支持右侧快捷动作或关闭按钮。',
+    ],
+    promptSnippet: '【浮层规范：轻交互与非阻断反馈（ID: overlay-popover-toast）】明确区分：点开看公式/小配置用带指向箭头的 Popover；纯文字解释用深色 Tooltip；操作结果用自动消失的 Toast；全局公告/延迟告警用顶部通栏 Alert Banner。',
   },
 ];
 
@@ -990,14 +1053,14 @@ const html = `<!DOCTYPE html>
         <div class="brand-mark">UI</div>
         <div>
           <h1>表单与结构组件图鉴</h1>
-          <p>看图选组件 · 40 类企业表格 / KPI / 页面宽度与导航 / 表单可交互样板 · 一键复制给线上 Agent</p>
+          <p>看图选组件 · 44 类企业表格 / KPI / 页面宽度与导航 / 弹窗 / 表单可交互样板 · 一键复制给线上 Agent</p>
         </div>
       </div>
 
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
-        <a class="nav-pill active" href="./components.html">表单与组件图鉴 (40)</a>
-        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (23)</a>
+        <a class="nav-pill active" href="./components.html">表单与组件图鉴 (44)</a>
+        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (26)</a>
       </nav>
 
       <div class="skin-wrap">
@@ -1113,6 +1176,15 @@ const ui = {
   sideNavActive: 'ch2',
   tabStyle: 'underline',
   tabActive: 't1',
+  // New states for currency/unit table, column customizer, and overlays
+  tblCurr: 'CNY',
+  tblUnit: 'wan',
+  tblMode: 'abs',
+  colView: 'exec',
+  colCfgOpen: false,
+  colVisible: { region: true, rev: true, margin: true, yoy: true, cost: false, owner: false },
+  ovType: 'drawer',
+  popOpen: true,
 };
 
 let toastTimer = null;
@@ -1172,11 +1244,13 @@ function copySingleComp(id) {
   const pwLabels = { full: '全屏铺满（width: 100%, padding: 0 16px）', wide: '宽屏微留白（max-width: 1480px, padding: 0 24px）', standard: '标准居中（max-width: 1180px, margin: 0 auto）', reading: '居中大留白阅读流（max-width: 880px, margin: 0 auto）' };
   const snLabels = { rail: '极简左竖线大纲（rail）', pill: '柔和胶囊高亮侧栏（pill）', collapsible: '可折叠收起窄图标侧栏（collapsible）', floating: '悬浮带阅读进度目录卡（floating）' };
   const tbLabels = { underline: '底部下划线 Tab（underline）', pill: '胶囊填充 Tab（pill）', segmented: '分段控制槽 Tab（segmented）', card: '卡片连接页签（card）', vertical: '左侧竖排 Tab（vertical）' };
+  const ovLabels = { modal: '居中弹窗（Center Modal · 520px）', drawer: '右侧滑出抽屉（Side Drawer · 560px）', confirm: '高危二次确认框（Confirm Dialog · 400px）', fullscreen: '全屏沉浸分析弹窗（Fullscreen Modal）' };
   let txt = comp.promptSnippet;
   if (id === 'table-multi-header') txt += \`\\n当前选定表头风格：\${mhLabels[ui.mhStyle]}（\${ui.mhStyle}）\`;
   if (id === 'layout-page-width') txt += \`\\n当前选定页面容器宽度：\${pwLabels[ui.pageWidthMode]}\`;
   if (id === 'nav-sidebar-styles') txt += \`\\n当前选定侧边栏导航风格：\${snLabels[ui.sideNavStyle]}\`;
   if (id === 'nav-inpage-tabs') txt += \`\\n当前选定页内 Tab 风格：\${tbLabels[ui.tabStyle]}\`;
+  if (id === 'overlay-modal-drawer') txt += \`\\n当前选定弹窗形态：\${ovLabels[ui.ovType]}\`;
   txt += '\\n规范细节：\\n' + comp.specs.map((x, i) => \`\${i+1}. \${x}\`).join('\\n');
   if (skin && skin.rawUrl) {
     txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
@@ -1899,6 +1973,198 @@ function renderDemo(id) {
     </div>\`;
   }
 
+  if (id === 'table-unit-currency-switcher') {
+    const currMap = {
+      CNY: { sym: '¥', rate: 1, note: '本币 CNY（无需汇率换算）' },
+      USD: { sym: '$', rate: 1 / 7.25, note: '汇率基准：1 USD = 7.25 CNY · 2026-12-12' },
+      EUR: { sym: '€', rate: 1 / 7.82, note: '汇率基准：1 EUR = 7.82 CNY · 2026-12-12' },
+    };
+    const unitMap = {
+      yuan: { label: '元', div: 1, dec: 0 },
+      k:    { label: '千元', div: 1000, dec: 1 },
+      wan:  { label: '万元', div: 10000, dec: 2 },
+      m:    { label: '百万', div: 1000000, dec: 2 },
+    };
+    const raw = [
+      { name: '华东大区', q3: 4120000, q4: 5180000 },
+      { name: '华南大区', q3: 3250000, q4: 3640000 },
+      { name: '华北大区', q3: 2890000, q4: 2740000 },
+    ];
+    const cm = currMap[ui.tblCurr];
+    const um = unitMap[ui.tblUnit];
+    const totQ3 = raw.reduce((s, r) => s + r.q3, 0);
+    const totQ4 = raw.reduce((s, r) => s + r.q4, 0);
+    const fmtAmt = (v) => cm.sym + ((v * cm.rate) / um.div).toLocaleString('en-US', { minimumFractionDigits: um.dec, maximumFractionDigits: um.dec });
+    const unitTag = ui.tblMode === 'abs' ? \`(\${ui.tblCurr} · \${um.label})\` : (ui.tblMode === 'share' ? '(列占比 %)' : '(环比变化)');
+
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <div style="padding:8px 12px;background:var(--c-surface-2);border-bottom:1px solid var(--c-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;">
+        <div style="display:flex;gap:4px;align-items:center;">
+          \${['CNY','USD','EUR'].map(c=>\`<button class="btn btn-xs \${ui.tblCurr===c?'primary':''}" onclick="ui.tblCurr='\${c}';renderGrid()">\${currMap[c].sym} \${c}</button>\`).join('')}
+        </div>
+        <div style="display:flex;gap:4px;align-items:center;">
+          \${[['yuan','元'],['k','千'],['wan','万'],['m','百万']].map(([k,l])=>\`<button class="btn btn-xs \${ui.tblUnit===k?'picked':''}" onclick="ui.tblUnit='\${k}';renderGrid()">\${l}</button>\`).join('')}
+        </div>
+        <div style="display:flex;gap:4px;align-items:center;">
+          \${[['abs','绝对值'],['share','占比%'],['mom','环比Δ%']].map(([k,l])=>\`<button class="btn btn-xs \${ui.tblMode===k?'primary':''}" onclick="ui.tblMode='\${k}';renderGrid()">\${l}</button>\`).join('')}
+        </div>
+      </div>
+      <table class="d-table">
+        <thead><tr><th>大区</th><th class="num">Q3 营收 \${unitTag}</th><th class="num">Q4 营收 \${unitTag}</th></tr></thead>
+        <tbody>
+          \${raw.map(r => {
+            const mom = ((r.q4 - r.q3) / r.q3 * 100);
+            const c1 = ui.tblMode === 'abs' ? fmtAmt(r.q3) : (ui.tblMode === 'share' ? (r.q3 / totQ3 * 100).toFixed(1) + '%' : '基期 100%');
+            const c2 = ui.tblMode === 'abs' ? fmtAmt(r.q4) : (ui.tblMode === 'share' ? (r.q4 / totQ4 * 100).toFixed(1) + '%' : (mom >= 0 ? '+' : '') + mom.toFixed(1) + '%');
+            return \`<tr>
+              <td style="font-weight:600;">\${r.name}</td>
+              <td class="num" style="color:var(--c-muted);">\${c1}</td>
+              <td class="num" style="font-weight:700;color:\${ui.tblMode==='mom'?(mom>=0?'var(--c-success)':'var(--c-danger)'):'var(--c-ink)'};">\${c2}</td>
+            </tr>\`;
+          }).join('')}
+          <tr style="font-weight:700;background:color-mix(in srgb,var(--c-primary) 7%,var(--c-surface));">
+            <td>合计</td>
+            <td class="num">\${ui.tblMode==='abs'?fmtAmt(totQ3):(ui.tblMode==='share'?'100.0%':'—')}</td>
+            <td class="num" style="color:var(--c-primary);">\${ui.tblMode==='abs'?fmtAmt(totQ4):(ui.tblMode==='share'?'100.0%':'+'+((totQ4-totQ3)/totQ3*100).toFixed(1)+'%')}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding:6px 12px;font-size:11px;color:var(--c-muted);background:var(--c-canvas);display:flex;justify-content:space-between;">
+        <span>\${cm.note}</span><span>单位统一标注于表头 · tabular-nums</span>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'table-column-customizer') {
+    const allCols = [
+      ['region', '大区', false],
+      ['rev', '营收(万)', true],
+      ['margin', '毛利率', true],
+      ['yoy', '同比', true],
+      ['cost', '成本(万)', true],
+      ['owner', '负责人', false],
+    ];
+    const data = [
+      { region: '华东大区', rev: '¥518', margin: '68.4%', yoy: '+25.7%', cost: '¥164', owner: '张伟' },
+      { region: '华南大区', rev: '¥364', margin: '61.2%', yoy: '+12.0%', cost: '¥141', owner: '陈静' },
+      { region: '华北大区', rev: '¥274', margin: '54.8%', yoy: '-5.2%',  cost: '¥124', owner: '李明' },
+    ];
+    const activeCols = allCols.filter(([k]) => ui.colVisible[k]);
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <div style="padding:8px 12px;background:var(--c-surface-2);border-bottom:1px solid var(--c-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          \${[['exec','老板精简视图'],['fin','财务全字段'],['ops','大区运营视图']].map(([k,l])=>\`<button class="btn btn-xs \${ui.colView===k?'primary':''}" onclick="applyColView('\${k}')">\${l}</button>\`).join('')}
+        </div>
+        <button class="btn btn-xs \${ui.colCfgOpen?'picked':''}" onclick="ui.colCfgOpen=!ui.colCfgOpen;renderGrid()">⚙ 列配置 (\${activeCols.length}/6)</button>
+      </div>
+      \${ui.colCfgOpen ? \`
+        <div style="padding:8px 12px;background:var(--c-canvas);border-bottom:1px solid var(--c-border);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;">
+          <span style="color:var(--c-muted);font-weight:600;">勾选展示列：</span>
+          \${allCols.map(([k,l])=>\`<span onclick="if('\${k}'!=='region'){ui.colVisible['\${k}']=!ui.colVisible['\${k}'];ui.colView='custom';renderGrid();}" style="display:inline-flex;align-items:center;gap:4px;cursor:\${k==='region'?'not-allowed':'pointer'};opacity:\${k==='region'?0.6:1};"><span class="chk-box \${ui.colVisible[k]?'on':''}">\${ui.colVisible[k]?'✓':''}</span>\${l}</span>\`).join('')}
+        </div>
+      \` : ''}
+      <table class="d-table">
+        <thead><tr>\${activeCols.map(([,l,isN])=>\`<th class="\${isN?'num':''}">\${l}</th>\`).join('')}</tr></thead>
+        <tbody>
+          \${data.map(r=>\`<tr>\${activeCols.map(([k,,isN])=>\`<td class="\${isN?'num':''}" style="font-weight:\${k==='region'||k==='rev'?600:400};">\${r[k]}</td>\`).join('')}</tr>\`).join('')}
+        </tbody>
+      </table>
+    </div>\`;
+  }
+
+  if (id === 'overlay-modal-drawer') {
+    const t = ui.ovType;
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        \${[['drawer','右侧滑出抽屉（BI推荐）'],['modal','居中标准弹窗'],['confirm','高危二次确认框'],['fullscreen','全屏分析弹窗']].map(([k,l])=>\`<button class="btn btn-xs \${t===k?'primary':''}" onclick="ui.ovType='\${k}';renderGrid()">\${l}</button>\`).join('')}
+      </div>
+      <!-- Simulated App Canvas + Dim Backdrop + Selected Overlay -->
+      <div style="position:relative;height:186px;border-radius:var(--r-btn);border:1px solid var(--c-border);background:var(--c-canvas);overflow:hidden;">
+        <!-- Fake background table lines -->
+        <div style="padding:12px;opacity:0.35;display:flex;flex-direction:column;gap:8px;">
+          <div style="height:12px;width:45%;background:var(--c-border);border-radius:4px;"></div>
+          <div style="height:24px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:4px;"></div>
+          <div style="height:24px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:4px;"></div>
+          <div style="height:24px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:4px;"></div>
+        </div>
+        <!-- Dim Backdrop -->
+        <div style="position:absolute;inset:0;background:rgba(15,23,42,0.38);display:flex;align-items:\${t==='drawer'?'stretch':'center'};justify-content:\${t==='drawer'?'flex-end':'center'};padding:\${t==='drawer'?'0':(t==='fullscreen'?'8px':'14px')};">
+          \${t === 'drawer' ? \`
+            <div style="width:54%;background:var(--c-surface);border-left:1px solid var(--c-border);display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;box-shadow:-8px 0 24px rgba(0,0,0,0.18);">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--c-border);"><span>订单详情抽屉（560px）</span><span style="opacity:.6;">✕</span></div>
+                <div style="font-size:11.5px;color:var(--c-muted);margin-top:8px;line-height:1.5;">保留左侧主表上下文不被完全遮住，最适合查看详情、编辑多字段表单或查看指标口径。</div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:6px;padding-top:8px;border-top:1px solid var(--c-border);">
+                <button class="btn btn-xs">取消</button><button class="btn btn-xs primary">保存修改</button>
+              </div>
+            </div>
+          \` : t === 'modal' ? \`
+            <div style="width:68%;background:var(--c-surface);border-radius:var(--r-card);padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,0.24);display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>新建报表订阅（Center Modal · 520px）</span><span style="opacity:.6;">✕</span></div>
+              <div style="font-size:11.5px;color:var(--c-muted);">聚焦处理 2~5 个字段的短任务，Esc 或点遮罩可关闭。</div>
+              <div style="height:26px;border-radius:6px;border:1px solid var(--c-border);background:var(--c-canvas);"></div>
+              <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;">
+                <button class="btn btn-xs">取消</button><button class="btn btn-xs primary">立即创建</button>
+              </div>
+            </div>
+          \` : t === 'confirm' ? \`
+            <div style="width:60%;background:var(--c-surface);border-radius:var(--r-card);padding:14px;box-shadow:0 16px 40px rgba(0,0,0,0.26);display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--c-danger);"><span>⚠</span><span>确认删除已选的 3 条预算单？</span></div>
+              <div style="font-size:11.5px;color:var(--c-muted);line-height:1.45;">删除后关联子明细将一并移除且不可撤销。</div>
+              <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;">
+                <button class="btn btn-xs">暂不删除</button>
+                <button class="btn btn-xs" style="background:var(--c-danger);color:#fff;border-color:var(--c-danger);">确认删除 3 条</button>
+              </div>
+            </div>
+          \` : \`
+            <div style="width:100%;height:100%;background:var(--c-surface);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--c-border);">
+                <span>全屏沉浸分析模式（Fullscreen · 94vw × 92vh）</span><button class="btn btn-xs">退出全屏 ✕</button>
+              </div>
+              <div style="flex:1;margin:8px 0;border:1px dashed var(--c-primary);border-radius:6px;display:grid;place-items:center;font-size:12px;color:var(--c-primary);background:color-mix(in srgb,var(--c-primary) 6%,var(--c-surface));">超大可视化画布 / 20列超宽财务明细专注编辑区</div>
+            </div>
+          \`}
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'overlay-popover-toast') {
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:12px;">
+      <!-- Top Alert Banner -->
+      <div style="padding:7px 10px;border-radius:6px;background:color-mix(in srgb,var(--c-warning) 14%,var(--c-surface));border:1px solid color-mix(in srgb,var(--c-warning) 35%,transparent);font-size:11.5px;display:flex;justify-content:space-between;align-items:center;color:var(--c-ink);">
+        <span><strong>▲ 顶部通栏横幅（Banner）：</strong>今日 T+1 数仓任务延迟约 20 分钟，预计 09:30 完成更新。</span>
+        <span style="font-weight:700;color:var(--c-warning);cursor:pointer;" onclick="showToast('已刷新数据状态')">重试</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start;">
+        <!-- Popover Demo -->
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;margin-bottom:6px;">
+            <span>净毛利率 64.2%</span>
+            <button class="btn btn-xs \${ui.popOpen?'picked':''}" onclick="ui.popOpen=!ui.popOpen;renderGrid()">? 口径气泡</button>
+          </div>
+          \${ui.popOpen ? \`<div style="padding:9px 11px;border-radius:8px;background:var(--c-surface);border:1px solid var(--c-border);box-shadow:0 8px 22px rgba(0,0,0,0.1);font-size:11.5px;color:var(--c-muted);line-height:1.5;">
+            <strong style="color:var(--c-ink);display:block;margin-bottom:3px;">Popover 气泡交互卡</strong>
+            公式 = (净营收 − 直接云成本) ÷ 净营收；点击外部即收起，不锁死页面。
+          </div>\` : '<div style="font-size:11.5px;color:var(--c-muted);">点击上方「? 口径气泡」弹出非阻断卡片</div>'}
+        </div>
+
+        <!-- Tooltip + Toast Triggers -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span style="padding:4px 8px;border-radius:6px;background:var(--c-ink);color:var(--c-canvas);font-size:11px;">Tooltip：深色极简纯文本提示</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-xs primary" onclick="showToast('✓ 保存成功（2 秒后自动消失的 Toast）')">触发成功 Toast</button>
+            <button class="btn btn-xs" style="color:var(--c-danger);" onclick="showToast('✕ 导出超时，请缩小时间区间重试')">触发报错 Toast</button>
+          </div>
+        </div>
+      </div>
+    </div>\`;
+  }
+
   if (id === 'table-inline-click-edit') {
     const dirtyCnt = Object.keys(ui.inlineDirty).length;
     const cell = (idx, field, isNum) => {
@@ -2562,6 +2828,13 @@ function setQuadSearch(val) {
     inp.focus();
     inp.setSelectionRange(val.length, val.length);
   }
+}
+function applyColView(v) {
+  ui.colView = v;
+  if (v === 'exec') ui.colVisible = { region: true, rev: true, margin: true, yoy: true, cost: false, owner: false };
+  else if (v === 'fin') ui.colVisible = { region: true, rev: true, margin: true, yoy: true, cost: true, owner: true };
+  else ui.colVisible = { region: true, rev: true, margin: false, yoy: true, cost: false, owner: true };
+  renderGrid();
 }
 
 function renderCatBar() {

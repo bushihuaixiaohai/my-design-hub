@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/components.html",
-  "total": 40,
-  "generatedAt": "2026-12-12T18:46:58.173Z",
+  "total": 44,
+  "generatedAt": "2026-12-12T18:57:11.693Z",
   "references": [
     {
       "name": "GitHub Primer Forms",
@@ -374,6 +374,39 @@
       "promptSnippet": "【表格样式：四向冻结与左上角搜索明细表（ID: table-sticky-quad-search）】支持纵向冻结表头与按需冻结底部合计行，横向同时冻结最左侧名称列与最右侧“小计/总计”列（四角 z-index:5~6 防穿帮并配边界投影）；左上角首列单元格内置搜索输入框，实时过滤行并动态重算底部合计。"
     },
     {
+      "id": "table-unit-currency-switcher",
+      "name": "币种 / 单位量级 / 数值形态切换表格",
+      "enName": "Currency, Unit Scale & Display Mode Table",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "跨国业务、财务营收与经营看板必备：同一张表支持随时切换币种（CNY/USD/EUR）、量级（元/千/万/百万）以及展示形态（绝对值/占比%/环比Δ%），无需做多张重复报表。",
+      "specs": [
+        "控制组置于表格右上角工具栏：币种选择 + 量级单位分段 + 数值形态分段（绝对值 / 列占比 % / 环比 Δ%）。",
+        "切换量级后自动更新表头括号内单位（如“营收(万元)”）并统一小数位；单元格内不重复写单位。",
+        "切换非本币时，表尾/表头副标题强制显示换算汇率与基准日（如 1 USD = 7.25 CNY），确保审计与汇报口径无争议。"
+      ],
+      "promptSnippet": "【表格功能：币种/单位/形态切换栏（ID: table-unit-currency-switcher）】表格右上角提供三合一紧凑切换条（币种 CNY/USD/EUR + 单位量级 元/千/万/百万 + 展示形态 绝对值/占比%/环比Δ%）；切换即时重算数值、同步更新表头单位，并在表尾标明汇率基准日。"
+    },
+    {
+      "id": "table-column-customizer",
+      "name": "自定义列显隐 & 角色视图方案表格",
+      "enName": "Column Chooser & Role-Based Saved Views",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "一张表包含 15~30 个字段，但老板只想看 4 个核心列、财务要看成本税率、运营要看转化指标：通过“角色预设视图 + 齿轮列配置”让每个人只看自己关心的列。",
+      "specs": [
+        "左上角提供快捷「角色视图胶囊」（如老板精简 / 财务全量 / 运营视图），一键切换整套列组合。",
+        "右上角提供「⚙ 列配置」浮层：可自由勾选显示/隐藏单列、恢复默认列配置，并实时显示“当前展示 X / N 列”。"
+      ],
+      "promptSnippet": "【表格功能：自定义列配置与角色视图（ID: table-column-customizer）】表格顶部提供角色预设视图切换（老板精简/财务全量/运营视图）以及右上角“⚙ 列配置”浮层，支持勾选显隐任意列、重置默认并实时提示已显示列数。"
+    },
+    {
       "id": "table-inline-click-edit",
       "name": "单元格点击即编辑表格（类 Excel）",
       "enName": "Inline Click-to-Edit Spreadsheet Grid",
@@ -668,6 +701,42 @@
         "⑤ 左侧竖排 Tab（vertical）：适合 5~10 个较长中文标题的专题报告或系统配置。"
       ],
       "promptSnippet": "【页面内 Tab 导航规范（ID: nav-inpage-tabs）】提供 5 种语义分明的页内 Tab 样式：底部下划线(underline) / 胶囊填充(pill) / 分段控制槽(segmented) / 卡片连接页签(card) / 左侧竖排页签(vertical)。"
+    },
+    {
+      "id": "overlay-modal-drawer",
+      "name": "弹窗与抽屉规范（居中弹窗 / 右侧抽屉 / 二次确认 / 全屏）",
+      "enName": "Modal Dialog, Side Drawer, Confirm & Fullscreen Overlay",
+      "category": "overlay",
+      "tags": [
+        "overlay"
+      ],
+      "categoryZh": "弹窗与浮层交互",
+      "whenToUse": "区分 4 种阻断式浮层的正确用法：短表单用居中弹窗；不挡主表看详情/改复杂表单用右侧抽屉；删除/发布等危险操作用二次确认框；放大看宽表/大图表用全屏弹窗。",
+      "specs": [
+        "① 居中弹窗（Modal · 480~640px）：带半透明暗色遮罩，右上角 × 关闭，底部右对齐「次按钮取消 + 主按钮确认」。",
+        "② 右侧滑出抽屉（Drawer · 480~720px，BI 最推荐）：紧贴右侧全高滑出，保留左侧表格上下文，适合查明细、改配置、看指标口径。",
+        "③ 二次确认框（Confirm · 400px）：带语义警示图标，主按钮写具体动词（如“确认删除 3 条”）而非模糊的“确定”。",
+        "④ 全屏分析弹窗（Fullscreen · 94vw×92vh）：专用于图表放大钻取或超宽明细表专注编辑。"
+      ],
+      "promptSnippet": "【弹窗规范：阻断式浮层体系（ID: overlay-modal-drawer）】按场景精确选用：短表单用居中弹窗(Modal 520px)、查详情/多字段编辑用右侧滑出抽屉(Side Drawer 560px)、高危操作用带明确动词主按钮的二次确认框(Confirm 400px)、图表/宽表放大用全屏弹窗(Fullscreen)。"
+    },
+    {
+      "id": "overlay-popover-toast",
+      "name": "轻浮层与反馈规范（气泡卡 / 悬停提示 / Toast / 顶部横幅）",
+      "enName": "Non-Blocking Overlays: Popover, Tooltip, Toast & Banner",
+      "category": "overlay",
+      "tags": [
+        "overlay"
+      ],
+      "categoryZh": "弹窗与浮层交互",
+      "whenToUse": "不需要打断用户当前操作的轻提示与快捷交互：查看指标公式用 Popover、解释图标用 Tooltip、操作成功回执用 Toast、系统/数据延迟公告用顶部 Banner。",
+      "specs": [
+        "① 气泡交互卡（Popover）：点击触发，带小三角指向源元素，可承载公式说明、快捷筛选或微型表单，点外部即关。",
+        "② 悬停文字提示（Tooltip）：仅放 1~2 行纯文本解释，深色高对比小胶囊，绝不在里面放按钮。",
+        "③ 轻量反馈 Toast：右上角/顶部弹出并在 2~3 秒自动消失（成功绿 ✓ / 报错红 ✕），不阻断操作。",
+        "④ 顶部全局横幅（Alert Banner）：常驻页面顶部通栏（如数据延迟/维护通知），支持右侧快捷动作或关闭按钮。"
+      ],
+      "promptSnippet": "【浮层规范：轻交互与非阻断反馈（ID: overlay-popover-toast）】明确区分：点开看公式/小配置用带指向箭头的 Popover；纯文字解释用深色 Tooltip；操作结果用自动消失的 Toast；全局公告/延迟告警用顶部通栏 Alert Banner。"
     }
   ]
 }
