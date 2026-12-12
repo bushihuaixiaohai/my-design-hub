@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -225,7 +225,7 @@
 
       <div style="display:flex;gap:8px;">
         <button class="btn" onclick="copyText('请先读取我的视觉风格与动效词典：https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/effects.json，按我在对话中指定的固定效果 ID（如 fx-bento-grid、fx-glassmorphism、fx-magnetic-button、fx-scroll-snap）精确实现对应前端视觉或动效。','已复制 72 项词典 JSON 索引提示词')">复制词典索引</button>
-        <button class="btn" id="themeBtn" onclick="toggleTheme()">切换浅色背景</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">切换深色背景</button>
       </div>
     </div>
   </header>
@@ -331,9 +331,9 @@ function renderStage(id) {
       </div>`;
 
     case 'fx-glassmorphism':
-      return `<div style="position:relative;width:100%;height:100%;display:grid;place-items:center;">
-        <div style="position:absolute;width:82px;height:82px;border-radius:50%;background:#ec4899;left:36px;top:14px;filter:blur(2px);"></div>
-        <div style="position:absolute;width:90px;height:90px;border-radius:50%;background:#38bdf8;right:34px;bottom:10px;filter:blur(2px);"></div>
+      return `<div style="position:relative;width:100%;height:100%;border-radius:10px;background:linear-gradient(135deg,#1e1b4b,#0f172a);overflow:hidden;display:grid;place-items:center;">
+        <div style="position:absolute;width:82px;height:82px;border-radius:50%;background:#ec4899;left:28px;top:12px;filter:blur(2px);"></div>
+        <div style="position:absolute;width:90px;height:90px;border-radius:50%;background:#38bdf8;right:26px;bottom:8px;filter:blur(2px);"></div>
         <div style="position:relative;width:210px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,0.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.35);box-shadow:0 8px 32px rgba(0,0,0,0.22);color:#fff;">
           <div style="font-size:10px;letter-spacing:.12em;opacity:.85;">GLASS CARD</div>
           <div style="font-size:15px;font-weight:700;margin-top:6px;">磨砂通透质感</div>
@@ -428,7 +428,7 @@ function renderStage(id) {
       </div>`;
 
     case 'fx-chromatic-aberration':
-      return `<div style="font-size:30px;font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:-3px 0 0 rgba(255,36,88,0.85),3px 0 0 rgba(0,240,255,0.85);">OPTICAL RGB</div>`;
+      return `<div style="width:100%;height:100%;border-radius:10px;background:#0b0e17;display:grid;place-items:center;"><div style="font-size:28px;font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:-3px 0 0 rgba(255,36,88,0.88),3px 0 0 rgba(0,240,255,0.88);">OPTICAL RGB</div></div>`;
 
     case 'fx-liquid-glass':
       return `<div style="width:100%;height:100%;border-radius:10px;background:radial-gradient(circle at 25% 25%,#38bdf8,transparent 48%),radial-gradient(circle at 78% 72%,#c084fc,transparent 50%),#0f172a;display:grid;place-items:center;">
@@ -637,7 +637,7 @@ function renderStage(id) {
 
     case 'fx-text-scramble':
       return `<button class="stage-badge" onclick="runScramble(this.nextElementSibling)">▶ 解码</button>
-      <div class="scram-txt" data-text="DESIGN SYSTEM" onmouseover="runScramble(this)" style="font-family:var(--font-mono);font-size:22px;font-weight:800;letter-spacing:.08em;color:#22d3ee;cursor:pointer;">DESIGN SYSTEM</div>`;
+      <div class="scram-txt" data-text="DESIGN SYSTEM" onmouseover="runScramble(this)" style="font-family:var(--font-mono);font-size:22px;font-weight:800;letter-spacing:.08em;color:var(--primary);cursor:pointer;">DESIGN SYSTEM</div>`;
 
     case 'fx-gradient-text':
       return `<div style="font-size:28px;font-weight:900;background:linear-gradient(90deg,#6366f1,#ec4899,#22d3ee,#6366f1);background-size:200% auto;-webkit-background-clip:text;color:transparent;animation:gradFlow 3s linear infinite;">GRADIENT TYPE</div>`;
@@ -656,7 +656,7 @@ function renderStage(id) {
 
     case 'fx-count-up':
       return `<button class="stage-badge" onclick="runCountUp(this.nextElementSibling)">▶ 重播</button>
-      <div class="cu-num" onclick="runCountUp(this)" style="font-family:var(--font-mono);font-size:32px;font-weight:800;color:#22d3ee;cursor:pointer;">12,840</div>`;
+      <div class="cu-num" onclick="runCountUp(this)" style="font-family:var(--font-mono);font-size:32px;font-weight:800;color:var(--primary);cursor:pointer;">12,840</div>`;
 
     case 'fx-variable-font':
       return `<div style="font-size:28px;animation:varFontBreath 2.8s ease-in-out infinite;">BREATHING</div>`;
@@ -693,7 +693,7 @@ function renderStage(id) {
 
     case 'fx-hero-section':
       return `<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;">
-        <span style="font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(99,102,241,0.2);color:#a5b4fc;font-weight:700;">NEW RELEASE 2.0</span>
+        <span style="font-size:10px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary);font-weight:700;">NEW RELEASE 2.0</span>
         <div style="font-size:19px;font-weight:800;">首屏核心大标题 Hero</div>
         <div style="display:flex;gap:6px;margin-top:4px;"><span style="padding:5px 12px;border-radius:7px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;">立即开始</span><span style="padding:5px 12px;border-radius:7px;border:1px solid var(--border);font-size:11px;">查看演示</span></div>
       </div>`;
