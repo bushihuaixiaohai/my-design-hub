@@ -16,11 +16,11 @@ const OUT_BI_JSON = path.join(REPO_ROOT, 'bi-patterns.json');
 const OUT_BI_HTML = path.join(REPO_ROOT, 'bi-patterns.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部 BI 规范 (26)' },
+  { id: 'all', label: '全部 BI 规范 (28)' },
   { id: 'charts', label: '图表选型图鉴 (7)' },
   { id: 'palettes', label: '数据配色与语义 (3)' },
   { id: 'layouts', label: '看板与报告骨架 (9)' },
-  { id: 'storytelling', label: '结论与洞察排版 (2)' },
+  { id: 'storytelling', label: '结论、排版与异常 (4)' },
   { id: 'governance', label: '口径、筛选与状态 (5)' },
 ];
 
@@ -319,6 +319,33 @@ const PATTERNS = [
       '图表右侧配 1/3 宽度的洞察批注卡，按「现象 Finding → 归因 Why → 建议 Action」三点提炼，并高亮关键数字。',
     ],
     promptSnippet: '【汇报模块：结论前置标题与洞察批注（ID: bi-action-title-callout）】图表主标题必须写明结论（非仅写指标名），副标题标注数据口径与单位；图表右侧配 2:1 宽度的洞察批注卡，结构化列出“现象 / 归因 / 建议”。',
+  },
+  {
+    id: 'bi-typo-cjk-scale',
+    name: '中英数混排与 6 档报告字号阶梯规范',
+    enName: 'CJK + Latin Typography & 6-Step Report Type Scale',
+    category: 'storytelling',
+    categoryZh: '结论、排版与异常',
+    whenToUse: '彻底解决 AI 写中文分析报告时常见的“英文发虚、行距太挤、中英文黏在一起、字号忽大忽小、单位抢了数字风头”等专业排版问题。',
+    specs: [
+      '字体栈永远“西文在前、中文在后”（Inter / PingFang SC / Microsoft YaHei），中文正文行高锁定 1.65~1.8，禁止大段中文斜体，中英/数字间留半角空格。',
+      '全篇严格锁定 6 档字号：H1 封面 32px / H2 大章 21px / H3 图表结论 16px / 正文 14~15px / 表格 13px / 口径注释 12px（底线 ≥ 11px）。',
+      '数字开启 tabular-nums 右对齐；前缀符号（¥/$）与后缀单位（万/M）降小 1~2 档且淡化，突出核心数值。',
+    ],
+    promptSnippet: '【排版规范：中英数混排与 6 档字号阶梯（ID: bi-typo-cjk-scale）】西文字体优先于中文字体，中文正文行高 1.7、禁用斜体、中英数字间留空格；全篇严控 6 档字号（32/21/16/14/13/12px）；数值启用 tabular-nums 且淡化缩小前后单位符号。',
+  },
+  {
+    id: 'bi-highlight-anomaly',
+    name: '报告 4 级 Highlight 强调 & 4 级数字异常提醒',
+    enName: '4-Level Report Highlighting & Numeric Anomaly Alerts',
+    category: 'storytelling',
+    categoryZh: '结论、排版与异常',
+    whenToUse: '让报告里的重点结论和异常数据一眼跳出来，又绝不变成“满屏红字花花绿绿”：按轻重缓急严格区分 4 级文本强调与 4 级异常预警。',
+    specs: [
+      '报告内 4 级强调：L1 加粗深墨词 → L2 淡黄/淡主色荧光笔标记（每屏 ≤ 3 处）→ L3 彩色粗下划线 → L4 3px 左竖线结论框。',
+      '数字异常 4 级提醒：① 轻度关注（淡黄底 + 右上角小黄点）、② 中度预警（语义胶囊 + 方向箭头）、③ 严重超标（红框 + ⚠ 图标 + 明确写出阈值对照，兼顾黑白打印与色弱）、④ 实时 P0 告警（脉冲红点）。',
+    ],
+    promptSnippet: '【强调与告警规范（ID: bi-highlight-anomaly）】正文强调分 4 级（加粗深墨 / 荧光笔底块限每屏≤3处 / 彩色粗下划线 / 左竖线结论框）；数字异常分 4 级（淡黄关注格 / 语义箭头胶囊 / 红框+⚠图标+阈值对照 / 脉冲红点 P0），绝不单靠变红表达异常。',
   },
 
   // --- 5. BI Governance, Filter & Number Rules (2) ---
@@ -621,6 +648,7 @@ const html = `<!DOCTYPE html>
     opacity: 0; transform: translateY(-8px); pointer-events: none; transition: all .2s;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
+  @keyframes p0Pulse { 0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.65);} 50%{box-shadow:0 0 0 6px rgba(220,38,38,0);} }
 </style>
 </head>
 <body>
@@ -636,8 +664,8 @@ const html = `<!DOCTYPE html>
 
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
-        <a class="nav-pill" href="./components.html">表单与组件图鉴 (44)</a>
-        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (26)</a>
+        <a class="nav-pill" href="./components.html">表单与组件图鉴 (45)</a>
+        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (28)</a>
         <a class="nav-pill" href="./effects.html">视觉与动效词典 (72)</a>
       </nav>
 
@@ -706,6 +734,7 @@ const ui = {
   storyStep: 0,
   cmpBench: 'budget',
   dataState: 'skeleton',
+  typoGood: true,
 };
 
 let toastTimer = null;
@@ -1421,6 +1450,71 @@ function renderDemo(id) {
           <div><strong>现象：</strong>华东单区占比升至 46%</div>
           <div><strong>归因：</strong>金融大客续约率 +9%</div>
           <div><strong>建议：</strong>将华东方案复制到华南</div>
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-typo-cjk-scale') {
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <span style="font-size:11.5px;color:var(--c-muted);font-weight:600;">中英数混排对比：</span>
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-xs \${ui.typoGood?'primary':''}" onclick="ui.typoGood=true;renderGrid()">✅ 专业中英数规范</button>
+          <button class="btn btn-xs \${!ui.typoGood?'primary':''}" onclick="ui.typoGood=false;renderGrid()">❌ 常见不规范排版</button>
+        </div>
+      </div>
+      \${ui.typoGood ? \`
+        <div style="padding:10px 12px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;"><span style="font-size:20px;font-weight:800;line-height:1.2;">H2 大章标题 21px</span><span class="num" style="font-size:11px;color:var(--c-muted);">700 · LH 1.3</span></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;"><span style="font-size:15px;font-weight:700;">H3 图表结论标题 16px</span><span class="num" style="font-size:11px;color:var(--c-muted);">600 · LH 1.4</span></div>
+          <div style="font-size:13.5px;line-height:1.72;color:var(--c-ink);">正文 14px（行高 1.7）：2026 Q4 华东区净营收达 <strong class="num"><span style="font-size:11px;opacity:.6;">¥</span> 1,284.5 <span style="font-size:11px;opacity:.6;">万</span></strong>，同比增长 <strong class="num" style="color:\${pos};">+24.6%</strong>。</div>
+          <div style="font-size:11.5px;color:var(--c-muted);">Meta 注释 12px：西文优先字体栈 · 中英数字留空隙 · 单位降权 · tabular-nums</div>
+        </div>
+      \` : \`
+        <div style="padding:10px 12px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px dashed var(--c-danger);font-size:13px;line-height:1.25;color:var(--c-muted);">
+          <div style="font-style:italic;margin-bottom:4px;">❌反例：2026Q4华东区净营收达¥1284.5万，同比增长24.6%，行距太挤、中英文黏连、中文斜体锯齿、前后单位与主数字同大抢眼、注释小到9px看不清。</div>
+        </div>
+      \`}
+    </div>\`;
+  }
+
+  if (id === 'bi-highlight-anomaly') {
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:12px;">
+      <!-- 4-level report text highlighting -->
+      <div style="font-size:12.5px;line-height:1.8;color:var(--c-muted);">
+        <div style="font-size:11px;font-weight:700;color:var(--c-ink);margin-bottom:4px;">报告内 4 级强调：</div>
+        本季 <strong style="color:var(--c-ink);">L1 加粗关键词</strong> 保持稳健，其中
+        <mark style="background:color-mix(in srgb,var(--c-warning) 24%,transparent);color:var(--c-ink);padding:1px 5px;border-radius:4px;font-weight:700;">L2 荧光笔高亮核心结论（每屏≤3处）</mark>，
+        同时 <span style="color:var(--c-ink);font-weight:600;border-bottom:2.5px solid var(--c-primary);padding-bottom:1px;">L3 彩色粗下划线观点句</span> 建议重点推进。
+        <div style="margin-top:6px;padding:6px 10px;border-left:3px solid var(--c-primary);background:color-mix(in srgb,var(--c-primary) 7%,var(--c-surface));color:var(--c-ink);border-radius:0 6px 6px 0;font-size:12px;">
+          <strong>L4 左竖线结论框：</strong>整段核心洞察独立成块，一眼聚焦。
+        </div>
+      </div>
+
+      <!-- 4-level numeric anomaly alerts -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--c-ink);margin-bottom:6px;">数字异常 4 级视觉提醒：</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;font-size:11.5px;">
+          <div style="padding:7px 9px;border-radius:6px;position:relative;background:color-mix(in srgb,var(--c-warning) 11%,var(--c-surface));border:1px solid color-mix(in srgb,var(--c-warning) 30%,transparent);">
+            <span style="position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--c-warning);"></span>
+            <div style="color:var(--c-muted);">① 轻度关注（淡黄底+角点）</div>
+            <strong class="num">84.2%（逼近 85% 线）</strong>
+          </div>
+          <div style="padding:7px 9px;border-radius:6px;background:var(--c-canvas);border:1px solid var(--c-border);display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:var(--c-muted);">② 中度预警</span>
+            <span class="num" style="padding:2px 7px;border-radius:99px;font-weight:700;background:color-mix(in srgb,\${neg} 14%,var(--c-surface));color:\${neg};">↓ -8.4% 预警</span>
+          </div>
+          <div style="padding:7px 9px;border-radius:6px;background:color-mix(in srgb,var(--c-danger) 10%,var(--c-surface));border:1px solid var(--c-danger);color:var(--c-danger);font-weight:700;">
+            <div>③ 严重超标（图标+阈值）</div>
+            <span class="num">⚠ 3.85%（超红线 &gt;2.0%）</span>
+          </div>
+          <div style="padding:7px 9px;border-radius:6px;background:var(--c-canvas);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:space-between;">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c-danger);">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--c-danger);animation:p0Pulse 1.6s infinite;"></span>④ 实时 P0
+            </span>
+            <strong class="num" style="color:var(--c-danger);">延迟 820ms</strong>
+          </div>
         </div>
       </div>
     </div>\`;

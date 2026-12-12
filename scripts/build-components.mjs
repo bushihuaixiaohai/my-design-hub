@@ -16,10 +16,10 @@ const OUT_COMP_JSON = path.join(REPO_ROOT, 'components.json');
 const OUT_COMP_HTML = path.join(REPO_ROOT, 'components.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部组件 (44)' },
+  { id: 'all', label: '全部组件 (45)' },
   { id: 'table', label: '表格展示方式 (16)' },
   { id: 'kpi', label: 'KPI 指标卡 (5)' },
-  { id: 'layout-nav', label: '页面宽度与导航 (4)' },
+  { id: 'layout-nav', label: '页面宽度与导航 (5)' },
   { id: 'overlay', label: '弹窗与浮层交互 (2)' },
   { id: 'section-divider', label: '页面章节分隔 (5)' },
   { id: 'hierarchy', label: '树状与层级结构' },
@@ -641,6 +641,22 @@ const COMPONENTS = [
     ],
     promptSnippet: '【页面内 Tab 导航规范（ID: nav-inpage-tabs）】提供 5 种语义分明的页内 Tab 样式：底部下划线(underline) / 胶囊填充(pill) / 分段控制槽(segmented) / 卡片连接页签(card) / 左侧竖排页签(vertical)。',
   },
+  {
+    id: 'layout-page-header',
+    name: '报告与看板页眉规范（4 种高度：极简 / 双层 / 封面高页眉 / 滚动自动收缩）',
+    enName: 'Page Header Standards (Slim / Two-Row / Hero / Shrinking)',
+    category: 'layout-nav',
+    tags: ['layout-nav'],
+    categoryZh: '页面宽度与导航',
+    whenToUse: '决定页面顶部页眉是做矮省空间（BI 看板/宽表）还是做高定基调（正式 HTML 报告/PDF），或者用“首屏高页眉 + 滚下自动缩成 48px 吸顶条”两全其美！',
+    specs: [
+      '① 极简紧凑页眉（slim · 48~56px）：仅放站点名/报告简称 + 1~2 个主按钮，把最大纵向空间留给数据。',
+      '② 标准双层页头（two-row · 88~112px）：上行放面包屑/标题/主操作，下行放元数据条（周期/T+1时间/汇报人）或一级 Tab。',
+      '③ 封面叙事高页眉（hero · 180~260px）：期数眉标 + 大号结论标题 + 2~3 行背景导语 + 完整元信息带，适合正式分析报告（不吸顶）。',
+      '④ 滚动自动收缩页眉（shrink）：顶部展示高页眉，向下滚动自动平滑收缩成 48px 极简吸顶条（吸顶条严格 ≤ 64px 防遮挡）。',
+    ],
+    promptSnippet: '【页眉高度与结构规范（ID: layout-page-header）】按页面定位选用：极简紧凑页眉(slim 52px)、标准双层页头(two-row 96px)、封面叙事高页眉(hero 200px 不吸顶)或滚动收缩混合页眉(shrink：顶部200px滚下自动缩为48px吸顶条)。',
+  },
   // --- 2 Overlay / Modal / Drawer Patterns ---
   {
     id: 'overlay-modal-drawer',
@@ -1053,14 +1069,14 @@ const html = `<!DOCTYPE html>
         <div class="brand-mark">UI</div>
         <div>
           <h1>表单与结构组件图鉴</h1>
-          <p>看图选组件 · 44 类企业表格 / KPI / 页面宽度与导航 / 弹窗 / 表单可交互样板 · 一键复制给线上 Agent</p>
+          <p>看图选组件 · 45 类企业表格 / KPI / 页面宽度与页眉导航 / 弹窗 / 表单可交互样板 · 一键复制给线上 Agent</p>
         </div>
       </div>
 
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
-        <a class="nav-pill active" href="./components.html">表单与组件图鉴 (44)</a>
-        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (26)</a>
+        <a class="nav-pill active" href="./components.html">表单与组件图鉴 (45)</a>
+        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (28)</a>
         <a class="nav-pill" href="./effects.html">视觉与动效词典 (72)</a>
       </nav>
 
@@ -1186,6 +1202,7 @@ const ui = {
   colVisible: { region: true, rev: true, margin: true, yoy: true, cost: false, owner: false },
   ovType: 'drawer',
   popOpen: true,
+  hdrMode: 'shrink',
 };
 
 let toastTimer = null;
@@ -1246,12 +1263,14 @@ function copySingleComp(id) {
   const snLabels = { rail: '极简左竖线大纲（rail）', pill: '柔和胶囊高亮侧栏（pill）', collapsible: '可折叠收起窄图标侧栏（collapsible）', floating: '悬浮带阅读进度目录卡（floating）' };
   const tbLabels = { underline: '底部下划线 Tab（underline）', pill: '胶囊填充 Tab（pill）', segmented: '分段控制槽 Tab（segmented）', card: '卡片连接页签（card）', vertical: '左侧竖排 Tab（vertical）' };
   const ovLabels = { modal: '居中弹窗（Center Modal · 520px）', drawer: '右侧滑出抽屉（Side Drawer · 560px）', confirm: '高危二次确认框（Confirm Dialog · 400px）', fullscreen: '全屏沉浸分析弹窗（Fullscreen Modal）' };
+  const hdrLabels = { slim: '极简紧凑页眉（52px · 仅站点名与主按钮）', 'two-row': '标准双层页头（96px · 标题操作+元数据/Tab）', hero: '封面叙事型高页眉（200px · 导语与完整元数据，随页面滚走）', shrink: '滚动收缩混合页眉（顶部200px高页眉 → 滚下自动缩成48px吸顶条）' };
   let txt = comp.promptSnippet;
   if (id === 'table-multi-header') txt += \`\\n当前选定表头风格：\${mhLabels[ui.mhStyle]}（\${ui.mhStyle}）\`;
   if (id === 'layout-page-width') txt += \`\\n当前选定页面容器宽度：\${pwLabels[ui.pageWidthMode]}\`;
   if (id === 'nav-sidebar-styles') txt += \`\\n当前选定侧边栏导航风格：\${snLabels[ui.sideNavStyle]}\`;
   if (id === 'nav-inpage-tabs') txt += \`\\n当前选定页内 Tab 风格：\${tbLabels[ui.tabStyle]}\`;
   if (id === 'overlay-modal-drawer') txt += \`\\n当前选定弹窗形态：\${ovLabels[ui.ovType]}\`;
+  if (id === 'layout-page-header') txt += \`\\n当前选定页眉规范：\${hdrLabels[ui.hdrMode]}\`;
   txt += '\\n规范细节：\\n' + comp.specs.map((x, i) => \`\${i+1}. \${x}\`).join('\\n');
   if (skin && skin.rawUrl) {
     txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
@@ -2736,6 +2755,59 @@ function renderDemo(id) {
     </div>\`;
   }
 
+  if (id === 'layout-page-header') {
+    const m = ui.hdrMode;
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        \${[['slim','① 极简紧凑 (52px)'],['two-row','② 标准双层 (96px)'],['hero','③ 封面高页眉 (200px)'],['shrink','④ 滚动自动收缩（可滚体验）']].map(([k,l])=>\`<button class="btn btn-xs \${m===k?'primary':''}" onclick="ui.hdrMode='\${k}';renderGrid()">\${l}</button>\`).join('')}
+      </div>
+      \${m === 'slim' ? \`
+        <div style="border:1px solid var(--c-border);border-radius:var(--r-btn);overflow:hidden;">
+          <div style="height:48px;padding:0 14px;background:var(--c-surface);border-bottom:1px solid var(--c-border);display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;"><span style="width:22px;height:22px;border-radius:6px;background:var(--c-primary);color:var(--c-on-primary);display:grid;place-items:center;font-size:10px;font-weight:800;">BI</span><strong style="font-size:13.5px;">营收监控看板</strong></div>
+            <div style="display:flex;gap:6px;"><button class="btn btn-xs">刷新</button><button class="btn btn-xs primary">导出</button></div>
+          </div>
+          <div style="padding:26px 14px;background:var(--c-canvas);text-align:center;font-size:12px;color:var(--c-muted);">最大屏高留给下方图表与宽表（吸顶也绝不遮挡）</div>
+        </div>
+      \` : m === 'two-row' ? \`
+        <div style="border:1px solid var(--c-border);border-radius:var(--r-btn);overflow:hidden;">
+          <div style="padding:10px 14px;background:var(--c-surface);border-bottom:1px solid var(--c-border);display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><div style="font-size:10.5px;color:var(--c-muted);">经营分析 / 季度复盘</div><strong style="font-size:15px;">2026 Q4 经营分析总览</strong> <span class="d-pill">已发布</span></div>
+              <div style="display:flex;gap:6px;"><button class="btn btn-xs">分享</button><button class="btn btn-xs primary">导出 PDF</button></div>
+            </div>
+            <div style="display:flex;gap:14px;font-size:11.5px;color:var(--c-muted);padding-top:6px;border-top:1px solid var(--c-border);">
+              <span>周期：2026.10–12</span><span>数据更新：T+1 01:00</span><span>汇报：商业分析部</span>
+            </div>
+          </div>
+          <div style="padding:18px 14px;background:var(--c-canvas);text-align:center;font-size:12px;color:var(--c-muted);">正文数据区</div>
+        </div>
+      \` : m === 'hero' ? \`
+        <div style="border:1px solid var(--c-border);border-radius:var(--r-btn);overflow:hidden;">
+          <div style="padding:16px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--c-primary) 13%,var(--c-surface)),var(--c-surface));border-bottom:1px solid var(--c-border);">
+            <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--c-primary);">EXECUTIVE REPORT · 2026 Q4 · 内部资料</div>
+            <div style="font-size:18px;font-weight:800;margin:5px 0 6px;">华东大区增长 24%，驱动 Q4 净营收超额 12% 达成</div>
+            <p style="margin:0 0 10px;font-size:12px;color:var(--c-muted);line-height:1.55;">本报告汇总 2026 年第四季度各区域签约额、续费留存与获客效率，重点拆解华东标杆打法及 SMB 渠道转化瓶颈，并提出下季度 3 项落地动作。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--c-muted);"><span>撰写：商业分析团队</span><span>统计口径：含税签约额</span><span>更新：2026-12-13</span></div>
+          </div>
+        </div>
+      \` : \`
+        <div onscroll="onShrinkHdr(this)" style="height:164px;overflow-y:auto;border:1px solid var(--c-border);border-radius:var(--r-btn);background:var(--c-canvas);position:relative;">
+          <div class="sh-mini" style="position:sticky;top:0;z-index:4;height:40px;padding:0 12px;background:var(--c-surface);border-bottom:1px solid var(--c-border);display:none;align-items:center;justify-content:space-between;box-shadow:0 3px 10px rgba(0,0,0,0.08);">
+            <strong style="font-size:12.5px;">Q4 经营复盘报告（已自动收缩为 40px 吸顶条）</strong>
+            <button class="btn btn-xs primary">导出 PDF</button>
+          </div>
+          <div style="padding:14px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c-primary) 12%,var(--c-surface)),var(--c-surface));border-bottom:1px solid var(--c-border);">
+            <div style="font-size:10.5px;font-weight:700;color:var(--c-primary);">↓ 在此框内向下滚动体验“高页眉 → 极简吸顶条”收缩 ↓</div>
+            <div style="font-size:16px;font-weight:800;margin:4px 0;">2026 Q4 经营深度复盘报告</div>
+            <div style="font-size:11.5px;color:var(--c-muted);">开篇完整展示背景导语与统计口径，向下滚动正文后顶部自动切换为极简 48px 吸顶条，既气派又不遮挡内容。</div>
+          </div>
+          <div style="padding:14px 16px;font-size:12px;color:var(--c-muted);line-height:2.2;">第一章 · 核心结论摘要<br>第二章 · 华东大区增长拆解<br>第三章 · 渠道转化漏斗与异常排查<br>第四章 · 2027 Q1 行动建议与预算申请</div>
+        </div>
+      \`}
+    </div>\`;
+  }
+
   // form-validation-states
   return \`<div class="demo-box" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
     <div>
@@ -2836,6 +2908,10 @@ function applyColView(v) {
   else if (v === 'fin') ui.colVisible = { region: true, rev: true, margin: true, yoy: true, cost: true, owner: true };
   else ui.colVisible = { region: true, rev: true, margin: false, yoy: true, cost: false, owner: true };
   renderGrid();
+}
+function onShrinkHdr(el) {
+  const bar = el.querySelector('.sh-mini');
+  if (bar) bar.style.display = el.scrollTop > 52 ? 'flex' : 'none';
 }
 
 function renderCatBar() {

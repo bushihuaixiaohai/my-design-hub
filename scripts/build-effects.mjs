@@ -347,8 +347,8 @@ const html = `<!DOCTYPE html>
 
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌规范</a>
-        <a class="nav-pill" href="./components.html">表单与组件 (44)</a>
-        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报 (26)</a>
+        <a class="nav-pill" href="./components.html">表单与组件 (45)</a>
+        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报 (28)</a>
         <a class="nav-pill active" href="./effects.html">视觉与动效词典 (72)</a>
       </nav>
 

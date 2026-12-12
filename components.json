@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/components.html",
-  "total": 44,
-  "generatedAt": "2026-12-12T19:10:00.657Z",
+  "total": 45,
+  "generatedAt": "2026-12-12T19:28:37.018Z",
   "references": [
     {
       "name": "GitHub Primer Forms",
@@ -701,6 +701,24 @@
         "⑤ 左侧竖排 Tab（vertical）：适合 5~10 个较长中文标题的专题报告或系统配置。"
       ],
       "promptSnippet": "【页面内 Tab 导航规范（ID: nav-inpage-tabs）】提供 5 种语义分明的页内 Tab 样式：底部下划线(underline) / 胶囊填充(pill) / 分段控制槽(segmented) / 卡片连接页签(card) / 左侧竖排页签(vertical)。"
+    },
+    {
+      "id": "layout-page-header",
+      "name": "报告与看板页眉规范（4 种高度：极简 / 双层 / 封面高页眉 / 滚动自动收缩）",
+      "enName": "Page Header Standards (Slim / Two-Row / Hero / Shrinking)",
+      "category": "layout-nav",
+      "tags": [
+        "layout-nav"
+      ],
+      "categoryZh": "页面宽度与导航",
+      "whenToUse": "决定页面顶部页眉是做矮省空间（BI 看板/宽表）还是做高定基调（正式 HTML 报告/PDF），或者用“首屏高页眉 + 滚下自动缩成 48px 吸顶条”两全其美！",
+      "specs": [
+        "① 极简紧凑页眉（slim · 48~56px）：仅放站点名/报告简称 + 1~2 个主按钮，把最大纵向空间留给数据。",
+        "② 标准双层页头（two-row · 88~112px）：上行放面包屑/标题/主操作，下行放元数据条（周期/T+1时间/汇报人）或一级 Tab。",
+        "③ 封面叙事高页眉（hero · 180~260px）：期数眉标 + 大号结论标题 + 2~3 行背景导语 + 完整元信息带，适合正式分析报告（不吸顶）。",
+        "④ 滚动自动收缩页眉（shrink）：顶部展示高页眉，向下滚动自动平滑收缩成 48px 极简吸顶条（吸顶条严格 ≤ 64px 防遮挡）。"
+      ],
+      "promptSnippet": "【页眉高度与结构规范（ID: layout-page-header）】按页面定位选用：极简紧凑页眉(slim 52px)、标准双层页头(two-row 96px)、封面叙事高页眉(hero 200px 不吸顶)或滚动收缩混合页眉(shrink：顶部200px滚下自动缩为48px吸顶条)。"
     },
     {
       "id": "overlay-modal-drawer",

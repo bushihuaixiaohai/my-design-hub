@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/bi-patterns.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/bi-patterns.html",
-  "total": 26,
-  "generatedAt": "2026-12-12T19:10:00.713Z",
+  "total": 28,
+  "generatedAt": "2026-12-12T19:28:37.075Z",
   "palettes": {
     "categorical": [
       "#2563eb",
@@ -336,6 +336,33 @@
         "图表右侧配 1/3 宽度的洞察批注卡，按「现象 Finding → 归因 Why → 建议 Action」三点提炼，并高亮关键数字。"
       ],
       "promptSnippet": "【汇报模块：结论前置标题与洞察批注（ID: bi-action-title-callout）】图表主标题必须写明结论（非仅写指标名），副标题标注数据口径与单位；图表右侧配 2:1 宽度的洞察批注卡，结构化列出“现象 / 归因 / 建议”。"
+    },
+    {
+      "id": "bi-typo-cjk-scale",
+      "name": "中英数混排与 6 档报告字号阶梯规范",
+      "enName": "CJK + Latin Typography & 6-Step Report Type Scale",
+      "category": "storytelling",
+      "categoryZh": "结论、排版与异常",
+      "whenToUse": "彻底解决 AI 写中文分析报告时常见的“英文发虚、行距太挤、中英文黏在一起、字号忽大忽小、单位抢了数字风头”等专业排版问题。",
+      "specs": [
+        "字体栈永远“西文在前、中文在后”（Inter / PingFang SC / Microsoft YaHei），中文正文行高锁定 1.65~1.8，禁止大段中文斜体，中英/数字间留半角空格。",
+        "全篇严格锁定 6 档字号：H1 封面 32px / H2 大章 21px / H3 图表结论 16px / 正文 14~15px / 表格 13px / 口径注释 12px（底线 ≥ 11px）。",
+        "数字开启 tabular-nums 右对齐；前缀符号（¥/$）与后缀单位（万/M）降小 1~2 档且淡化，突出核心数值。"
+      ],
+      "promptSnippet": "【排版规范：中英数混排与 6 档字号阶梯（ID: bi-typo-cjk-scale）】西文字体优先于中文字体，中文正文行高 1.7、禁用斜体、中英数字间留空格；全篇严控 6 档字号（32/21/16/14/13/12px）；数值启用 tabular-nums 且淡化缩小前后单位符号。"
+    },
+    {
+      "id": "bi-highlight-anomaly",
+      "name": "报告 4 级 Highlight 强调 & 4 级数字异常提醒",
+      "enName": "4-Level Report Highlighting & Numeric Anomaly Alerts",
+      "category": "storytelling",
+      "categoryZh": "结论、排版与异常",
+      "whenToUse": "让报告里的重点结论和异常数据一眼跳出来，又绝不变成“满屏红字花花绿绿”：按轻重缓急严格区分 4 级文本强调与 4 级异常预警。",
+      "specs": [
+        "报告内 4 级强调：L1 加粗深墨词 → L2 淡黄/淡主色荧光笔标记（每屏 ≤ 3 处）→ L3 彩色粗下划线 → L4 3px 左竖线结论框。",
+        "数字异常 4 级提醒：① 轻度关注（淡黄底 + 右上角小黄点）、② 中度预警（语义胶囊 + 方向箭头）、③ 严重超标（红框 + ⚠ 图标 + 明确写出阈值对照，兼顾黑白打印与色弱）、④ 实时 P0 告警（脉冲红点）。"
+      ],
+      "promptSnippet": "【强调与告警规范（ID: bi-highlight-anomaly）】正文强调分 4 级（加粗深墨 / 荧光笔底块限每屏≤3处 / 彩色粗下划线 / 左竖线结论框）；数字异常分 4 级（淡黄关注格 / 语义箭头胶囊 / 红框+⚠图标+阈值对照 / 脉冲红点 P0），绝不单靠变红表达异常。"
     },
     {
       "id": "bi-global-filter-freshness",

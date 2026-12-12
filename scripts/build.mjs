@@ -1209,10 +1209,10 @@ const html = `<!DOCTYPE html>
           品牌设计规范 <span class="view-count" id="brandsTotalBadge">134</span>
         </button>
         <a class="view-btn" href="./components.html" style="text-decoration:none;">
-          表单与组件图鉴 <span class="view-count">44</span>
+          表单与组件图鉴 <span class="view-count">45</span>
         </a>
         <a class="view-btn" href="./bi-patterns.html" style="text-decoration:none;">
-          BI 与汇报规范 <span class="view-count">26</span>
+          BI 与汇报规范 <span class="view-count">28</span>
         </a>
         <a class="view-btn" href="./effects.html" style="text-decoration:none;">
           视觉与动效词典 <span class="view-count">72</span>
