@@ -1,0 +1,1068 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..');
+
+const REPO_OWNER = 'bushihuaixiaohai';
+const REPO_NAME = 'my-design-hub';
+const BRANCH = 'main';
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}`;
+
+const INDEX_JSON_PATH = path.join(REPO_ROOT, 'index.json');
+const OUT_BI_JSON = path.join(REPO_ROOT, 'bi-patterns.json');
+const OUT_BI_HTML = path.join(REPO_ROOT, 'bi-patterns.html');
+
+const CATEGORIES = [
+  { id: 'all', label: '全部 BI 规范 (16)' },
+  { id: 'charts', label: '图表选型图鉴 (6)' },
+  { id: 'palettes', label: '数据配色与语义 (3)' },
+  { id: 'layouts', label: '看板与报告骨架 (3)' },
+  { id: 'storytelling', label: '结论与洞察排版 (2)' },
+  { id: 'governance', label: '口径、筛选与数值 (2)' },
+];
+
+const BI_REFS = [
+  { name: 'FT Visual Vocabulary', repo: 'Financial-Times/chart-doctor', url: 'https://github.com/Financial-Times/chart-doctor', focus: '金融时报权威图表选型矩阵：按数据关系（变化/对比/构成/分布/排名）精准选图' },
+  { name: 'IBCS Standards', repo: 'IBCS-Association', url: 'https://www.ibcs.com/', focus: '国际商业沟通标准：统一报表口径、单位标注、正负色彩语义与标题结构' },
+  { name: 'AntV Visualization Spec', repo: 'antvis/G2', url: 'https://github.com/antvis/G2', focus: '蚂蚁 AntV 企业级数据可视化设计语言、色板系统与统计图表交互规范' },
+  { name: 'Apache ECharts', repo: 'apache/echarts', url: 'https://github.com/apache/echarts', focus: '最常用的前端 BI 图表库，可直接套用本页导出的分类/顺序/发散色板数组' },
+];
+
+const PATTERNS = [
+  // --- 1. Charts (6) ---
+  {
+    id: 'bi-chart-waterfall',
+    name: '瀑布图（增减归因分析）',
+    enName: 'Waterfall Chart',
+    category: 'charts',
+    categoryZh: '图表选型图鉴',
+    whenToUse: '向管理层解释“从上期到本期，哪些正向因素拉高了、哪些负向因素拖低了”（如利润归因、预算偏差、MRR 净增拆解）。',
+    specs: [
+      '首尾两柱（期初值 / 期末值）从 0 基线起画并使用中性深色或主色；中间增减柱悬空衔接，并用浅虚线水平串联。',
+      '正向增量与负向减量严格遵循全局涨跌语义色，每根柱子顶部直接标注带 +/- 符号的具体数值。',
+    ],
+    promptSnippet: '【BI 图表：瀑布图（ID: bi-chart-waterfall / Waterfall Chart）】用于期初到期末的增减归因拆解：首尾总计柱落地着色，中间增减柱悬空并用虚线衔接，直接标注带 +/- 号数值。',
+  },
+  {
+    id: 'bi-chart-bullet',
+    name: '子弹图（目标达成对比）',
+    enName: 'Bullet Chart',
+    category: 'charts',
+    categoryZh: '图表选型图鉴',
+    whenToUse: '替代笨重的仪表盘（Gauge），在一行紧凑空间内同时展示“实际完成值 + 目标红线 + 差/良/优区间”，最适合 KPI 考核与大区目标对比。',
+    specs: [
+      '底层用 3 档由深到浅的中性灰带表示“不及格 / 良好 / 优秀”区间。',
+      '中间细实心主色条表示实际完成值，垂直短粗标线表示目标基准线，右侧直接标出完成百分比。',
+    ],
+    promptSnippet: '【BI 图表：子弹图（ID: bi-chart-bullet / Bullet Chart）】用紧凑水平条替代圆盘仪表：底层三档灰带表示区间，中间实心主色条表示实际值，垂直目标线标示基准，右侧标注达成率。',
+  },
+  {
+    id: 'bi-chart-hbar-rank',
+    name: '水平条形排名图（长标签 Top N）',
+    enName: 'Horizontal Ranked Bar Chart',
+    category: 'charts',
+    categoryZh: '图表选型图鉴',
+    whenToUse: '展示渠道、商品、客户、区域的 Top 5 / Top 10 排名。当分类名称是较长中文时，水平条形图远比竖柱状图清晰（无需斜着排文字）。',
+    specs: [
+      '严格按数值从大到小降序排列；Top 1 或重点关注项用品牌主色高亮，其余项用柔和灰或浅主色。',
+      '数值直接标注在每个条形右侧末端，省去底部 X 轴网格线噪音（Direct Labeling）。',
+    ],
+    promptSnippet: '【BI 图表：水平排名条形图（ID: bi-chart-hbar-rank）】按数值降序排列，左侧横向展示完整中文分类名，重点项用主色高亮、其余用中性浅灰，数值直接标注在条形末端并隐藏多余网格线。',
+  },
+  {
+    id: 'bi-chart-funnel',
+    name: '转化漏斗图（带相邻转化率）',
+    enName: 'Conversion Funnel Chart',
+    category: 'charts',
+    categoryZh: '图表选型图鉴',
+    whenToUse: '分析用户增长、销售商机、电商下单等有明确先后阶段的流程流失点，一眼定位“掉得最狠的那一步”。',
+    specs: [
+      '每层清晰标注「阶段名称 + 绝对人数/单量 + 相对首步总转化率」。',
+      '相邻两层之间用箭头标注「环节转化率（Step Conversion）」，流失最严重环节可用预警色高亮提示。',
+    ],
+    promptSnippet: '【BI 图表：转化漏斗图（ID: bi-chart-funnel）】逐层展示各环节绝对量与整体转化率，并在相邻阶段之间明确标出单步转化率，突出流失最严重的瓶颈环节。',
+  },
+  {
+    id: 'bi-chart-heatmap',
+    name: '矩阵热力图（双维度密度分布）',
+    enName: 'Matrix Heatmap',
+    category: 'charts',
+    categoryZh: '图表选型图鉴',
+    whenToUse: '同时看两个分类维度的交叉强弱（如“星期一~周日 × 24小时”订单高峰、“大区 × 产品线”毛利率分布）。',
+    specs: [
+      '使用单色顺序色阶（浅 → 深），色阶越深数值越高；深色格子内文字自动切白色保证可读性。',
+      '顶部或底部配简洁色阶图例（低 → 高），悬停或格内直接显示精确值。',
+    ],
+    promptSnippet: '【BI 图表：矩阵热力图（ID: bi-chart-heatmap）】采用单色由浅入深顺序色阶呈现双维度交叉分布，格内直接标注数值且按背景明度自动反白文字，配套低-高色阶图例。',
+  },
+  {
+    id: 'bi-chart-quadrant',
+    name: '四象限气泡图（战略矩阵分析）',
+    enName: 'Quadrant Bubble / Scatter Chart',
+    category: 'charts',
+    categoryZh: '图表选型图鉴',
+    whenToUse: '同时衡量 3 个维度（X 轴效率/增速、Y 轴毛利/留存、气泡面积代表规模），做波士顿矩阵、渠道投放优先级或客户分层汇报。',
+    specs: [
+      '用中位数或均值虚线十字切分 4 个象限，四角淡色标注业务象限名（如“明星扩张 / 潜力孵化 / 现金牛 / 止损优化”）。',
+      '气泡半透明填充 + 清晰边框避免遮挡，重点气泡直接引出名称标签。',
+    ],
+    promptSnippet: '【BI 图表：四象限气泡分析图（ID: bi-chart-quadrant）】以均值/目标虚线十字划分四个战略象限并在四角标注象限名称，X/Y 轴对应两项核心指标，气泡大小映射业务规模并直接标注关键对象名。',
+  },
+
+  // --- 2. Data Viz Palettes & Semantics (3) ---
+  {
+    id: 'bi-palette-focus',
+    name: '焦点强调配色法（灰衬托 + 单色高亮）',
+    enName: 'Focus Highlight + Grayscale Context',
+    category: 'palettes',
+    categoryZh: '数据配色与语义',
+    whenToUse: '数据分析汇报最显专业和高级的配色心法：当图表有 4~8 条线/柱子时，别让每条线都五颜六色，而是把背景对比项全部置灰，只高亮你要讲的主角！',
+    specs: [
+      '非重点对比系列统一使用浅中性灰（opacity 0.45~0.6），降低视觉干扰。',
+      '唯一核心系列使用品牌主色 + 加粗线宽（2.5px~3px）+ 末端直接标注数值与名称，观众 1 秒锁定重点。',
+    ],
+    promptSnippet: '【数据配色规范：焦点强调法（ID: bi-palette-focus）】多系列图表禁止五颜六色：将所有背景对比系列统一设为浅中性灰，仅将当前汇报的核心系列用品牌主色加粗高亮，并在末端直接标注名称与最新值。',
+  },
+  {
+    id: 'bi-palette-system',
+    name: '分类 / 顺序 / 发散 3 套标准数据色板',
+    enName: 'Categorical / Sequential / Diverging Palettes',
+    category: 'palettes',
+    categoryZh: '数据配色与语义',
+    whenToUse: '解决普通品牌 UI 只有 1~2 个色导致 AI 画多系列 BI 图表乱配色的问题。直接把对应的 Hex 色板数组交给 Agent 写入 ECharts / AntV / Chart.js。',
+    specs: [
+      '分类色板（Categorical 6色）：区分独立业务线/渠道，色相区分清晰且明度均衡，避免刺眼荧光色。',
+      '顺序色板（Sequential 5阶）：单色从极浅到极深，专用于热力图、地图密度。',
+      '发散色板（Diverging 5阶）：负值端 → 中性浅灰 → 正值端，专用于利润正负、同比偏差。',
+    ],
+    promptSnippet: '【数据配色规范：三类标准 BI 色板（ID: bi-palette-system）】分类图表使用 ["#2563eb","#0ea5e9","#10b981","#f59e0b","#8b5cf6","#ec4899"]；热力/密度使用单色顺序色阶；正负偏差使用红-灰-绿（或蓝-灰-橙）发散色阶。',
+  },
+  {
+    id: 'bi-semantic-polarity',
+    name: '涨跌色系全局锁定规范',
+    enName: 'Semantic Polarity Lock (Green-Up vs Red-Up)',
+    category: 'palettes',
+    categoryZh: '数据配色与语义',
+    whenToUse: '防止 AI 在同一份 BI 报告里上面用绿涨红跌、下面又变成红涨绿跌！提前锁定业务习惯并在全部 KPI、表格和瀑布图中全局一致。',
+    specs: [
+      '国际/互联网 SaaS 常规：绿涨红跌（正向增长绿 #16a34a，负向下降红 #dc2626）。',
+      '中国金融/营收汇报习惯：红涨绿跌（正向增长红 #dc2626，负向下降绿 #16a34a）。',
+      '对成本/流失率/延迟等“越低越好”的逆向指标，颜色必须表达“好坏”而非单纯正负（如下降 12% 标正向色）。',
+    ],
+    promptSnippet: '【数据语义规范：涨跌色系全局锁定（ID: bi-semantic-polarity）】全局统一涨跌语义（明确绿涨红跌或红涨绿跌），且对成本/流失率/延迟等逆向指标按“业务利好/利空”着色并配套 ↑/↓ 箭头防止歧义。',
+  },
+
+  // --- 3. BI Dashboard & Report Layouts (3) ---
+  {
+    id: 'bi-layout-f-exec',
+    name: 'F 型高管经营总览骨架',
+    enName: 'F-Pattern Executive BI Dashboard',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '周报/月报经营看板最经典的通用黄金架构，契合人眼自上而下、从左到右的 F 型扫视习惯。',
+    specs: [
+      '第 1 层（顶栏）：全局时间/维度筛选条 + 数据更新时间 + 导出按钮。',
+      '第 2 层（KPI 带）：等宽 4~5 张核心指标卡，1 秒看全盘健康度。',
+      '第 3 层（主分析区，12 栅格按 8:4 切分）：左 2/3 放核心趋势大图，右 1/3 放结构占比或 Top 排名。',
+      '第 4 层（明细落地）：底栏放可筛选、可排序的异常/明细数据表。',
+    ],
+    promptSnippet: '【BI 布局骨架：F 型高管经营总览（ID: bi-layout-f-exec）】自上而下四层结构：① 顶栏全局筛选与数据时间 → ② 4列等宽核心 KPI 指标卡 → ③ 8:4 比例主趋势大图+右侧构成/排行图 → ④ 底部明细钻取表格。',
+  },
+  {
+    id: 'bi-layout-drilldown',
+    name: '总—分—细三层联动钻取布局',
+    enName: 'Overview → Breakdown → Detail Drilldown',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '适合业务分析师定位问题：先看宏观大盘（总），点击某个异常大区/渠道自动过滤中层拆解图（分），最底层立刻联动出对应原始订单明细（细）。',
+    specs: [
+      '三层之间用明确的当前选中态标签（如“当前聚焦：华东大区 ×”）提示联动过滤上下文。',
+      '支持随时清除聚焦回到全局视图，避免用户在钻取后迷失在局部数据里。',
+    ],
+    promptSnippet: '【BI 布局骨架：总-分-细三层钻取分析（ID: bi-layout-drilldown）】按“全局总览 → 维度拆解（可点击筛选）→ 关联明细表”三层纵向联动排布，顶部清晰提示当前钻取聚焦维度并支持一键重置。',
+  },
+  {
+    id: 'bi-layout-memo-report',
+    name: '麦肯锡式单栏长报告布局（适合导出 PDF）',
+    enName: 'Executive Data Memo / Report Layout',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '写月度复盘、专题洞察、经营分析汇报文档（发给老板阅读或导出 PDF/长图），比多栏 BI 大屏更利于讲清逻辑故事。',
+    specs: [
+      '居中 960px~1080px 单栏舒适阅读宽度，章节间用编号头或色带清晰分隔。',
+      '顶部固定放 Executive Summary 执行摘要；每个章节严格采用「结论前置标题 + 2:1 左图右洞察批注 + 关键支撑数据」节奏。',
+      '文末附「数据口径与统计说明」附录区，兼顾严谨性与打印分页友好。',
+    ],
+    promptSnippet: '【汇报布局骨架：麦肯锡式单栏数据分析报告（ID: bi-layout-memo-report）】居中 960px~1080px 单栏阅读流：封面标题+统计周期 → 顶部三栏执行摘要 → 逐章“结论前置标题 + 左图右洞察(2:1)” → 文末口径说明，适配导出 PDF。',
+  },
+
+  // --- 4. Data Storytelling & Report Modules (2) ---
+  {
+    id: 'bi-exec-summary',
+    name: '执行摘要三栏卡（Executive Summary）',
+    enName: 'Executive Summary 3-Pillar Card',
+    category: 'storytelling',
+    categoryZh: '结论与洞察排版',
+    whenToUse: '放在每份数据分析报告的最开头，确保没时间看完整篇的老板 15 秒内拿到全部关键信息。',
+    specs: [
+      '固定三段式结构：① 核心结论（发生了什么，带加粗核心数字）；② 关键归因（为什么发生）；③ 建议动作（接下来做什么、预期收益）。',
+      '卡片顶部配主色强调边线或柔和底色，与正文形成清晰视觉锚点。',
+    ],
+    promptSnippet: '【汇报模块：执行摘要三栏卡（ID: bi-exec-summary）】置于报告最顶部，三列结构化呈现「① 核心结论（加粗数字）｜ ② 关键归因 ｜ ③ 下一步行动建议」，让管理层 15 秒掌握全篇主旨。',
+  },
+  {
+    id: 'bi-action-title-callout',
+    name: '结论前置标题 & 图表旁洞察批注',
+    enName: 'Action Title & Insight Callout Box',
+    category: 'storytelling',
+    categoryZh: '结论与洞察排版',
+    whenToUse: '彻底告别“这是一张销售额柱状图”式的流水账报告，把每一张图表变成有观点、有依据、有建议的商业论据。',
+    specs: [
+      '主标题直接写核心判断（Action Title），副标题用小号灰字注明指标口径、单位与时间范围。',
+      '图表右侧配 1/3 宽度的洞察批注卡，按「现象 Finding → 归因 Why → 建议 Action」三点提炼，并高亮关键数字。',
+    ],
+    promptSnippet: '【汇报模块：结论前置标题与洞察批注（ID: bi-action-title-callout）】图表主标题必须写明结论（非仅写指标名），副标题标注数据口径与单位；图表右侧配 2:1 宽度的洞察批注卡，结构化列出“现象 / 归因 / 建议”。',
+  },
+
+  // --- 5. BI Governance, Filter & Number Rules (2) ---
+  {
+    id: 'bi-global-filter-freshness',
+    name: 'BI 全局筛选栏 + 数据时效与口径说明',
+    enName: 'Global Filter Bar & Data Freshness Header',
+    category: 'governance',
+    categoryZh: '口径、筛选与数值',
+    whenToUse: '所有正式 BI 看板顶部必备的“可信度底座”：既能快速切换时间粒度与对比期，又让看表人明确数据是不是最新的、指标怎么算的。',
+    specs: [
+      '左侧：时间粒度切换（日/周/月/季）+ 维度筛选下拉 + 「对比上期（环比/同比）」开关。',
+      '右侧：带状态点的更新时间（如“数据更新至 2026-12-13 01:00 · T+1”）、可点击展开公式的「? 口径说明」浮层以及「导出 PDF/Excel」按钮。',
+    ],
+    promptSnippet: '【BI 顶栏规范：全局筛选与数据可信度栏（ID: bi-global-filter-freshness）】左侧提供日/周/月/季粒度切换、维度筛选与同比/环比对比开关；右侧固定展示数据更新时间（T+1/实时）、可点击查看计算公式的“口径说明”浮层及导出按钮。',
+  },
+  {
+    id: 'bi-ibcs-number-rules',
+    name: 'IBCS 数值格式与单位统一规范',
+    enName: 'IBCS Number & Unit Formatting Rules',
+    category: 'governance',
+    categoryZh: '口径、筛选与数值',
+    whenToUse: '写进 Agent 系统提示词的“细节防丑法则”：避免页面里数字不对齐、小数位忽长忽短、单位一会儿“元”一会儿“万”的低级专业硬伤。',
+    specs: [
+      '所有数字开启 font-variant-numeric: tabular-nums 且表格内统一右对齐，小数点纵向对齐。',
+      '统一千分位分隔符；大额数据在表头/副标题统一声明“单位：万元”，格内不再重复写单位；百分比统一保留 1 位小数（如 +18.4%）。',
+      '空值/缺失数据统一显示短横线 "—"，严禁显示 NaN、null 或把缺失数据误标为 0。',
+    ],
+    promptSnippet: '【BI 数值规范：IBCS 数字与单位统一标准（ID: bi-ibcs-number-rules）】所有数值启用 tabular-nums 等宽且右对齐；统一千分位与 1 位小数百分比；大额单位统一写在表头（如“单位：万元”）；缺失值统一用 "—" 表示而非 0 或 null。',
+  },
+];
+
+// Load 134 brand skins from index.json
+const indexJson = JSON.parse(fs.readFileSync(INDEX_JSON_PATH, 'utf-8'));
+const SKIN_PRESETS = [
+  {
+    id: '__neutral__',
+    name: '默认清爽 BI 汇报风（推荐）',
+    theme: 'light',
+    colors: {
+      canvas: '#f6f7f9',
+      surface: '#ffffff',
+      ink: '#111827',
+      primary: '#2563eb',
+      success: '#16a34a',
+      warning: '#d97706',
+      danger: '#dc2626',
+    },
+    cardRadius: '12px',
+    btnRadius: '8px',
+    rawUrl: '',
+  },
+  ...indexJson.styles.map(s => ({
+    id: s.id,
+    name: `${s.name} (${s.id}) · ${s.theme === 'dark' ? '深色' : '浅色'}`,
+    brandName: s.name,
+    theme: s.theme,
+    colors: s.colors,
+    cardRadius: s.cardRadius || '10px',
+    btnRadius: s.btnRadius || '8px',
+    rawUrl: s.rawUrl,
+  })),
+];
+
+const biJson = {
+  repo: `${REPO_OWNER}/${REPO_NAME}`,
+  branch: BRANCH,
+  rawUrl: `${RAW_BASE}/bi-patterns.json`,
+  galleryUrl: `https://${REPO_OWNER}.github.io/${REPO_NAME}/bi-patterns.html`,
+  total: PATTERNS.length,
+  generatedAt: new Date().toISOString(),
+  palettes: {
+    categorical: ['#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'],
+    sequentialBlue: ['#eff6ff', '#bfdbfe', '#60a5fa', '#2563eb', '#1e3a8a'],
+    divergingRedGreen: ['#dc2626', '#fca5a5', '#e5e7eb', '#86efac', '#16a34a'],
+  },
+  references: BI_REFS,
+  patterns: PATTERNS,
+};
+fs.writeFileSync(OUT_BI_JSON, JSON.stringify(biJson, null, 2), 'utf-8');
+
+const safeJson = (obj) => JSON.stringify(obj).replace(/<\//g, '<\\/');
+
+const html = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BI 看板与数据分析汇报规范 — My Design Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --c-canvas: #f6f7f9;
+    --c-surface: #ffffff;
+    --c-surface-2: #eff1f5;
+    --c-ink: #111827;
+    --c-muted: #5b6472;
+    --c-border: #e2e6ed;
+    --c-primary: #2563eb;
+    --c-on-primary: #ffffff;
+    --c-success: #16a34a;
+    --c-warning: #d97706;
+    --c-danger: #dc2626;
+    --r-card: 12px;
+    --r-btn: 8px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--c-canvas); color: var(--c-ink);
+    font-family: var(--font-sans); -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  button, input, select { font-family: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--c-canvas) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .topbar-inner {
+    max-width: 1440px; margin: 0 auto; padding: 13px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand-title { display: flex; align-items: center; gap: 11px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: var(--r-btn);
+    background: var(--c-primary); color: var(--c-on-primary);
+    display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  }
+  .brand-title h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-title p { margin: 2px 0 0; font-size: 12px; color: var(--c-muted); }
+
+  .nav-pills {
+    display: inline-flex; background: var(--c-surface-2);
+    border: 1px solid var(--c-border); border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap;
+  }
+  .nav-pill {
+    text-decoration: none; color: var(--c-muted); font-size: 13px; font-weight: 600;
+    padding: 7px 13px; border-radius: 7px; transition: all .15s;
+  }
+  .nav-pill:hover { color: var(--c-ink); }
+  .nav-pill.active {
+    background: var(--c-surface); color: var(--c-ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .skin-wrap { display: flex; align-items: center; gap: 8px; }
+  .skin-label { font-size: 12px; color: var(--c-muted); font-weight: 600; }
+  .skin-select {
+    height: 36px; padding: 0 10px; border-radius: var(--r-btn);
+    border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-ink);
+    font-size: 12.5px; max-width: 240px; cursor: pointer;
+  }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 20px 24px 104px; }
+  .intro-banner {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--r-card); padding: 16px 20px; margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .intro-banner h2 { margin: 0 0 4px; font-size: 15px; }
+  .intro-banner p { margin: 0; font-size: 13px; color: var(--c-muted); line-height: 1.5; }
+
+  .controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .search-input {
+    height: 38px; padding: 0 14px; border-radius: var(--r-btn);
+    border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-ink);
+    font-size: 13px; flex: 1 1 250px; max-width: 360px; outline: none;
+  }
+  .cat-bar { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  .cat-chip {
+    border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-muted);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  .cat-chip.active { background: var(--c-primary); color: var(--c-on-primary); border-color: var(--c-primary); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 20px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card.picked { outline: 2px solid var(--c-primary); outline-offset: 1px; }
+  .card-head { padding: 15px 18px; border-bottom: 1px solid var(--c-border); }
+  .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card-title { margin: 0; font-size: 15.5px; font-weight: 700; }
+  .id-badge {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    padding: 2px 7px; border-radius: 5px; background: var(--c-surface-2);
+    color: var(--c-muted); border: 1px solid var(--c-border); cursor: pointer;
+  }
+  .id-badge:hover { color: var(--c-ink); border-color: var(--c-primary); }
+  .card-en { font-size: 12px; color: var(--c-muted); margin-top: 2px; }
+  .card-when { margin: 6px 0 0; font-size: 12.5px; color: var(--c-muted); line-height: 1.5; }
+
+  .demo-stage { padding: 18px; background: var(--c-canvas); border-bottom: 1px solid var(--c-border); min-height: 200px; }
+  .demo-box { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card); padding: 14px 16px; }
+
+  .card-foot { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .spec-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--c-muted); line-height: 1.6; }
+  .spec-list li { margin-bottom: 3px; }
+  .card-actions {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--c-border);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+
+  .btn {
+    border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-ink);
+    border-radius: var(--r-btn); padding: 7px 13px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn.primary { background: var(--c-primary); color: var(--c-on-primary); border-color: var(--c-primary); }
+  .btn.picked { background: color-mix(in srgb, var(--c-primary) 14%, var(--c-surface)); color: var(--c-primary); border-color: var(--c-primary); }
+  .btn-xs { padding: 4px 9px; font-size: 11.5px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 99px;
+    background: color-mix(in srgb, var(--c-primary) 14%, var(--c-surface)); color: var(--c-primary);
+  }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  .ref-section {
+    margin-top: 32px; background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--r-card); padding: 18px 20px;
+  }
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 12px; }
+  .ref-card {
+    display: block; padding: 12px 14px; border-radius: var(--r-btn);
+    border: 1px solid var(--c-border); background: var(--c-canvas);
+    text-decoration: none; color: inherit;
+  }
+  .ref-card:hover { border-color: var(--c-primary); }
+
+  .dock {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 60;
+    background: var(--c-ink); color: var(--c-canvas);
+    border-radius: 999px; padding: 9px 12px 9px 20px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.34);
+    display: none; align-items: center; gap: 12px; font-size: 13px; max-width: 94vw;
+  }
+  .dock.show { display: inline-flex; }
+  .dock-btn {
+    border: none; background: var(--c-primary); color: var(--c-on-primary);
+    border-radius: 999px; padding: 7px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .dock-clear { border: none; background: transparent; color: inherit; opacity: 0.72; cursor: pointer; font-size: 12px; }
+
+  .toast {
+    position: fixed; top: 74px; right: 24px; z-index: 200;
+    background: var(--c-ink); color: var(--c-canvas);
+    padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    opacity: 0; transform: translateY(-8px); pointer-events: none; transition: all .2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">
+        <div class="brand-mark">BI</div>
+        <div>
+          <h1>BI 看板与数据分析汇报规范</h1>
+          <p>图表选型 · 焦点配色 · 看板骨架 · 麦肯锡结论排版 · IBCS 口径与数字规范</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
+        <a class="nav-pill" href="./components.html">表单与组件图鉴 (35)</a>
+        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (16)</a>
+      </nav>
+
+      <div class="skin-wrap">
+        <span class="skin-label">套用品牌皮肤：</span>
+        <select id="skinSelect" class="skin-select" onchange="applySkin(this.value)"></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro-banner">
+      <div>
+        <h2>让线上 Agent 一次画出“老板 5 秒看懂”的专业 BI 与分析报告</h2>
+        <p>在下面按分析目的挑好图表、配色规则、布局骨架与结论模块 → 勾选 <strong>「+ 加入汇报打包」</strong> → 底部一键打包（自动携带你选的<strong>涨跌色系习惯</strong>和<strong>品牌 DESIGN.md 直链</strong>）发给任意线上 Agent！</p>
+      </div>
+      <button class="btn primary" onclick="copyBiCatalogPrompt()">复制 BI 规范总索引给 Agent</button>
+    </div>
+
+    <div class="controls-bar">
+      <input id="searchInput" class="search-input" type="text" placeholder="搜索 BI 规范（如 瀑布图、子弹图、漏斗、热力图、色板、F型、摘要、IBCS）..." oninput="renderGrid()" />
+      <div class="cat-bar" id="catBar"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <section class="ref-section">
+      <h3 style="margin:0 0 4px;font-size:15px;">参考的国际数据可视化与商业报告标准</h3>
+      <div class="ref-grid" id="refGrid"></div>
+    </section>
+  </main>
+
+  <div class="dock" id="dock">
+    <span id="dockCount">已选 0 项 BI 规范</span>
+    <button class="dock-btn" onclick="copyBundlePrompt()">一键打包复制给线上 Agent</button>
+    <button class="dock-clear" onclick="clearPicked()">清空</button>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+<script>
+const CATEGORIES = ${safeJson(CATEGORIES)};
+const PATTERNS = ${safeJson(PATTERNS)};
+const SKINS = ${safeJson(SKIN_PRESETS)};
+const REFS = ${safeJson(BI_REFS)};
+const BI_JSON_URL = '${RAW_BASE}/bi-patterns.json';
+
+const ui = {
+  cat: 'all',
+  skinId: '__neutral__',
+  picked: [],
+  // Interactive demo states
+  polarity: 'green-up', // 'green-up' | 'red-up'
+  focusSeries: 'east',
+  drillRegion: '华东',
+  titleMode: 'action', // 'action' | 'plain'
+  biGrain: 'month',
+  biCompare: true,
+  biShowFormula: false,
+};
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+async function copyText(text, msg = '已复制到剪贴板') {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  showToast(msg);
+}
+
+function posColor() { return ui.polarity === 'green-up' ? 'var(--c-success)' : 'var(--c-danger)'; }
+function negColor() { return ui.polarity === 'green-up' ? 'var(--c-danger)' : 'var(--c-success)'; }
+
+function hexLum(hex) {
+  const n = parseInt((hex || '#ffffff').replace('#',''), 16);
+  return 0.299*((n>>16)&255) + 0.587*((n>>8)&255) + 0.114*(n&255);
+}
+
+function applySkin(id) {
+  ui.skinId = id;
+  const s = SKINS.find(x => x.id === id) || SKINS[0];
+  const r = document.documentElement.style;
+  const isDark = s.theme === 'dark';
+  const c = s.colors;
+  r.setProperty('--c-canvas', c.canvas);
+  r.setProperty('--c-surface', c.surface);
+  r.setProperty('--c-surface-2', isDark ? 'color-mix(in srgb, ' + c.surface + ' 82%, #ffffff)' : 'color-mix(in srgb, ' + c.surface + ' 94%, #000000)');
+  r.setProperty('--c-ink', c.ink);
+  r.setProperty('--c-muted', 'color-mix(in srgb, ' + c.ink + ' 62%, ' + c.canvas + ')');
+  r.setProperty('--c-border', isDark ? 'color-mix(in srgb, ' + c.canvas + ' 82%, #ffffff)' : 'color-mix(in srgb, ' + c.canvas + ' 86%, #000000)');
+  r.setProperty('--c-primary', c.primary);
+  r.setProperty('--c-on-primary', hexLum(c.primary) > 155 ? '#0b0c0e' : '#ffffff');
+  r.setProperty('--c-success', c.success || '#16a34a');
+  r.setProperty('--c-warning', c.warning || '#d97706');
+  r.setProperty('--c-danger', c.danger || '#dc2626');
+  r.setProperty('--r-card', s.cardRadius || '12px');
+  r.setProperty('--r-btn', s.btnRadius || '8px');
+  if (id !== '__neutral__') showToast('已切换为 ' + s.brandName + ' 视觉皮肤');
+}
+
+function copyBiCatalogPrompt() {
+  copyText(\`请先读取我的 BI 看板与数据分析汇报规范库：\${BI_JSON_URL}\\n全局涨跌语义约定：\${ui.polarity==='green-up'?'绿涨红跌（国际/SaaS常规）':'红涨绿跌（中国金融习惯）'}。\\n请按我在对话中指定的 BI 规范 ID（如 bi-chart-waterfall、bi-palette-focus、bi-layout-f-exec、bi-exec-summary、bi-ibcs-number-rules）严格执行设计和排版。\`, '已复制 BI 规范总索引提示词');
+}
+
+function copySingle(id) {
+  const p = PATTERNS.find(x => x.id === id);
+  const skin = SKINS.find(s => s.id === ui.skinId);
+  let txt = p.promptSnippet + '\\n执行要点：\\n' + p.specs.map((s,i) => \`\${i+1}. \${s}\`).join('\\n');
+  txt += \`\\n涨跌色系约定：\${ui.polarity==='green-up'?'绿涨红跌（正向绿 / 负向红）':'红涨绿跌（正向红 / 负向绿）'}\`;
+  if (skin && skin.rawUrl) {
+    txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
+  }
+  copyText(txt, \`已复制「\${p.name}」规范给 Agent\`);
+}
+
+function togglePick(id) {
+  const i = ui.picked.indexOf(id);
+  if (i >= 0) ui.picked.splice(i, 1); else ui.picked.push(id);
+  document.getElementById('dock').classList.toggle('show', ui.picked.length > 0);
+  document.getElementById('dockCount').textContent = \`已选 \${ui.picked.length} 项 BI 规范\`;
+  renderGrid();
+}
+
+function clearPicked() {
+  ui.picked = [];
+  document.getElementById('dock').classList.remove('show');
+  renderGrid();
+}
+
+function copyBundlePrompt() {
+  const items = ui.picked.map(id => PATTERNS.find(x => x.id === id)).filter(Boolean);
+  const skin = SKINS.find(s => s.id === ui.skinId);
+  const lines = [
+    '请为我设计/生成本次 BI 看板或数据分析汇报页面，严格遵循以下数据可视化与汇报规范：',
+    \`- 全局涨跌色系锁定：\${ui.polarity==='green-up'?'绿涨红跌（正向增长绿，负向下降红）':'红涨绿跌（正向增长红，负向下降绿）'}\`,
+    '',
+  ];
+  items.forEach((p, i) => {
+    lines.push(\`\${i+1}. \${p.promptSnippet}\`);
+    p.specs.forEach(s => lines.push(\`   - \${s}\`));
+  });
+  if (skin && skin.rawUrl) {
+    lines.push('');
+    lines.push(\`【整体视觉风格】请先读取并严格遵循 \${skin.brandName}（Style ID: \${skin.id}）的 DESIGN.md：\`);
+    lines.push(skin.rawUrl);
+  }
+  copyText(lines.join('\\n'), \`已打包复制 \${items.length} 项 BI 汇报规范给 Agent\`);
+}
+
+function renderDemo(id) {
+  const pos = posColor(), neg = negColor();
+
+  if (id === 'bi-chart-waterfall') {
+    // 6 bars: Start 100, +42, +18, -14, -6, End 140 (scale: 160 -> 110px height)
+    const bars = [
+      { label: '上月基数', y: 46, h: 68, val: '100', color: 'var(--c-muted)' },
+      { label: '新签增长', y: 17, h: 29, val: '+42', color: pos },
+      { label: '老客增购', y: 5, h: 12, val: '+18', color: pos },
+      { label: '到期流失', y: 5, h: 10, val: '-14', color: neg },
+      { label: '折扣让利', y: 15, h: 4, val: '-6', color: neg },
+      { label: '本月净额', y: 19, h: 95, val: '140', color: 'var(--c-primary)' },
+    ];
+    return \`<div class="demo-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:12.5px;">Q4 营收净增归因拆解（单位：万元）</strong>
+        <button class="btn btn-xs" onclick="ui.polarity=ui.polarity==='green-up'?'red-up':'green-up';renderGrid()">切换：\${ui.polarity==='green-up'?'绿涨红跌':'红涨绿跌'}</button>
+      </div>
+      <svg viewBox="0 0 420 144" width="100%" height="148" style="display:block;">
+        <line x1="12" y1="114" x2="408" y2="114" stroke="var(--c-border)" stroke-width="1"/>
+        \${bars.map((b, i) => {
+          const x = 22 + i * 64;
+          const next = bars[i + 1];
+          const connY = i === 0 ? 46 : (i === 1 ? 17 : (i === 2 ? 5 : (i === 3 ? 15 : (i === 4 ? 19 : null))));
+          return \`
+            \${next && connY !== null ? \`<line x1="\${x+42}" y1="\${connY}" x2="\${x+64}" y2="\${connY}" stroke="var(--c-border)" stroke-dasharray="3 2" stroke-width="1"/>\` : ''}
+            <rect x="\${x}" y="\${b.y}" width="42" height="\${Math.max(b.h,4)}" rx="4" fill="\${b.color}" fill-opacity="\${i===0?0.35:0.9}"/>
+            <text x="\${x+21}" y="\${Math.max(b.y-4,11)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="\${b.color}" font-family="JetBrains Mono,monospace">\${b.val}</text>
+            <text x="\${x+21}" y="131" text-anchor="middle" font-size="10.5" fill="var(--c-muted)">\${b.label}</text>
+          \`;
+        }).join('')}
+      </svg>
+    </div>\`;
+  }
+
+  if (id === 'bi-chart-bullet') {
+    const rows = [
+      { name: '华东大区', actual: 88, target: 80, label: '¥880w / 目标 800w (110%)' },
+      { name: '华南大区', actual: 72, target: 80, label: '¥720w / 目标 800w (90%)' },
+      { name: '华北大区', actual: 54, target: 75, label: '¥540w / 目标 750w (72%)' },
+    ];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--c-muted);">
+        <span>灰带背景：差 (0-50) / 良 (50-80) / 优 (80-100)</span>
+        <span><strong>｜</strong> 黑色竖线 = 目标线</span>
+      </div>
+      \${rows.map(r => \`<div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+          <strong>\${r.name}</strong><span class="num" style="color:var(--c-muted);">\${r.label}</span>
+        </div>
+        <div style="position:relative;height:20px;border-radius:4px;overflow:hidden;display:flex;">
+          <div style="width:50%;background:color-mix(in srgb,var(--c-ink) 12%,var(--c-surface));"></div>
+          <div style="width:30%;background:color-mix(in srgb,var(--c-ink) 7%,var(--c-surface));"></div>
+          <div style="width:20%;background:color-mix(in srgb,var(--c-ink) 3%,var(--c-surface));"></div>
+          <div style="position:absolute;left:0;top:5px;height:10px;width:\${r.actual}%;background:\${r.actual>=r.target?'var(--c-primary)':'var(--c-warning)'};border-radius:0 3px 3px 0;"></div>
+          <div style="position:absolute;left:\${r.target}%;top:1px;bottom:1px;width:3px;background:var(--c-ink);border-radius:2px;"></div>
+        </div>
+      </div>\`).join('')}
+    </div>\`;
+  }
+
+  if (id === 'bi-chart-hbar-rank') {
+    const rows = [
+      ['企业官网自然流量（SEO）', 96, '¥482 万', true],
+      ['行业解决方案生态伙伴', 74, '¥371 万', false],
+      ['老客户口碑转介绍渠道', 58, '¥290 万', false],
+      ['线下产业峰会精准获客', 36, '¥181 万', false],
+    ];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      \${rows.map(([name, w, val, hi]) => \`<div style="display:grid;grid-template-columns:165px 1fr 62px;gap:10px;align-items:center;font-size:12px;">
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:\${hi?700:500};">\${name}</span>
+        <div style="height:14px;background:var(--c-surface-2);border-radius:4px;overflow:hidden;">
+          <div style="width:\${w}%;height:100%;background:\${hi?'var(--c-primary)':'color-mix(in srgb,var(--c-ink) 26%,var(--c-surface))'};border-radius:4px;"></div>
+        </div>
+        <span class="num" style="text-align:right;font-weight:\${hi?700:500};color:\${hi?'var(--c-primary)':'var(--c-ink)'};">\${val}</span>
+      </div>\`).join('')}
+    </div>\`;
+  }
+
+  if (id === 'bi-chart-funnel') {
+    const stages = [
+      { name: '1. 落地页访问 UV', val: '42,000', w: 100, step: null },
+      { name: '2. 注册体验账号', val: '9,240', w: 72, step: '转化 22.0%' },
+      { name: '3. 创建首个看板', val: '4,158', w: 48, step: '转化 45.0%' },
+      { name: '4. 升级付费团队', val: '748', w: 28, step: '⚠ 瓶颈 18.0%' },
+    ];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:6px;">
+      \${stages.map((s, i) => \`
+        \${s.step ? \`<div style="text-align:center;font-size:11px;font-weight:700;color:\${i===3?'var(--c-warning)':'var(--c-muted)'};">↓ \${s.step}</div>\` : ''}
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:130px;font-size:12px;font-weight:600;">\${s.name}</div>
+          <div style="flex:1;display:flex;justify-content:center;">
+            <div style="width:\${s.w}%;padding:6px 10px;border-radius:6px;text-align:center;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c-primary) \${100-i*20}%,var(--c-surface));color:\${i<2?'var(--c-on-primary)':'var(--c-ink)'};" class="num">\${s.val}</div>
+          </div>
+        </div>
+      \`).join('')}
+    </div>\`;
+  }
+
+  if (id === 'bi-chart-heatmap') {
+    const cols = ['09:00','12:00','15:00','18:00','21:00'];
+    const grid = [
+      ['周一', [28, 52, 84, 65, 31]],
+      ['周三', [34, 61, 95, 78, 42]],
+      ['周五', [40, 74, 88, 60, 22]],
+      ['周日', [12, 24, 38, 45, 68]],
+    ];
+    return \`<div class="demo-box">
+      <div style="display:grid;grid-template-columns:46px repeat(5,1fr);gap:4px;font-size:11.5px;text-align:center;">
+        <div></div>\${cols.map(c=>\`<div style="color:var(--c-muted);font-family:var(--font-mono);padding-bottom:3px;">\${c}</div>\`).join('')}
+        \${grid.map(([day, vals]) => \`
+          <div style="display:grid;place-items:center;font-weight:600;color:var(--c-muted);">\${day}</div>
+          \${vals.map(v => \`<div class="num" style="padding:8px 4px;border-radius:5px;font-weight:700;background:color-mix(in srgb,var(--c-primary) \${v}%,var(--c-surface-2));color:\${v>58?'var(--c-on-primary)':'var(--c-ink)'};">\${v}</div>\`).join('')}
+        \`).join('')}
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-chart-quadrant') {
+    const pts = [
+      { x: 280, y: 38, r: 16, name: '企业直客', hi: true },
+      { x: 245, y: 62, r: 11, name: '生态伙伴', hi: true },
+      { x: 96, y: 42, r: 10, name: '内容社媒', hi: false },
+      { x: 270, y: 116, r: 13, name: '搜索广告', hi: false },
+      { x: 105, y: 122, r: 8, name: '线下展会', hi: false },
+    ];
+    return \`<div class="demo-box">
+      <svg viewBox="0 0 380 156" width="100%" height="156" style="display:block;">
+        <rect x="10" y="8" width="360" height="140" rx="6" fill="var(--c-canvas)" stroke="var(--c-border)"/>
+        <line x1="190" y1="8" x2="190" y2="148" stroke="var(--c-border)" stroke-dasharray="4 3"/>
+        <line x1="10" y1="78" x2="370" y2="78" stroke="var(--c-border)" stroke-dasharray="4 3"/>
+        <text x="20" y="23" font-size="10" fill="var(--c-muted)" font-weight="600">潜力孵化（高利低速）</text>
+        <text x="360" y="23" text-anchor="end" font-size="10" fill="var(--c-primary)" font-weight="700">★ 明星渠道（高利高速）</text>
+        <text x="20" y="140" font-size="10" fill="var(--c-danger)" font-weight="600">待优化（低利低速）</text>
+        <text x="360" y="140" text-anchor="end" font-size="10" fill="var(--c-muted)" font-weight="600">现金牛（薄利多销）</text>
+        \${pts.map(p => \`
+          <circle cx="\${p.x}" cy="\${p.y}" r="\${p.r}" fill="\${p.hi?'var(--c-primary)':'var(--c-muted)'}" fill-opacity="\${p.hi?0.28:0.18}" stroke="\${p.hi?'var(--c-primary)':'var(--c-muted)'}" stroke-width="1.8"/>
+          <text x="\${p.x}" y="\${p.y+p.r+11}" text-anchor="middle" font-size="10" font-weight="\${p.hi?700:500}" fill="\${p.hi?'var(--c-ink)':'var(--c-muted)'}">\${p.name}</text>
+        \`).join('')}
+      </svg>
+    </div>\`;
+  }
+
+  // --- 2. Palettes & Semantics ---
+  if (id === 'bi-palette-focus') {
+    const series = [
+      { id: 'east', name: '华东大区', val: '¥482w', path: 'M12 88 L88 76 L164 62 L240 42 L316 18' },
+      { id: 'south', name: '华南大区', val: '¥340w', path: 'M12 72 L88 68 L164 70 L240 58 L316 48' },
+      { id: 'north', name: '华北大区', val: '¥265w', path: 'M12 64 L88 74 L164 66 L240 72 L316 68' },
+      { id: 'west', name: '西南大区', val: '¥190w', path: 'M12 96 L88 92 L164 88 L240 86 L316 84' },
+    ];
+    return \`<div class="demo-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <span style="font-size:12px;color:var(--c-muted);">点击切换要聚焦汇报的线条（其余自动变灰退居背景）：</span>
+        <div style="display:flex;gap:4px;">
+          \${series.map(s=>\`<button class="btn btn-xs \${ui.focusSeries===s.id?'primary':''}" onclick="ui.focusSeries='\${s.id}';renderGrid()">\${s.name}</button>\`).join('')}
+        </div>
+      </div>
+      <svg viewBox="0 0 390 112" width="100%" height="114" style="display:block;">
+        \${series.filter(s=>s.id!==ui.focusSeries).map(s=>\`<path d="\${s.path}" fill="none" stroke="var(--c-border)" stroke-width="1.8" stroke-linecap="round"/>\`).join('')}
+        \${series.filter(s=>s.id===ui.focusSeries).map(s=>{
+          const endY = Number(s.path.split(' ').pop());
+          return \`<path d="\${s.path}" fill="none" stroke="var(--c-primary)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="316" cy="\${endY}" r="4" fill="var(--c-primary)"/>
+            <text x="324" y="\${endY+4}" font-size="11" font-weight="700" fill="var(--c-primary)">\${s.name} \${s.val}</text>\`;
+        }).join('')}
+      </svg>
+    </div>\`;
+  }
+
+  if (id === 'bi-palette-system') {
+    const sets = [
+      { title: '分类色板（Categorical · 多业务线对比）', hex: ['#2563eb','#0ea5e9','#10b981','#f59e0b','#8b5cf6','#ec4899'] },
+      { title: '顺序色板（Sequential · 热力图/浓度）', hex: ['#eff6ff','#bfdbfe','#60a5fa','#2563eb','#1e3a8a'] },
+      { title: '发散色板（Diverging · 正负利润/偏差）', hex: ['#dc2626','#fca5a5','#e5e7eb','#86efac','#16a34a'] },
+    ];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:12px;">
+      \${sets.map(st => \`<div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px;">
+          <strong>\${st.title}</strong>
+          <button class="btn btn-xs" onclick="copyText('\${JSON.stringify(st.hex)}','已复制色板数组')">复制数组</button>
+        </div>
+        <div style="display:flex;gap:4px;height:24px;">
+          \${st.hex.map(h=>\`<div style="flex:1;background:\${h};border-radius:4px;cursor:pointer;" title="\${h}（点击复制）" onclick="copyText('\${h}','已复制 \${h}')"></div>\`).join('')}
+        </div>
+      </div>\`).join('')}
+    </div>\`;
+  }
+
+  if (id === 'bi-semantic-polarity') {
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-xs \${ui.polarity==='green-up'?'primary':''}" onclick="ui.polarity='green-up';renderGrid()">绿涨红跌（国际 / SaaS 常规）</button>
+        <button class="btn btn-xs \${ui.polarity==='red-up'?'primary':''}" onclick="ui.polarity='red-up';renderGrid()">红涨绿跌（中国金融 / 股市习惯）</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;">
+        <div style="padding:10px;border:1px solid var(--c-border);border-radius:var(--r-btn);background:var(--c-canvas);">
+          <div style="color:var(--c-muted);">营收增长（正向）</div>
+          <div class="num" style="font-size:16px;font-weight:700;color:\${pos};margin-top:4px;">↑ +24.6%</div>
+        </div>
+        <div style="padding:10px;border:1px solid var(--c-border);border-radius:var(--r-btn);background:var(--c-canvas);">
+          <div style="color:var(--c-muted);">毛利下滑（负向）</div>
+          <div class="num" style="font-size:16px;font-weight:700;color:\${neg};margin-top:4px;">↓ -5.2%</div>
+        </div>
+        <div style="padding:10px;border:1px solid var(--c-border);border-radius:var(--r-btn);background:var(--c-canvas);">
+          <div style="color:var(--c-muted);">获客成本（逆向利好）</div>
+          <div class="num" style="font-size:16px;font-weight:700;color:\${pos};margin-top:4px;">↓ -11.8% 利好</div>
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  // --- 3. Layouts ---
+  if (id === 'bi-layout-f-exec') {
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:8px;font-size:11px;">
+      <div style="padding:7px 10px;border-radius:6px;background:var(--c-surface-2);display:flex;justify-content:space-between;font-weight:600;">
+        <span>① 顶栏：全局时间/大区筛选 + 同比开关</span><span style="color:var(--c-muted);">T+1 更新 · 导出</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        \${['KPI 1 总营收','KPI 2 毛利率','KPI 3 活跃数','KPI 4 转化率'].map(k=>\`<div style="padding:10px 8px;border-radius:6px;border:1px solid var(--c-border);background:var(--c-canvas);text-align:center;font-weight:600;">\${k}</div>\`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;">
+        <div style="padding:20px 10px;border-radius:6px;border:1px dashed var(--c-primary);background:color-mix(in srgb,var(--c-primary) 7%,var(--c-surface));text-align:center;font-weight:700;color:var(--c-primary);">③ 左 2/3：核心主趋势大图（折线/瀑布）</div>
+        <div style="padding:20px 10px;border-radius:6px;border:1px solid var(--c-border);background:var(--c-canvas);text-align:center;font-weight:600;">右 1/3：占比/Top排行</div>
+      </div>
+      <div style="padding:9px 10px;border-radius:6px;border:1px solid var(--c-border);background:var(--c-surface-2);text-align:center;font-weight:600;">④ 底部：异常明细与可导出数据表</div>
+    </div>\`;
+  }
+
+  if (id === 'bi-layout-drilldown') {
+    const details = {
+      '华东': [['杭州直客组','¥86w','+28%'],['上海政企组','¥56w','+19%']],
+      '华南': [['深圳渠道组','¥54w','+12%'],['广州电商组','¥32w','-4%']],
+      '华北': [['北京金融组','¥61w','+9%'],['天津制造组','¥24w','+6%']],
+    };
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:var(--c-muted);">点击中层大区卡片，底层明细表立即联动聚焦：</span>
+        <span class="pill">当前钻取：\${ui.drillRegion}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        \${[['华东','¥142w'],['华南','¥86w'],['华北','¥85w']].map(([r,v])=>\`
+          <div onclick="ui.drillRegion='\${r}';renderGrid()" style="padding:8px 10px;border-radius:6px;cursor:pointer;border:1.5px solid \${ui.drillRegion===r?'var(--c-primary)':'var(--c-border)'};background:\${ui.drillRegion===r?'color-mix(in srgb,var(--c-primary) 10%,var(--c-surface))':'var(--c-canvas)'};">
+            <div style="font-size:11px;color:var(--c-muted);">\${r}大区（点我钻取）</div><strong class="num">\${v}</strong>
+          </div>
+        \`).join('')}
+      </div>
+      <div style="border:1px solid var(--c-border);border-radius:6px;overflow:hidden;">
+        \${details[ui.drillRegion].map(d=>\`<div style="padding:6px 10px;border-bottom:1px solid var(--c-border);display:flex;justify-content:space-between;"><span>\${ui.drillRegion} · \${d[0]}</span><span class="num"><strong>\${d[1]}</strong> <span style="color:\${d[2].startsWith('+')?pos:neg};">\${d[2]}</span></span></div>\`).join('')}
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-layout-memo-report') {
+    return \`<div class="demo-box" style="background:var(--c-canvas);padding:12px;">
+      <div style="max-width:440px;margin:0 auto;background:var(--c-surface);border:1px solid var(--c-border);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:11.5px;">
+        <div style="border-bottom:2px solid var(--c-primary);padding-bottom:6px;display:flex;justify-content:space-between;">
+          <strong>2026 Q4 经营分析复盘报告</strong><span style="color:var(--c-muted);">960px 单栏阅读流</span>
+        </div>
+        <div style="padding:7px 9px;border-radius:6px;background:color-mix(in srgb,var(--c-primary) 9%,var(--c-surface));color:var(--c-primary);font-weight:600;">Executive Summary：核心结论 / 归因 / 3条建议</div>
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:6px;">
+          <div style="padding:14px 8px;border:1px solid var(--c-border);border-radius:6px;text-align:center;color:var(--c-muted);">章节 01 结论图（2/3）</div>
+          <div style="padding:14px 8px;background:var(--c-surface-2);border-radius:6px;text-align:center;font-weight:600;">右侧洞察批注（1/3）</div>
+        </div>
+        <div style="font-size:10.5px;color:var(--c-muted);text-align:right;">附录：统计口径说明与数据更新时间 · 适配打印 PDF</div>
+      </div>
+    </div>\`;
+  }
+
+  // --- 4. Storytelling ---
+  if (id === 'bi-exec-summary') {
+    const cols = [
+      ['01 核心结论', 'Q4 营收 ¥1,400 万，超目标 12%，华东区贡献 60% 增量。', 'var(--c-primary)'],
+      ['02 关键归因', '大客户续费率提升至 94%，但 SMB 自助渠道转化下降 4.2%。', 'var(--c-warning)'],
+      ['03 行动建议', '1 月底前优化注册到首看板引导，预计挽回 ¥180 万/季 ARR。', 'var(--c-success)'],
+    ];
+    return \`<div class="demo-box" style="border-top:3px solid var(--c-primary);">
+      <div style="font-size:11px;font-family:var(--font-mono);font-weight:700;color:var(--c-primary);margin-bottom:8px;">EXECUTIVE SUMMARY · 15秒速览</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+        \${cols.map(([t,b,c])=>\`<div style="padding:10px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);">
+          <div style="font-size:11.5px;font-weight:700;color:\${c};margin-bottom:5px;">\${t}</div>
+          <div style="font-size:12px;line-height:1.5;color:var(--c-ink);">\${b}</div>
+        </div>\`).join('')}
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-action-title-callout') {
+    const isAct = ui.titleMode === 'action';
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-xs \${isAct?'primary':''}" onclick="ui.titleMode='action';renderGrid()">✅ 结论前置标题（推荐）</button>
+        <button class="btn btn-xs \${!isAct?'primary':''}" onclick="ui.titleMode='plain';renderGrid()">❌ 传统流水账标题对比</button>
+      </div>
+      <div>
+        <div style="font-size:14.5px;font-weight:700;color:\${isAct?'var(--c-ink)':'var(--c-muted)'};">
+          \${isAct ? '华东区增长 24%，拉动整体 Q4 营收超额 12% 达成' : '2026 年 Q4 各大区销售额统计图表'}
+        </div>
+        <div style="font-size:11.5px;color:var(--c-muted);margin-top:2px;">口径：含税签约合同额 · 单位：万元 · 周期：2026.10–12</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;">
+        <div style="padding:14px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);display:flex;align-items:flex-end;gap:8px;height:96px;">
+          \${[92,58,52,34].map((h,i)=>\`<div style="flex:1;height:\${h}%;border-radius:4px 4px 0 0;background:\${i===0?'var(--c-primary)':'var(--c-border)'};"></div>\`).join('')}
+        </div>
+        <div style="padding:10px 12px;border-radius:var(--r-btn);background:color-mix(in srgb,var(--c-primary) 7%,var(--c-surface));border-left:3px solid var(--c-primary);font-size:11.5px;line-height:1.55;">
+          <div><strong>现象：</strong>华东单区占比升至 46%</div>
+          <div><strong>归因：</strong>金融大客续约率 +9%</div>
+          <div><strong>建议：</strong>将华东方案复制到华南</div>
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  // --- 5. Governance & Number Rules ---
+  if (id === 'bi-global-filter-freshness') {
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div style="display:inline-flex;background:var(--c-surface-2);padding:2px;border-radius:6px;gap:2px;">
+            \${[['day','日'],['week','周'],['month','月'],['quarter','季']].map(([k,l])=>\`<button class="btn btn-xs" style="border:none;background:\${ui.biGrain===k?'var(--c-primary)':'transparent'};color:\${ui.biGrain===k?'var(--c-on-primary)':'var(--c-muted)'};" onclick="ui.biGrain='\${k}';renderGrid()">\${l}</button>\`).join('')}
+          </div>
+          <button class="btn btn-xs \${ui.biCompare?'picked':''}" onclick="ui.biCompare=!ui.biCompare;renderGrid()">\${ui.biCompare?'✓ ':''}对比上期(环比)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;">
+          <span style="color:var(--c-success);font-weight:600;">● T+1 更新 01:00</span>
+          <button class="btn btn-xs" onclick="ui.biShowFormula=!ui.biShowFormula;renderGrid()">? 口径说明</button>
+          <button class="btn btn-xs primary" onclick="showToast('触发导出 PDF / Excel')">导出</button>
+        </div>
+      </div>
+      \${ui.biShowFormula ? \`<div style="padding:10px 12px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);font-size:12px;color:var(--c-muted);line-height:1.55;">
+        <strong>净营收 MRR 口径：</strong>统计周期内已激活订阅合同月均摊金额 − 退款与折扣让利（不含一次性实施费）；数据每日凌晨 01:00 由数仓 T+1 同步。
+      </div>\` : '<div style="font-size:11.5px;color:var(--c-muted);">点击右上角「? 口径说明」可展开查看指标计算公式，提升报告可信度。</div>'}
+    </div>\`;
+  }
+
+  // bi-ibcs-number-rules
+  return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead><tr style="background:var(--c-surface-2);color:var(--c-muted);text-align:left;"><th style="padding:8px 10px;">规范维度</th><th style="padding:8px 10px;">❌ 常见不规范写法</th><th style="padding:8px 10px;">✅ IBCS 专业标准</th></tr></thead>
+      <tbody>
+        <tr style="border-top:1px solid var(--c-border);"><td style="padding:8px 10px;font-weight:600;">千分位与对齐</td><td style="padding:8px 10px;color:var(--c-danger);">1284500（左对齐）</td><td style="padding:8px 10px;color:var(--c-success);font-weight:700;" class="num">1,284,500（右对齐等宽）</td></tr>
+        <tr style="border-top:1px solid var(--c-border);"><td style="padding:8px 10px;font-weight:600;">单位与小数位</td><td style="padding:8px 10px;color:var(--c-danger);">12万 / 85000元 / 18.432%</td><td style="padding:8px 10px;color:var(--c-success);font-weight:700;" class="num">表头标“万元” · 12.0 / 8.5 / +18.4%</td></tr>
+        <tr style="border-top:1px solid var(--c-border);"><td style="padding:8px 10px;font-weight:600;">空值 / 缺失值</td><td style="padding:8px 10px;color:var(--c-danger);">0 / null / NaN</td><td style="padding:8px 10px;color:var(--c-success);font-weight:700;" class="num">—（明确区分缺失与零值）</td></tr>
+      </tbody>
+    </table>
+  </div>\`;
+}
+
+function renderCatBar() {
+  document.getElementById('catBar').innerHTML = CATEGORIES.map(c =>
+    \`<button class="cat-chip \${ui.cat===c.id?'active':''}" onclick="ui.cat='\${c.id}';renderCatBar();renderGrid()">\${c.label}</button>\`
+  ).join('');
+}
+
+function renderGrid() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const list = PATTERNS.filter(p => {
+    if (ui.cat !== 'all' && p.category !== ui.cat) return false;
+    if (q && !(p.id + ' ' + p.name + ' ' + p.enName + ' ' + p.whenToUse + ' ' + p.specs.join(' ')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById('grid').innerHTML = list.map(p => {
+    const isPicked = ui.picked.includes(p.id);
+    return \`<article class="card \${isPicked?'picked':''}">
+      <div class="card-head">
+        <div class="title-row">
+          <h3 class="card-title">\${p.name}</h3>
+          <span class="id-badge" title="点击复制固定 BI 规范 ID" onclick="copyText('\${p.id}','已复制 BI 规范 ID: \${p.id}')">ID: \${p.id}</span>
+        </div>
+        <div class="card-en">\${p.enName} · \${p.categoryZh}</div>
+        <p class="card-when"><strong>适用场景：</strong>\${p.whenToUse}</p>
+      </div>
+
+      <div class="demo-stage">\${renderDemo(p.id)}</div>
+
+      <div class="card-foot">
+        <ul class="spec-list">\${p.specs.map(s => \`<li>\${s}</li>\`).join('')}</ul>
+        <div class="card-actions">
+          <button class="btn primary" onclick="copySingle('\${p.id}')">复制规范给 Agent</button>
+          <button class="btn \${isPicked?'picked':''}" onclick="togglePick('\${p.id}')">\${isPicked?'✓ 已加入汇报打包':'+ 加入汇报打包'}</button>
+        </div>
+      </div>
+    </article>\`;
+  }).join('');
+}
+
+document.getElementById('skinSelect').innerHTML = SKINS.map(s => \`<option value="\${s.id}">\${s.name}</option>\`).join('');
+document.getElementById('refGrid').innerHTML = REFS.map(r => \`
+  <a class="ref-card" href="\${r.url}" target="_blank" rel="noopener noreferrer">
+    <div style="font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;"><span>\${r.name}</span><span>↗</span></div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--c-primary);margin:3px 0 5px;">\${r.repo}</div>
+    <div style="font-size:12px;color:var(--c-muted);line-height:1.45;">\${r.focus}</div>
+  </a>
+\`).join('');
+renderCatBar();
+renderGrid();
+</script>
+</body>
+</html>`;
+
+fs.writeFileSync(OUT_BI_HTML, html, 'utf-8');
+console.log(`Generated ${OUT_BI_JSON} (${(Buffer.byteLength(JSON.stringify(biJson), 'utf-8') / 1024).toFixed(1)} KB)`);
+console.log(`Generated ${OUT_BI_HTML} (${(Buffer.byteLength(html, 'utf-8') / 1024).toFixed(1)} KB)`);
+console.log(`BI patterns: ${PATTERNS.length}, Skins loaded: ${SKIN_PRESETS.length}`);
