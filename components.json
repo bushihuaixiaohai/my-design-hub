@@ -1,0 +1,268 @@
+{
+  "repo": "bushihuaixiaohai/my-design-hub",
+  "branch": "main",
+  "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json",
+  "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/components.html",
+  "total": 16,
+  "generatedAt": "2026-12-12T17:54:17.864Z",
+  "references": [
+    {
+      "name": "GitHub Primer Forms",
+      "repo": "primer/design",
+      "url": "https://github.com/primer/design",
+      "focus": "表单字段解剖（Label / Caption / Validation / Required 标记与无障碍规范）"
+    },
+    {
+      "name": "IBM Carbon Design System",
+      "repo": "carbon-design-system/carbon",
+      "url": "https://github.com/carbon-design-system/carbon",
+      "focus": "高密度企业级表单、数据表格、树形视图与多级筛选规范"
+    },
+    {
+      "name": "Ant Design & ProComponents",
+      "repo": "ant-design/ant-design",
+      "url": "https://github.com/ant-design/ant-design",
+      "focus": "中后台最全的 Tree / Cascader / EditableTable / FormList / Transfer 规范"
+    },
+    {
+      "name": "TanStack Table",
+      "repo": "TanStack/table",
+      "url": "https://github.com/TanStack/table",
+      "focus": "树形展开行（Sub-rows）、主从表展开（Master-Detail）与行内编辑状态模型"
+    },
+    {
+      "name": "AG Grid",
+      "repo": "ag-grid/ag-grid",
+      "url": "https://github.com/ag-grid/ag-grid",
+      "focus": "企业级 Master-Detail 嵌套明细表、Tree Data 与单元格编辑标准"
+    },
+    {
+      "name": "Atlassian Design System",
+      "repo": "atlassian/atlaskit-mk-2",
+      "url": "https://github.com/atlassian/atlaskit-mk-2",
+      "focus": "行内编辑（Inline Edit）、复杂筛选器与表单校验反馈模式"
+    }
+  ],
+  "components": [
+    {
+      "id": "tree-view",
+      "name": "树状结构（可勾选 / 折叠）",
+      "enName": "Checkable Tree View",
+      "category": "hierarchy",
+      "categoryZh": "树状与层级结构",
+      "whenToUse": "展示有明确上下级隶属关系的数据，如组织部门架构、菜单权限分配、文件夹目录。",
+      "specs": [
+        "每个父节点左侧带展开/折叠箭头（▸/▾），子节点按层级缩进 20px 并配竖向引导线。",
+        "支持三态复选框（未选 / 半选 indeterminate \"-\" / 全选），勾选父节点自动级联全选子节点。",
+        "节点右侧可显示子节点数量统计徽章，顶部建议配关键词过滤输入框。"
+      ],
+      "promptSnippet": "【组件：树状结构（ID: tree-view / Checkable Tree View）】需要支持节点展开/折叠箭头、层级缩进引导线、父子三态级联勾选（全选/半选/未选）以及节点数量徽章。"
+    },
+    {
+      "id": "cascader",
+      "name": "多级联动层级选择",
+      "enName": "Cascader / Multi-Column Hierarchy",
+      "category": "hierarchy",
+      "categoryZh": "树状与层级结构",
+      "whenToUse": "从固定多级分类中逐层向下精确选定一项，如省/市/区地址、商品一级/二级/三级类目、部门/小组。",
+      "specs": [
+        "横向分列逐级展开（第1列 → 第2列 → 第3列），选中父项高亮并立即切换右侧子列内容。",
+        "选中末级后在输入框回显完整层级路径（如 华东 / 浙江省 / 杭州市），支持一键清空。",
+        "相比整棵树展开，更节省纵向空间，适合表单内的紧凑层级选择。"
+      ],
+      "promptSnippet": "【组件：多级联动层级选择器（ID: cascader / Cascader）】需要横向多列逐级联动展开，选中父级自动刷新下一级列表，并在顶部回显用 \"/\" 分隔的完整层级路径。"
+    },
+    {
+      "id": "tree-table",
+      "name": "树形展开表格",
+      "enName": "Tree Data Table",
+      "category": "hierarchy",
+      "categoryZh": "树状与层级结构",
+      "whenToUse": "既要展示树状层级，又要对每一层对比金额、进度、负责人等多列数据（如 WBS 项目计划、预算科目拆分、BOM 物料清单）。",
+      "specs": [
+        "第一列为树形主列：父行带展开/折叠按钮，子行相对父行缩进并显示层级连接符。",
+        "父行展示子项的聚合汇总值（如总预算、平均完成率），数值列统一右对齐并使用等宽数字（tabular-nums）。",
+        "支持全部展开 / 全部折叠快捷控制按钮。"
+      ],
+      "promptSnippet": "【组件：树形展开表格（ID: tree-table / Tree Data Table）】第一列支持父子行折叠展开与层级缩进，父行自动汇总子行数值，金额/百分比列右对齐并使用 tabular-nums 等宽数字。"
+    },
+    {
+      "id": "breadcrumb-stepper",
+      "name": "层级面包屑 & 分步进度条",
+      "enName": "Breadcrumb & Stepper",
+      "category": "hierarchy",
+      "categoryZh": "树状与层级结构",
+      "whenToUse": "面包屑用于标识当前页面在系统层级中的位置；分步进度条用于把超长表单拆成 3~5 个清晰步骤（如入驻申请、创建审批流）。",
+      "specs": [
+        "面包屑层级间用 \"/\" 或 \"›\" 分隔，历史层级可点击返回，当前末级加粗不可点。",
+        "步骤条区分三种状态：已完成（带 ✓ 图标）、进行中（主色高亮圆标）、未开始（浅灰编号）。",
+        "支持横向步骤条，底部配“上一步 / 下一步 / 提交”明确动作区。"
+      ],
+      "promptSnippet": "【组件：层级面包屑与分步表单进度条（ID: breadcrumb-stepper）】顶部提供可返回上级路径的面包屑导航；多步流程使用横向 Stepper，清晰区分已完成(✓)、进行中(主色高亮)、未开始三种状态。"
+    },
+    {
+      "id": "master-detail-editable",
+      "name": "主从明细表（可编辑子表）",
+      "enName": "Master-Detail Editable Table",
+      "category": "detail-form",
+      "categoryZh": "明细表与复杂表单",
+      "whenToUse": "一张主单下挂多条动态明细行：采购申请单、费用报销单、销售订单、入库单等最核心的企业单据结构。",
+      "specs": [
+        "上部为「主表信息区」（2~3 列网格：单号、申请人、日期、币种）；下部为「明细表区域」。",
+        "明细行支持行内直接编辑（品名、数量、单价），修改数值实时自动计算该行“小计”与表底“合计总额”。",
+        "每行末尾配删除图标按钮，表底提供虚线全宽「+ 添加一行明细」按钮。"
+      ],
+      "promptSnippet": "【组件：主从可编辑明细表（ID: master-detail-editable / Master-Detail Form Table）】上方为多列主表基础信息，下方为动态可编辑子表：支持行内输入、实时自动算行小计与底部总计、单行删除以及“+ 添加一行”新增明细。"
+    },
+    {
+      "id": "expandable-subtable",
+      "name": "展开式主从子表",
+      "enName": "Expandable Row Master-Detail",
+      "category": "detail-form",
+      "categoryZh": "明细表与复杂表单",
+      "whenToUse": "主列表展示汇总订单/批次，点击某行展开查看其内部包含的多个商品/子任务明细，无需跳转新页面。",
+      "specs": [
+        "主表行首设展开触发按钮（▸/▾），展开后在当前行正下方插入浅色背景的嵌套子表区域。",
+        "嵌套子表使用柔和内边距和细边框与主表视觉区分，避免视觉混乱。",
+        "允许单行展开或同时展开多行进行对比。"
+      ],
+      "promptSnippet": "【组件：展开式主从子表（ID: expandable-subtable / Expandable Master-Detail）】主表每行左侧提供展开图标，点击后在行内平滑展开浅色缩进的嵌套明细子表，展示该主单下的关联子记录。"
+    },
+    {
+      "id": "form-layout-variants",
+      "name": "表单排版布局模式",
+      "enName": "Form Layout Patterns",
+      "category": "detail-form",
+      "categoryZh": "明细表与复杂表单",
+      "whenToUse": "决定整张表单的阅读节奏：简单登录/新建用单列垂直；中后台复杂编辑用双列分组网格；侧边快速编辑用抽屉表单。",
+      "specs": [
+        "顶部标签（Top-aligned）：扫码最快、适配移动端与不同字长标签，最推荐。",
+        "双列分组网格（2-Column Sectioned）：用清晰的分组标题+分割线将 10+ 字段归类，降低压迫感。",
+        "操作栏（提交/取消）固定在表单底部或右侧对齐，主按钮与次按钮层级分明。"
+      ],
+      "promptSnippet": "【组件：表单排版结构（ID: form-layout-variants）】采用顶部标签（Top-aligned Label）搭配双列分组卡片布局，不同业务区块用分组标题隔离，底部固定对齐“保存/取消”操作栏。"
+    },
+    {
+      "id": "transfer-list",
+      "name": "左右穿梭框",
+      "enName": "Transfer Dual-List",
+      "category": "detail-form",
+      "categoryZh": "明细表与复杂表单",
+      "whenToUse": "从较长的候选池中挑选多项并直观看到“已选集合”，如给角色分配成员、自定义表格显示列、配置审批人。",
+      "specs": [
+        "左右两个等高列表面板（待选项 / 已选项），顶部均带全选复选框、数量统计（如 2/6）和搜索框。",
+        "中间放向右移入（→）与向左移出（←）操作按钮，无勾选项时按钮自动置灰禁用。"
+      ],
+      "promptSnippet": "【组件：左右穿梭框（ID: transfer-list / Transfer）】左右双面板展示“待选列表”与“已选列表”，各带数量统计与全选框，中间用移入/移出按钮控制项在两栏间流转。"
+    },
+    {
+      "id": "toggle-switch",
+      "name": "开关按钮",
+      "enName": "Toggle Switch",
+      "category": "choice",
+      "categoryZh": "开关、多选与单选",
+      "whenToUse": "控制某个功能的开启/关闭，且**点击后立即生效**（如开启消息通知、启用自动备份、深色模式）。",
+      "specs": [
+        "胶囊轨道 + 圆形滑块，开启态使用品牌主色，关闭态使用中性灰，滑块平滑位移动画。",
+        "配套清晰的功能名称与一句辅助说明文字；注意：需要点“保存”才生效的表单项更适合用复选框而非开关。",
+        "需提供开启、关闭、禁用三种视觉态。"
+      ],
+      "promptSnippet": "【组件：开关按钮（ID: toggle-switch / Toggle Switch）】用于即时生效的布尔开关，胶囊轨道+平滑圆形滑块，主色表示开启态，左侧配功能标题与简短说明文字，包含禁用态样式。"
+    },
+    {
+      "id": "checkbox-group",
+      "name": "多选框组（含全选 / 半选）",
+      "enName": "Checkbox Group & Indeterminate",
+      "category": "choice",
+      "categoryZh": "开关、多选与单选",
+      "whenToUse": "从一组独立选项中勾选 0 个、1 个或多个（如通知渠道选择、导出字段勾选、筛选条件多选）。",
+      "specs": [
+        "顶部可设「全选」主复选框，部分选中时主框自动显示半选短横线（−），全选时显示对勾（✓）。",
+        "整个选项标签文字区域均可点击勾选（不要只让用户点 16px 小方框），支持横排或竖排带说明。"
+      ],
+      "promptSnippet": "【组件：多选框组（ID: checkbox-group / Checkbox Group）】支持顶部“全选”三态联动（全选✓ / 半选− / 未选），整行标签可点击，选中态使用品牌主色填充。"
+    },
+    {
+      "id": "radio-variants",
+      "name": "单选框 & 卡片式单选",
+      "enName": "Radio / Segmented / Radio Card",
+      "category": "choice",
+      "categoryZh": "开关、多选与单选",
+      "whenToUse": "多选一互斥场景：选项少且短用分段按钮；需要解释每个选项差异（如套餐、计费方式、发布策略）强烈推荐「卡片式单选」。",
+      "specs": [
+        "基础单选（Radio）：经典圆环+实心圆点，适合 2~5 个短选项。",
+        "卡片式单选（Radio Card）：每项是独立卡片（含标题、说明、价格/标签），选中时主色描边 + 淡色高亮背景 + 右上角选中标识。",
+        "分段控制器（Segmented）：紧凑横向互斥切换，适合视图或模式切换。"
+      ],
+      "promptSnippet": "【组件：卡片式单选与单选组（ID: radio-variants / Radio Cards）】互斥单选场景提供带标题与说明的卡片式单选（选中态主色边框+淡色底+对勾标记），以及紧凑型分段切换器。"
+    },
+    {
+      "id": "select-single-search",
+      "name": "可搜索单选下拉框",
+      "enName": "Searchable Single Select",
+      "category": "dropdown",
+      "categoryZh": "下拉框与富输入",
+      "whenToUse": "选项数量大于 6 个的单选场景（如选择国家、客户、负责人、模型名称），避免用单选框占满页面。",
+      "specs": [
+        "触发框右侧带旋转下拉箭头与悬停清空（×）按钮。",
+        "展开面板顶部内置搜索框实时过滤，支持选项分组标题，已选项高亮并带右侧对勾（✓）。",
+        "无匹配结果时显示友好空状态提示。"
+      ],
+      "promptSnippet": "【组件：可搜索单选下拉框（ID: select-single-search / Searchable Select）】点击展开带顶部搜索输入框与分组标题的下拉面板，支持关键词实时过滤、已选项对勾高亮与一键清空。"
+    },
+    {
+      "id": "select-multi-tags",
+      "name": "多选标签下拉框",
+      "enName": "Multi-Select Tag Combobox",
+      "category": "dropdown",
+      "categoryZh": "下拉框与富输入",
+      "whenToUse": "从较多候选项中选择多项（如技能标签、协作人员、关联业务线），同时保持输入框紧凑整洁。",
+      "specs": [
+        "已选项目以带关闭按钮（×）的胶囊 Tag 展示在输入框内部，超出时自动换行或折叠为 \"+N\"。",
+        "下拉列表中每项带复选状态勾选，点击直接增删，不会误关面板，右侧可一键清空全部。"
+      ],
+      "promptSnippet": "【组件：多选标签下拉框（ID: select-multi-tags / Multi-Select Combobox）】输入框内以可点击 \"×\" 移除的 Tag 胶囊展示已选项，展开面板支持关键词搜索与连续多选勾选。"
+    },
+    {
+      "id": "tree-select",
+      "name": "树形下拉选择器",
+      "enName": "TreeSelect Dropdown",
+      "category": "dropdown",
+      "categoryZh": "下拉框与富输入",
+      "whenToUse": "表单字段需要选择树状结构中的节点（如“所属部门”、“上级分类”、“目录位置”），又不想在表单里直接占一大块区域。",
+      "specs": [
+        "收起时外观与标准下拉框完全一致；点开后下拉面板内部呈现可展开/折叠的树状目录。",
+        "支持面板内快速搜索定位节点，选中后在输入框展示节点名或完整父子路径。"
+      ],
+      "promptSnippet": "【组件：树形下拉选择器（ID: tree-select / TreeSelect）】结合下拉框的紧凑外观与树状目录结构，展开面板内可折叠/展开层级节点并选中回显到表单输入框。"
+    },
+    {
+      "id": "date-number-slider",
+      "name": "日期区间、步进器与滑块",
+      "enName": "Date Range / Stepper / Slider",
+      "category": "dropdown",
+      "categoryZh": "下拉框与富输入",
+      "whenToUse": "精确录入数值、起止时间段或比例阈值（如报表时间范围、采购数量、折扣百分比、并发上限）。",
+      "specs": [
+        "日期区间：内置快捷预设胶囊（近 7 天 / 近 30 天 / 本季度）+ 起止日期双框。",
+        "数字步进器（Stepper）：左右 − / + 按钮 + 居中可手输等宽数字，到达极值自动禁用按钮。",
+        "范围滑块（Slider）：轨道填充主色并实时同步显示精确数值徽章。"
+      ],
+      "promptSnippet": "【组件：日期区间 / 数字步进器 / 范围滑块（ID: date-number-slider）】提供带“近7天/近30天”快捷预设的起止日期选择、带加减按钮的数字步进器，以及实时回显数值的滑动条。"
+    },
+    {
+      "id": "form-validation-states",
+      "name": "表单字段与校验反馈规范",
+      "enName": "Form Control Anatomy & Validation",
+      "category": "validation",
+      "categoryZh": "校验与字段规范",
+      "whenToUse": "所有表单通用的专业底座规范（源自 GitHub Primer / IBM Carbon），确保用户填表不困惑、报错能立刻改对。",
+      "specs": [
+        "永远保留独立 Label 标签，不要用会消失的 placeholder 替代标签；必填项用红色 * 明确标记。",
+        "正常提示（Helper Caption）与校验错误（Error Message）统一紧贴输入框正下方，错误态用红色边框+图标+具体修正建议。",
+        "明确区分「禁用态 Disabled（不可提交、灰显）」与「只读态 Read-only（可复制、清晰可读）」。"
+      ],
+      "promptSnippet": "【组件：专业表单字段与校验规范（ID: form-validation-states）】遵循 Primer/Carbon 规范：独立清晰 Label（不用 placeholder 替代）、红色必填 * 标记、聚焦高亮、错误态红框+底部具体修正文案，以及明确的禁用态与只读态区分。"
+    }
+  ]
+}

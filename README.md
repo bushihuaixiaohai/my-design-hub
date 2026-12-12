@@ -4,8 +4,10 @@
 
 ## 在线直链（开启 GitHub Pages 后生效）
 
-* **在线可视化画廊**：https://bushihuaixiaohai.github.io/my-design-hub/
-* **机器可读总索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/index.json`
+* **在线可视化画廊（134 品牌风格）**：https://bushihuaixiaohai.github.io/my-design-hub/
+* **在线表单与结构组件图鉴（16 类交互组件）**：https://bushihuaixiaohai.github.io/my-design-hub/components.html
+* **机器可读风格总索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/index.json`
+* **机器可读组件规范索引（JSON）**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json`
 * **单套规范直链模板**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/styles/<slug>/DESIGN.md`
 * **UI/UX 设计资源目录**：`https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/resources/awesome-design.md`
 
