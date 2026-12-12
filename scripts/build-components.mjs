@@ -16,7 +16,10 @@ const OUT_COMP_JSON = path.join(REPO_ROOT, 'components.json');
 const OUT_COMP_HTML = path.join(REPO_ROOT, 'components.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部组件 (16)' },
+  { id: 'all', label: '全部组件 (35)' },
+  { id: 'table', label: '表格展示方式 (12)' },
+  { id: 'kpi', label: 'KPI 指标卡 (5)' },
+  { id: 'section-divider', label: '页面章节分隔 (5)' },
   { id: 'hierarchy', label: '树状与层级结构' },
   { id: 'detail-form', label: '明细表与复杂表单' },
   { id: 'choice', label: '开关、多选与单选' },
@@ -67,7 +70,8 @@ const COMPONENTS = [
     name: '树形展开表格',
     enName: 'Tree Data Table',
     category: 'hierarchy',
-    categoryZh: '树状与层级结构',
+    tags: ['table'],
+    categoryZh: '表格 · 树状与层级',
     whenToUse: '既要展示树状层级，又要对每一层对比金额、进度、负责人等多列数据（如 WBS 项目计划、预算科目拆分、BOM 物料清单）。',
     specs: [
       '第一列为树形主列：父行带展开/折叠按钮，子行相对父行缩进并显示层级连接符。',
@@ -95,7 +99,8 @@ const COMPONENTS = [
     name: '主从明细表（可编辑子表）',
     enName: 'Master-Detail Editable Table',
     category: 'detail-form',
-    categoryZh: '明细表与复杂表单',
+    tags: ['table'],
+    categoryZh: '表格 · 明细表与表单',
     whenToUse: '一张主单下挂多条动态明细行：采购申请单、费用报销单、销售订单、入库单等最核心的企业单据结构。',
     specs: [
       '上部为「主表信息区」（2~3 列网格：单号、申请人、日期、币种）；下部为「明细表区域」。',
@@ -109,7 +114,8 @@ const COMPONENTS = [
     name: '展开式主从子表',
     enName: 'Expandable Row Master-Detail',
     category: 'detail-form',
-    categoryZh: '明细表与复杂表单',
+    tags: ['table'],
+    categoryZh: '表格 · 明细表与表单',
     whenToUse: '主列表展示汇总订单/批次，点击某行展开查看其内部包含的多个商品/子任务明细，无需跳转新页面。',
     specs: [
       '主表行首设展开触发按钮（▸/▾），展开后在当前行正下方插入浅色背景的嵌套子表区域。',
@@ -253,6 +259,275 @@ const COMPONENTS = [
       '明确区分「禁用态 Disabled（不可提交、灰显）」与「只读态 Read-only（可复制、清晰可读）」。',
     ],
     promptSnippet: '【组件：专业表单字段与校验规范（ID: form-validation-states）】遵循 Primer/Carbon 规范：独立清晰 Label（不用 placeholder 替代）、红色必填 * 标记、聚焦高亮、错误态红框+底部具体修正文案，以及明确的禁用态与只读态区分。',
+  },
+  {
+    id: 'table-density-zebra',
+    name: '密度切换 & 斑马纹 / 边框表格',
+    enName: 'Density & Zebra Striping Table',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '不同角色对信息密度偏好不同（财务/运维喜欢紧凑多看行，管理层喜欢宽松易读），给用户自己切密度 + 斑马纹辅助横向对齐。',
+    specs: [
+      '提供三档行高密度：紧凑 Compact（32px）、标准 Default（44px）、宽松 Comfortable（56px）。',
+      '支持一键开启/关闭隔行斑马纹（Zebra Striping）与纵向网格线（Bordered），宽表横向扫视不串行。',
+      '悬停行柔和背景高亮，数字列统一右对齐且开启 tabular-nums。',
+    ],
+    promptSnippet: '【表格样式：密度切换与斑马纹表格（ID: table-density-zebra）】表头工具栏提供紧凑/标准/宽松三档行高切换、斑马纹开关与纵向边框开关，数字列右对齐并使用 tabular-nums 等宽字体。',
+  },
+  {
+    id: 'table-grouped-summary',
+    name: '分组折叠 & 小计/总计汇总表',
+    enName: 'Grouped & Aggregated Summary Table',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '按大区、部门、状态或客户维度分组查看明细，并需要在每组顶部看到该组小计、表底看到全局总计（常见于销售报表、财务台账）。',
+    specs: [
+      '每个分组拥有独立折叠标题行（含分组名、条数徽章、该组聚合小计金额），点击可展开/收起组内明细。',
+      '表格最底部固定高亮「总计行（Grand Total）」，使用加粗双细线顶边框与其他行区分。',
+    ],
+    promptSnippet: '【表格样式：分组折叠汇总表（ID: table-grouped-summary）】按业务维度分组展示，每组配可折叠的分组小计行（显示条数与分组汇总金额），表底配加粗高亮的全局总计行（Grand Total）。',
+  },
+  {
+    id: 'table-frozen-columns',
+    name: '冻结首列 / 尾列横向滚动宽表',
+    enName: 'Frozen / Pinned Columns Wide Table',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '字段超过 8~15 列的宽表（如 ERP 订单、CRM 客户池、薪资明细），横向滚动看右侧字段时，最左侧名称和最右侧操作列始终固定不动。',
+    specs: [
+      '使用 CSS sticky 冻结首列（左侧）与操作列（右侧），并在冻结边界添加柔和投影区分滚动层。',
+      '中间业务列可自由横向滑动，确保任何位置都能明确知道当前是哪条记录并直接点击操作。',
+    ],
+    promptSnippet: '【表格样式：冻结首尾列横向滚动宽表（ID: table-frozen-columns）】支持多列宽表横向滚动，最左侧标识列与最右侧操作列保持 sticky 吸边冻结并带柔和边界阴影。',
+  },
+  {
+    id: 'table-multi-header',
+    name: '多级复合表头报表',
+    enName: 'Multi-Level Grouped Header Table',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '对比多个时间周期或指标大类（如“Q3 实际：目标/完成/达成率” vs “Q4 预测：预算/环比”），用双层表头归类避免列名冗长重复。',
+    specs: [
+      '采用两层表头（colspan / rowspan）：上层为大类分组标题居中对齐，下层为具体子指标列名。',
+      '大类之间使用清晰纵向分割线隔离，指标值按正负涨跌着色（绿升/红降或按业务约定）。',
+    ],
+    promptSnippet: '【表格样式：多级复合表头表格（ID: table-multi-header）】使用双层合并表头（colspan/rowspan）对指标大类进行分组归类，各指标大类间加纵向分隔线，数值列右对齐并带环比着色。',
+  },
+  {
+    id: 'table-inline-click-edit',
+    name: '单元格点击即编辑表格（类 Excel）',
+    enName: 'Inline Click-to-Edit Spreadsheet Grid',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '高频批量修改价格、库存、排期或负责人（像 Excel / Airtable 一样点哪格改哪格，无需逐条点开弹窗）。',
+    specs: [
+      '点击任意可编辑单元格立即切换为输入框/下拉，回车或失焦确认。',
+      '被修改过的单元格右上角显示主色小三角（脏数据标记 Dirty Indicator），顶部状态条实时统计“已修改 N 处”并提供一键保存/撤销。',
+    ],
+    promptSnippet: '【表格样式：类 Excel 单元格点击即编辑表格（ID: table-inline-click-edit）】点击单元格原地变为输入框，已改动单元格右上角显示脏数据角标，顶部栏实时提示修改计数并提供“保存全部 / 撤销”按钮。',
+  },
+  {
+    id: 'table-batch-toolbar',
+    name: '勾选触发批量操作栏表格',
+    enName: 'Selection & Contextual Bulk-Action Bar',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '需要批量审批、批量导出、批量打标签或批量删除的列表（类似 Gmail / Linear / Stripe 后台）。',
+    specs: [
+      '未勾选时显示常规搜索/筛选栏；勾选 1 行及以上时，顶部平滑切换为高亮的「批量操作条」（显示“已选 N 项”及批量动作按钮）。',
+      '被勾选行自动染淡色主色背景，表头复选框支持全选/半选联动，右侧提供一键取消选择。',
+    ],
+    promptSnippet: '【表格样式：勾选联动批量操作栏表格（ID: table-batch-toolbar）】行首带多选框，选中任意行后表格顶部自动切换为主色高亮的批量操作条（显示选中数量、批量审批/导出/删除及取消选择），选中行淡色高亮。',
+  },
+  {
+    id: 'table-drawer-preview',
+    name: '左表右详情分栏联动（Split View）',
+    enName: 'Master Table + Side Detail Drawer',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '逐条审核工单、简历、合同或客户档案时，点左侧列表任意一行，右侧立即展示完整详情与快捷操作，不用反复前进后退切页。',
+    specs: [
+      '左侧保持精简核心列（名称/状态/金额），当前选中行用主色左竖条 + 高亮背景标出。',
+      '右侧固定详情面板展示完整属性键值对、处理进度与主操作按钮，点击另一行无缝切换。',
+    ],
+    promptSnippet: '【表格样式：左表右详情分栏视图（ID: table-drawer-preview / Split View）】左侧为精简主表格（当前行带主色左指示条高亮），右侧为联动详情面板展示完整属性与快捷审批按钮，点击行无需跳转即可连续审核。',
+  },
+  {
+    id: 'table-view-switcher',
+    name: '表格 / 卡片 / 看板三视图切换',
+    enName: 'Table / Card Grid / Kanban View Switcher',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '同一份业务数据既要支持精准对数（表格）、又要方便视觉浏览（卡片）或按流程推进状态（看板），类似 Notion / Linear / 飞书多维表格。',
+    specs: [
+      '右上角提供分段切换器：☰ 表格视图 / ⊞ 卡片网格 / ▥ 状态看板。',
+      '三种视图共享同一套数据源与筛选状态，表格适合批量扫视，卡片适合富信息/移动端，看板适合按状态列分组推进。',
+    ],
+    promptSnippet: '【表格样式：多视图切换数据列表（ID: table-view-switcher）】右上角提供“表格 / 卡片网格 / 状态看板”三视图分段切换器，共享同一数据源，满足对数、视觉浏览与流程推进三种场景。',
+  },
+  {
+    id: 'table-visual-cells',
+    name: '数据可视化增强型表格',
+    enName: 'Rich Visual Data Cells Table',
+    category: 'table',
+    tags: ['table'],
+    categoryZh: '表格展示方式',
+    whenToUse: '经营分析、渠道投放、健康度监控等需要一眼看出“谁好谁差、趋势是升是降”的高管/BI 表格。',
+    specs: [
+      '混合多种高信息密度单元格：主副标题双行 + 等宽编号、迷你折线趋势图（Sparkline）、热力底色单元格（按分数高低自动染绿/黄/红淡底）、成员头像堆叠与内嵌进度条。',
+      '视觉元素克制对齐，确保图表服务于快速对比而不是制造花哨噪音。',
+    ],
+    promptSnippet: '【表格样式：数据可视化增强型表格（ID: table-visual-cells）】在单元格内融合双行标题、迷你 SVG 折线趋势图（Sparkline）、热力色阶评分格、内嵌进度条与堆叠头像，让数据异常与趋势一目了然。',
+  },
+  // --- 5 KPI Metric Card Patterns ---
+  {
+    id: 'kpi-trend-sparkline',
+    name: '趋势折线 / 面积图 KPI 指标卡',
+    enName: 'Trend Sparkline KPI Card',
+    category: 'kpi',
+    tags: ['kpi'],
+    categoryZh: 'KPI 指标卡',
+    whenToUse: '展示随时间波动的核心业务指标（如日活 DAU、月营收 MRR、订单量），既看当前大数字，又一眼看出近期走势是上升还是下滑。',
+    specs: [
+      '顶部：指标名称 + 环比/同比涨跌胶囊（绿升红降或按业务约定，带箭头 ↑/↓）。',
+      '中部：超大加粗核心数值（开启 tabular-nums 等宽对齐）+ 副标题说明对比基准（如“较上月 +¥19,800”）。',
+      '底部：内嵌轻量 SVG 迷你折线/渐变面积图（Sparkline），不画坐标轴噪音，突出趋势斜率。',
+    ],
+    promptSnippet: '【KPI 指标卡：趋势折线面积图款（ID: kpi-trend-sparkline）】顶部为指标标题+涨跌趋势徽章，中部为大号等宽核心数值与对比说明，底部配无坐标轴噪音的平滑 SVG 迷你折线面积图。',
+  },
+  {
+    id: 'kpi-goal-progress',
+    name: '目标进度条 / 环形仪表 KPI 卡',
+    enName: 'Goal Progress & Ring Gauge KPI',
+    category: 'kpi',
+    tags: ['kpi'],
+    categoryZh: 'KPI 指标卡',
+    whenToUse: '有明确目标配额或上限容量的指标（如季度业绩达成率、预算消耗进度、存储空间使用率、SLA 达标率）。',
+    specs: [
+      '横向进度款：大数字 + “当前值 / 目标值”对照 + 圆角进度条（接近上限自动变预警色）+ 达成百分比。',
+      '环形仪表款：右侧配 SVG 环形进度圈（Ring Gauge）居中显示百分比，视觉聚焦度极强。',
+    ],
+    promptSnippet: '【KPI 指标卡：目标进度与环形仪表款（ID: kpi-goal-progress）】展示“当前完成值 / 目标值”对照，搭配横向目标进度条或 SVG 环形进度仪表盘，到达阈值自动切换语义告警色。',
+  },
+  {
+    id: 'kpi-comparison-multi',
+    name: '多维对比 / 主副拆分 KPI 卡',
+    enName: 'Multi-Dimension & Breakdown KPI',
+    category: 'kpi',
+    tags: ['kpi'],
+    categoryZh: 'KPI 指标卡',
+    whenToUse: '一个核心汇总数字下面需要同时看清构成拆解（如总营收拆分为“新签 / 续费 / 增购”，或“今日 / 昨日 / 近7日均值”横向对比）。',
+    specs: [
+      '上半区展示主指标大数值与整体环比；中间用细分割线隔开。',
+      '下半区用 3 等分网格展示构成子项（含各子项数值与占比），用竖向细线分隔，一张卡片替代三张零散小卡。',
+    ],
+    promptSnippet: '【KPI 指标卡：多维对比与子项拆解款（ID: kpi-comparison-multi）】上半部突出核心总指标，下半部通过细分割线划分为 2~3 列子维度对照（如新签/续费/流失或今日/昨日/周均），信息紧凑且层次清晰。',
+  },
+  {
+    id: 'kpi-hero-bento',
+    name: '主次非对称 Bento 指标看板',
+    enName: 'Hero + Sub-KPI Bento Grid',
+    category: 'kpi',
+    tags: ['kpi'],
+    categoryZh: 'KPI 指标卡',
+    whenToUse: '页面顶部有 1 个绝对核心的“北极星指标”（如总 GMV）和 4 个辅助观测指标，避免 5 张等大卡片平铺导致没有视觉焦点。',
+    specs: [
+      '左侧大卡占 1.3 倍宽且跨 2 行高度，放核心北极星指标 + 迷你柱状分布图 + 核心结论标签。',
+      '右侧 2×2 紧凑网格放 4 个辅助次级指标，形成清晰的主次阅读节奏（Bento Box 便当盒美学）。',
+    ],
+    promptSnippet: '【KPI 指标卡：主次非对称 Bento 看板（ID: kpi-hero-bento）】采用左大右小 Bento 网格：左侧跨两行的主卡突出核心北极星指标与迷你柱状图，右侧 2×2 网格放 4 个辅助指标，主次分明。',
+  },
+  {
+    id: 'kpi-status-alert',
+    name: '阈值状态告警型 KPI 卡',
+    enName: 'Threshold Alert & Live Status KPI',
+    category: 'kpi',
+    tags: ['kpi'],
+    categoryZh: 'KPI 指标卡',
+    whenToUse: '运维监控、风控大盘、供应链履约等需要立刻发现“哪项超标/亮红灯”的实时值守场景。',
+    specs: [
+      '卡片左侧配 4px 语义色竖条（正常绿 / 预警黄 / 严重红），顶部带状态指示圆点与状态文案。',
+      '底部明确写出判断基准（如“安全阈值 < 100ms”）并提供快捷下钻链接（“排查异常 →”）。',
+    ],
+    promptSnippet: '【KPI 指标卡：阈值告警状态款（ID: kpi-status-alert）】卡片左侧带 4px 语义状态竖条（绿/黄/红），顶部显示实时状态点与标签，底部注明阈值规则并提供“排查/下钻”快捷入口。',
+  },
+  // --- 5 Page Section / Chapter Divider Patterns ---
+  {
+    id: 'section-accent-bar',
+    name: '左色条 / 编号章节头 + 细分割线',
+    enName: 'Accent Bar & Numbered Chapter Header',
+    category: 'section-divider',
+    tags: ['section-divider'],
+    categoryZh: '页面章节分隔',
+    whenToUse: '中后台详情页、经营报表、长表单最稳妥的章节分隔方式，结构严谨、扫描效率最高。',
+    specs: [
+      '支持两种头标风格一键切换：① 左侧 4px 品牌主色圆角竖条；② 等宽字体章节编号胶囊（01 / 02 / 03）。',
+      '左侧放章节标题 + 一句灰字说明，右侧放该章节专属操作按钮（如“编辑本节 / 导出”），下方贯通 1px 细分割线。',
+    ],
+    promptSnippet: '【章节分隔：左色条/编号章节标题头（ID: section-accent-bar）】每个页面章节顶部使用“左侧 4px 主色竖条（或 01/02 编号徽章）+ 加粗章节名 + 副标题说明 + 右侧局部操作按钮 + 底部 1px 细分割线”。',
+  },
+  {
+    id: 'section-centered-label',
+    name: '居中文字 / 胶囊横线分隔',
+    enName: 'Centered Text / Pill Horizontal Divider',
+    category: 'section-divider',
+    tags: ['section-divider'],
+    categoryZh: '页面章节分隔',
+    whenToUse: '长表单内部区分“必填基础项”与“选填高级项”，或时间线/文档里优雅划分大章节。',
+    specs: [
+      '支持实线、虚线、渐变淡出线三种线条质感，中间嵌入纯文字标题或胶囊徽章（如“第一章 · 结算配置”）。',
+      '上下保留充足留白（24px~32px），避免文字与上方内容黏连。',
+    ],
+    promptSnippet: '【章节分隔：居中标签横线分隔符（ID: section-centered-label）】使用贯通实线或虚线，正中嵌入章节名称或胶囊徽章（支持实线/虚线/淡出渐变三种样式），上下留足呼吸间距。',
+  },
+  {
+    id: 'section-band-alternation',
+    name: '明暗色带交替区块（无边框分隔）',
+    enName: 'Alternating Surface Band Sections',
+    category: 'section-divider',
+    tags: ['section-divider'],
+    categoryZh: '页面章节分隔',
+    whenToUse: '追求高级感与呼吸感的官网、产品介绍页、年度报告或现代 SaaS 工作台（Apple / Stripe / Linear 标志性手法）。',
+    specs: [
+      '不用生硬的线条框住每个模块，而是通过「纯白/主画布底 → 浅灰/柔和次表面底 → 深色反色强调带」的整幅背景色交替自然区分章节。',
+      '每个色带配合较大的上下内边距（Section Padding）与左上角小型眉标（Eyebrow），视觉极具节奏感。',
+    ],
+    promptSnippet: '【章节分隔：明暗色带交替分区（ID: section-band-alternation）】取消生硬分割线，通过整幅背景色在 canvas / surface / 反色深色带之间交替切换，配合充足上下留白与眉标实现高级感章节分隔。',
+  },
+  {
+    id: 'section-collapsible-accordion',
+    name: '可折叠手风琴章节卡片',
+    enName: 'Collapsible Accordion Chapter Cards',
+    category: 'section-divider',
+    tags: ['section-divider'],
+    categoryZh: '页面章节分隔',
+    whenToUse: '超长配置页、审批单、商品发布页（50+ 字段）——默认只展开当前核心章节，其余次要章节折叠收起，并显示完成状态。',
+    specs: [
+      '每个章节为独立卡片容器，标题栏显示序号、章节名、状态胶囊（如“已完成 4/4”或“选填”）以及右侧展开/收起箭头（▾/▸）。',
+      '点击整个标题栏即可平滑展开或折叠该章节内容，显著降低长页面认知负担。',
+    ],
+    promptSnippet: '【章节分隔：可折叠手风琴章节卡片（ID: section-collapsible-accordion）】将长页面拆分为多个独立可折叠章节卡片，每个章节头显示序号、标题、填写进度状态徽章与展开箭头，支持按需展开收起。',
+  },
+  {
+    id: 'section-tabs-anchor',
+    name: '章节标签页 & 左侧目录锚点导航',
+    enName: 'Chapter Tabs & Sticky TOC Anchor Rail',
+    category: 'section-divider',
+    tags: ['section-divider'],
+    categoryZh: '页面章节分隔',
+    whenToUse: '信息量极大的详情页（如客户 360° 档案、系统设置中心、长文档）：用顶部 Tabs 隔离不同视图，或用左侧固定章节目录一键定位滚动。',
+    specs: [
+      '支持两种模式切换：① 顶部下划线章节 Tabs（带数据角标，切换互不干扰）；② 左侧固定章节大纲（当前阅读章节左侧高亮主色竖线，点击直达对应章节）。',
+    ],
+    promptSnippet: '【章节分隔：顶部章节 Tabs 与左侧目录锚点（ID: section-tabs-anchor）】提供带数量角标的顶部下划线章节标签页，以及左侧固定目录大纲（带主色左指示条标记当前章节，点击快速跳转定位）。',
   },
 ];
 
@@ -633,7 +908,7 @@ const html = `<!DOCTYPE html>
         <div class="brand-mark">UI</div>
         <div>
           <h1>表单与结构组件图鉴</h1>
-          <p>看图选组件 · 16 类企业表单/树形/明细表可交互样板 · 一键复制给线上 Agent</p>
+          <p>看图选组件 · 35 类企业表格 / KPI / 章节分隔 / 表单可交互样板 · 一键复制给线上 Agent</p>
         </div>
       </div>
 
@@ -721,6 +996,28 @@ const ui = {
   datePreset: '30d',
   stepperVal: 5,
   sliderVal: 72,
+  // New interactive table pattern states
+  tblDensity: 'default',
+  tblZebra: true,
+  tblBordered: false,
+  grpOpen: { east: true, south: true },
+  inlineData: [
+    { id: 'SKU-101', name: '企业网关 Pro', price: 2400, stock: 42 },
+    { id: 'SKU-102', name: '高防流量包 1TB', price: 890, stock: 128 },
+    { id: 'SKU-103', name: '专属私有部署版', price: 15800, stock: 6 },
+  ],
+  inlineDirty: {},
+  inlineEditing: null,
+  batchSelected: new Set(['T-01', 'T-02']),
+  splitActive: 'TK-301',
+  multiView: 'table',
+  // New KPI & Section Divider demo states
+  secHeaderStyle: 'bar',
+  secLineStyle: 'solid',
+  accOpen: { s1: true, s2: false, s3: false },
+  secNavMode: 'anchor',
+  secActiveTab: 'overview',
+  secActiveAnchor: 'c1',
 };
 
 let toastTimer = null;
@@ -1185,6 +1482,556 @@ function renderDemo(id) {
     </div>\`;
   }
 
+  // --- 9 New Interactive Table Display Demos ---
+  if (id === 'table-density-zebra') {
+    const pad = ui.tblDensity === 'compact' ? '4px 10px' : (ui.tblDensity === 'comfortable' ? '13px 12px' : '8px 10px');
+    const rows = [
+      ['INV-8821', '云主机续费账单', '已结清', '¥12,400'],
+      ['INV-8822', 'AI 推理算力包', '待支付', '¥28,900'],
+      ['INV-8823', '安全合规审计费', '已结清', '¥6,500'],
+      ['INV-8824', '跨区专线带宽费', '已结清', '¥4,280'],
+    ];
+    const bdr = ui.tblBordered ? 'border-right:1px solid var(--c-border);' : '';
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <div style="padding:8px 12px;background:var(--c-surface-2);border-bottom:1px solid var(--c-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:inline-flex;gap:4px;">
+          \${[['compact','紧凑'],['default','标准'],['comfortable','宽松']].map(([k,l])=>\`<button class="btn btn-xs \${ui.tblDensity===k?'primary':''}" onclick="ui.tblDensity='\${k}';renderGrid()">\${l}</button>\`).join('')}
+        </div>
+        <div style="display:inline-flex;gap:6px;">
+          <button class="btn btn-xs \${ui.tblZebra?'picked':''}" onclick="ui.tblZebra=!ui.tblZebra;renderGrid()">\${ui.tblZebra?'✓ ':''}斑马纹</button>
+          <button class="btn btn-xs \${ui.tblBordered?'picked':''}" onclick="ui.tblBordered=!ui.tblBordered;renderGrid()">\${ui.tblBordered?'✓ ':''}纵向边框</button>
+        </div>
+      </div>
+      <table class="d-table">
+        <thead><tr><th style="\${bdr}">账单号</th><th style="\${bdr}">项目名称</th><th style="\${bdr}">状态</th><th class="num">金额</th></tr></thead>
+        <tbody>
+          \${rows.map((r, i) => \`<tr style="background:\${ui.tblZebra && i%2===1 ? 'var(--c-surface-2)' : 'transparent'};">
+            <td style="padding:\${pad};font-family:var(--font-mono);\${bdr}">\${r[0]}</td>
+            <td style="padding:\${pad};\${bdr}">\${r[1]}</td>
+            <td style="padding:\${pad};\${bdr}"><span class="d-pill">\${r[2]}</span></td>
+            <td class="num" style="padding:\${pad};font-weight:600;">\${r[3]}</td>
+          </tr>\`).join('')}
+        </tbody>
+      </table>
+    </div>\`;
+  }
+
+  if (id === 'table-grouped-summary') {
+    const groups = [
+      { key: 'east', title: '华东大区', sub: '¥142,000', rows: [['杭州渠道部', '18 单', '¥86,000'], ['上海直客组', '11 单', '¥56,000']] },
+      { key: 'south', title: '华南大区', sub: '¥86,500', rows: [['深圳政企组', '9 单', '¥54,500'], ['广州电商组', '7 单', '¥32,000']] },
+    ];
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <table class="d-table">
+        <thead><tr><th>区域 / 销售团队</th><th class="num">成交单数</th><th class="num">回款金额</th></tr></thead>
+        <tbody>
+          \${groups.map(g => \`
+            <tr style="background:var(--c-surface-2);font-weight:700;cursor:pointer;" onclick="ui.grpOpen['\${g.key}']=!ui.grpOpen['\${g.key}'];renderGrid()">
+              <td>\${ui.grpOpen[g.key]?'▾':'▸'} \${g.title} <span class="d-pill" style="margin-left:6px;">\${g.rows.length} 组</span></td>
+              <td class="num" style="color:var(--c-muted);">小计</td>
+              <td class="num" style="color:var(--c-primary);">\${g.sub}</td>
+            </tr>
+            \${ui.grpOpen[g.key] ? g.rows.map(r => \`<tr><td style="padding-left:26px;">\${r[0]}</td><td class="num">\${r[1]}</td><td class="num">\${r[2]}</td></tr>\`).join('') : ''}
+          \`).join('')}
+          <tr style="background:color-mix(in srgb,var(--c-primary) 10%,var(--c-surface));font-weight:700;border-top:2px solid var(--c-primary);">
+            <td>全局总计（Grand Total）</td><td class="num">45 单</td><td class="num" style="color:var(--c-primary);">¥228,500</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>\`;
+  }
+
+  if (id === 'table-frozen-columns') {
+    const rows = [
+      ['ORD-401', '星辰科技', '华东', '企业版', '张伟', '已签约', '¥96,000', '2026-12-10'],
+      ['ORD-402', '远景数科', '华南', '专业版', '李明', '审批中', '¥42,800', '2026-12-11'],
+      ['ORD-403', '云帆智造', '华北', '定制版', '陈静', '待回款', '¥185,000', '2026-12-12'],
+    ];
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <div style="padding:6px 12px;font-size:11.5px;color:var(--c-muted);background:var(--c-surface-2);border-bottom:1px solid var(--c-border);">← 左右拖动下方表格体验首列「订单号」与尾列「操作」吸边冻结 →</div>
+      <div style="overflow-x:auto;">
+        <table class="d-table" style="min-width:740px;">
+          <thead>
+            <tr>
+              <th style="position:sticky;left:0;z-index:2;background:var(--c-surface-2);box-shadow:2px 0 6px rgba(0,0,0,0.06);">订单号（冻结）</th>
+              <th>客户名称</th><th>大区</th><th>版本</th><th>负责人</th><th>状态</th><th class="num">合同额</th><th>签约日期</th>
+              <th style="position:sticky;right:0;z-index:2;background:var(--c-surface-2);text-align:right;box-shadow:-2px 0 6px rgba(0,0,0,0.06);">操作（冻结）</th>
+            </tr>
+          </thead>
+          <tbody>
+            \${rows.map(r => \`<tr>
+              <td style="position:sticky;left:0;background:var(--c-surface);font-family:var(--font-mono);font-weight:600;box-shadow:2px 0 6px rgba(0,0,0,0.05);">\${r[0]}</td>
+              <td>\${r[1]}</td><td>\${r[2]}</td><td>\${r[3]}</td><td>\${r[4]}</td><td><span class="d-pill">\${r[5]}</span></td><td class="num">\${r[6]}</td><td style="font-family:var(--font-mono);">\${r[7]}</td>
+              <td style="position:sticky;right:0;background:var(--c-surface);text-align:right;box-shadow:-2px 0 6px rgba(0,0,0,0.05);"><button class="btn btn-xs">查看</button></td>
+            </tr>\`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'table-multi-header') {
+    const rows = [
+      ['SaaS 订阅线', '¥120w', '¥138w', '+15.0%', '¥150w', '+8.7%'],
+      ['企业私有化', '¥80w', '¥74w', '-7.5%', '¥95w', '+28.4%'],
+      ['API 按量计费', '¥45w', '¥59w', '+31.1%', '¥68w', '+15.3%'],
+    ];
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <table class="d-table">
+        <thead>
+          <tr>
+            <th rowspan="2" style="border-right:1px solid var(--c-border);vertical-align:middle;">业务产线</th>
+            <th colspan="3" style="text-align:center;border-right:1px solid var(--c-border);">Q3 实际业绩表现</th>
+            <th colspan="2" style="text-align:center;">Q4 经营预测</th>
+          </tr>
+          <tr>
+            <th class="num">目标</th><th class="num">实际</th><th class="num" style="border-right:1px solid var(--c-border);">达成差</th>
+            <th class="num">预测额</th><th class="num">环比</th>
+          </tr>
+        </thead>
+        <tbody>
+          \${rows.map(r => \`<tr>
+            <td style="font-weight:600;border-right:1px solid var(--c-border);">\${r[0]}</td>
+            <td class="num">\${r[1]}</td><td class="num" style="font-weight:600;">\${r[2]}</td>
+            <td class="num" style="border-right:1px solid var(--c-border);color:\${r[3].startsWith('+')?'var(--c-success)':'var(--c-danger)'};font-weight:600;">\${r[3]}</td>
+            <td class="num">\${r[4]}</td><td class="num" style="color:var(--c-success);font-weight:600;">\${r[5]}</td>
+          </tr>\`).join('')}
+        </tbody>
+      </table>
+    </div>\`;
+  }
+
+  if (id === 'table-inline-click-edit') {
+    const dirtyCnt = Object.keys(ui.inlineDirty).length;
+    const cell = (idx, field, isNum) => {
+      const key = idx + ':' + field;
+      const isEd = ui.inlineEditing === key;
+      const isDirty = ui.inlineDirty[key];
+      const val = ui.inlineData[idx][field];
+      if (isEd) {
+        return \`<td class="\${isNum?'num':''}" style="padding:4px 6px;"><input class="d-input \${isNum?'num':''}" autofocus type="\${isNum?'number':'text'}" value="\${val}" onblur="saveInlineCell(\${idx},'\${field}',this.value,\${isNum})" onkeydown="if(event.key==='Enter') this.blur()" /></td>\`;
+      }
+      return \`<td class="\${isNum?'num':''}" style="cursor:text;position:relative;" title="点击直接编辑" onclick="ui.inlineEditing='\${key}';renderGrid()">
+        \${isDirty ? '<span style="position:absolute;top:0;right:0;width:0;height:0;border-top:8px solid var(--c-primary);border-left:8px solid transparent;"></span>' : ''}
+        \${isNum && field==='price' ? '¥' + Number(val).toLocaleString() : val}
+      </td>\`;
+    };
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <div style="padding:7px 12px;background:var(--c-surface-2);border-bottom:1px solid var(--c-border);display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+        <span style="color:var(--c-muted);">点击任意商品名、单价或库存格即可原地修改 \${dirtyCnt ? \`· <strong style="color:var(--c-primary);">已改动 \${dirtyCnt} 处</strong>\` : ''}</span>
+        \${dirtyCnt ? \`<div style="display:flex;gap:5px;"><button class="btn btn-xs" onclick="ui.inlineDirty={};renderGrid()">清除标记</button><button class="btn btn-xs primary" onclick="ui.inlineDirty={};showToast('已批量保存修改');renderGrid()">保存全部</button></div>\` : ''}
+      </div>
+      <table class="d-table">
+        <thead><tr><th>SKU</th><th>商品名称（可点击编辑）</th><th class="num">单价（可点击）</th><th class="num">库存（可点击）</th></tr></thead>
+        <tbody>
+          \${ui.inlineData.map((r, i) => \`<tr>
+            <td style="font-family:var(--font-mono);color:var(--c-muted);">\${r.id}</td>
+            \${cell(i,'name',false)}\${cell(i,'price',true)}\${cell(i,'stock',true)}
+          </tr>\`).join('')}
+        </tbody>
+      </table>
+    </div>\`;
+  }
+
+  if (id === 'table-batch-toolbar') {
+    const rows = [
+      ['T-01', '华东区 Q4 市场费用报销', '李明', '¥14,200'],
+      ['T-02', '研发测试服务器采购单', '张伟', '¥32,000'],
+      ['T-03', '外部设计顾问结算单', '陈静', '¥8,500'],
+    ];
+    const cnt = ui.batchSelected.size;
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      \${cnt > 0 ? \`
+        <div style="padding:8px 12px;background:var(--c-primary);color:var(--c-on-primary);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;">
+          <strong>已选中 \${cnt} 条单据</strong>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-xs" style="background:rgba(255,255,255,0.18);color:inherit;border-color:transparent;" onclick="showToast('已批量审批通过 '+ui.batchSelected.size+' 条')">批量审批</button>
+            <button class="btn btn-xs" style="background:rgba(255,255,255,0.18);color:inherit;border-color:transparent;" onclick="showToast('已导出选中数据')">导出</button>
+            <button class="btn btn-xs" style="background:transparent;color:inherit;border-color:rgba(255,255,255,0.35);" onclick="ui.batchSelected.clear();renderGrid()">取消</button>
+          </div>
+        </div>
+      \` : \`
+        <div style="padding:8px 12px;background:var(--c-surface-2);border-bottom:1px solid var(--c-border);font-size:12px;color:var(--c-muted);">
+          勾选下方任意行，顶部栏将立即切换为高亮批量操作条
+        </div>
+      \`}
+      <table class="d-table">
+        <thead><tr><th style="width:32px;"></th><th>待审批单据</th><th>提交人</th><th class="num">金额</th></tr></thead>
+        <tbody>
+          \${rows.map(r => {
+            const on = ui.batchSelected.has(r[0]);
+            return \`<tr style="cursor:pointer;background:\${on?'color-mix(in srgb,var(--c-primary) 9%,var(--c-surface))':'transparent'};" onclick="toggleBatchRow('\${r[0]}')">
+              <td><span class="chk-box \${on?'on':''}">\${on?'✓':''}</span></td>
+              <td style="font-weight:\${on?600:400};">\${r[1]}</td><td>\${r[2]}</td><td class="num">\${r[3]}</td>
+            </tr>\`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>\`;
+  }
+
+  if (id === 'table-drawer-preview') {
+    const items = [
+      { id: 'TK-301', title: '支付回调超时告警', owner: 'Alex', status: '处理中', sla: '剩余 18m', detail: '华东节点 Webhook 响应超过 3000ms，已触发自动重试队列，需核查网关限流阈值。' },
+      { id: 'TK-302', title: '大客户权限角色扩容', owner: 'Sarah', status: '待审核', sla: '剩余 2h', detail: '星辰科技申请将企业管理员席位由 20 扩容至 50，商务合同已归档。' },
+      { id: 'TK-303', title: '月度发票自动开具失败', owner: 'Mike', status: '已完成', sla: '已闭环', detail: '税号格式校验修复完成，已重推开票并发送 PDF 至客户财务邮箱。' },
+    ];
+    const cur = items.find(x => x.id === ui.splitActive) || items[0];
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;">
+      <div style="border-right:1px solid var(--c-border);">
+        <table class="d-table">
+          <thead><tr><th>工单列表（点击行切换）</th><th>状态</th></tr></thead>
+          <tbody>
+            \${items.map(it => {
+              const act = it.id === cur.id;
+              return \`<tr style="cursor:pointer;background:\${act?'color-mix(in srgb,var(--c-primary) 10%,var(--c-surface))':'transparent'};box-shadow:\${act?'inset 3px 0 0 var(--c-primary)':'none'};" onclick="ui.splitActive='\${it.id}';renderGrid()">
+                <td><div style="font-weight:600;font-size:12.5px;">\${it.title}</div><div style="font-size:11px;font-family:var(--font-mono);color:var(--c-muted);">\${it.id} · \${it.owner}</div></td>
+                <td><span class="d-pill">\${it.status}</span></td>
+              </tr>\`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:12px 14px;background:var(--c-canvas);display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--c-primary);font-weight:700;">\${cur.id}</span>
+          <span class="d-pill">\${cur.sla}</span>
+        </div>
+        <strong style="font-size:13.5px;">\${cur.title}</strong>
+        <p style="margin:0;font-size:12px;color:var(--c-muted);line-height:1.55;">\${cur.detail}</p>
+        <div style="margin-top:auto;padding-top:8px;display:flex;gap:6px;">
+          <button class="btn btn-xs primary" onclick="showToast('已处理 '+ui.splitActive)">立即处理</button>
+          <button class="btn btn-xs">转派</button>
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'table-view-switcher') {
+    const items = [
+      { id: 'FE-12', name: '设计令牌自动同步', status: '进行中', owner: 'AL', score: '85%' },
+      { id: 'FE-15', name: '表格虚拟滚动优化', status: '待开始', owner: 'SC', score: '20%' },
+      { id: 'FE-18', name: '审批流表单校验器', status: '已完成', owner: 'MK', score: '100%' },
+    ];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:var(--c-muted);">同一份数据实时切换 3 种视图：</span>
+        <div style="display:inline-flex;gap:4px;">
+          \${[['table','☰ 表格'],['card','⊞ 卡片'],['kanban','▥ 看板']].map(([k,l])=>\`<button class="btn btn-xs \${ui.multiView===k?'primary':''}" onclick="ui.multiView='\${k}';renderGrid()">\${l}</button>\`).join('')}
+        </div>
+      </div>
+      \${ui.multiView === 'table' ? \`
+        <table class="d-table">
+          <thead><tr><th>编号</th><th>任务名</th><th>状态</th><th class="num">进度</th></tr></thead>
+          <tbody>\${items.map(x=>\`<tr><td style="font-family:var(--font-mono);">\${x.id}</td><td style="font-weight:600;">\${x.name}</td><td><span class="d-pill">\${x.status}</span></td><td class="num">\${x.score}</td></tr>\`).join('')}</tbody>
+        </table>
+      \` : ui.multiView === 'card' ? \`
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          \${items.map(x=>\`<div style="padding:10px;border:1px solid var(--c-border);border-radius:var(--r-btn);background:var(--c-canvas);display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--font-mono);color:var(--c-muted);"><span>\${x.id}</span><span>\${x.score}</span></div>
+            <strong style="font-size:12.5px;">\${x.name}</strong>
+            <div><span class="d-pill">\${x.status}</span></div>
+          </div>\`).join('')}
+        </div>
+      \` : \`
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          \${['待开始','进行中','已完成'].map(col=>\`<div style="padding:8px;border:1px solid var(--c-border);border-radius:var(--r-btn);background:var(--c-canvas);">
+            <div style="font-size:11.5px;font-weight:700;color:var(--c-muted);margin-bottom:6px;">\${col}</div>
+            \${items.filter(x=>x.status===col).map(x=>\`<div style="padding:8px;border:1px solid var(--c-border);border-radius:6px;background:var(--c-surface);font-size:12px;font-weight:600;">\${x.name}<div style="font-size:11px;color:var(--c-muted);margin-top:3px;">\${x.id} · \${x.score}</div></div>\`).join('')}
+          </div>\`).join('')}
+        </div>
+      \`}
+    </div>\`;
+  }
+
+  if (id === 'table-visual-cells') {
+    const rows = [
+      { name: '搜索引擎投放', sub: 'SEM · 华东', path: 'M2 16 L18 14 L34 11 L50 8 L66 4', score: 94, level: 'success', team: ['A','L'], pct: 92 },
+      { name: '内容社媒矩阵', sub: '小红书/B站', path: 'M2 10 L18 13 L34 9 L50 12 L66 10', score: 71, level: 'warning', team: ['S','C','M'], pct: 68 },
+      { name: '线下展会线索', sub: 'Q4 峰会', path: 'M2 5 L18 8 L34 11 L50 14 L66 16', score: 43, level: 'danger', team: ['R'], pct: 41 },
+    ];
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <table class="d-table">
+        <thead><tr><th>渠道名称</th><th>近7日趋势</th><th style="text-align:center;">热力评分</th><th>协作人</th><th style="width:110px;">达成率</th></tr></thead>
+        <tbody>
+          \${rows.map(r => \`<tr>
+            <td><div style="font-weight:600;">\${r.name}</div><div style="font-size:11px;color:var(--c-muted);">\${r.sub}</div></td>
+            <td><svg width="68" height="20" viewBox="0 0 68 20" fill="none"><path d="\${r.path}" stroke="var(--c-\${r.level})" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+            <td style="text-align:center;"><span class="num" style="display:inline-block;padding:3px 9px;border-radius:6px;font-weight:700;background:color-mix(in srgb,var(--c-\${r.level}) 16%,var(--c-surface));color:var(--c-\${r.level});">\${r.score} 分</span></td>
+            <td><div style="display:flex;">\${r.team.map((m,i)=>\`<span style="width:22px;height:22px;border-radius:50%;background:var(--c-primary);color:var(--c-on-primary);border:2px solid var(--c-surface);font-size:10px;font-weight:700;display:grid;place-items:center;margin-left:\${i?-6:0}px;">\${m}</span>\`).join('')}</div></td>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div style="flex:1;height:6px;background:var(--c-surface-2);border-radius:99px;overflow:hidden;"><div style="width:\${r.pct}%;height:100%;background:var(--c-\${r.level});"></div></div><span class="num" style="font-size:11px;">\${r.pct}%</span></div></td>
+          </tr>\`).join('')}
+        </tbody>
+      </table>
+    </div>\`;
+  }
+
+  // --- 5 KPI Metric Card Demos ---
+  if (id === 'kpi-trend-sparkline') {
+    return \`<div class="demo-box" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--c-canvas);border:none;padding:0;">
+      <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-card);padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--c-muted);">
+          <span>月经常性收入 MRR</span>
+          <span style="padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--c-success) 15%,var(--c-surface));color:var(--c-success);">↑ +18.4%</span>
+        </div>
+        <div class="num" style="text-align:left;font-size:26px;font-weight:700;letter-spacing:-0.03em;">¥128,450</div>
+        <div style="font-size:11.5px;color:var(--c-muted);">较上月同期 +¥19,920</div>
+        <svg viewBox="0 0 160 36" width="100%" height="34" fill="none">
+          <defs><linearGradient id="spGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--c-primary)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--c-primary)" stop-opacity="0"/></linearGradient></defs>
+          <path d="M2 30 L26 24 L52 27 L80 16 L108 18 L134 9 L158 4 L158 36 L2 36 Z" fill="url(#spGrad1)"/>
+          <path d="M2 30 L26 24 L52 27 L80 16 L108 18 L134 9 L158 4" stroke="var(--c-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="158" cy="4" r="3" fill="var(--c-primary)"/>
+        </svg>
+      </div>
+      <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-card);padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--c-muted);">
+          <span>客户流失率 Churn</span>
+          <span style="padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--c-danger) 15%,var(--c-surface));color:var(--c-danger);">↑ +0.6%</span>
+        </div>
+        <div class="num" style="text-align:left;font-size:26px;font-weight:700;letter-spacing:-0.03em;">2.4%</div>
+        <div style="font-size:11.5px;color:var(--c-muted);">需重点回访 SMB 续约客户</div>
+        <svg viewBox="0 0 160 36" width="100%" height="34" fill="none">
+          <path d="M2 28 L30 26 L60 22 L90 25 L120 14 L158 9" stroke="var(--c-danger)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="158" cy="9" r="3" fill="var(--c-danger)"/>
+        </svg>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'kpi-goal-progress') {
+    const pct = 82;
+    const dash = 157;
+    const off = Math.round(dash * (1 - pct / 100));
+    return \`<div class="demo-box" style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;background:var(--c-canvas);border:none;padding:0;">
+      <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-card);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--c-muted);"><span>Q4 销售额目标进度</span><strong style="color:var(--c-primary);">82%</strong></div>
+        <div>
+          <span class="num" style="font-size:24px;font-weight:700;">¥820k</span>
+          <span style="font-size:12px;color:var(--c-muted);margin-left:6px;">/ 目标 ¥1,000k</span>
+        </div>
+        <div>
+          <div style="height:8px;background:var(--c-surface-2);border-radius:99px;overflow:hidden;">
+            <div style="width:82%;height:100%;background:var(--c-primary);border-radius:99px;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--c-muted);margin-top:5px;"><span>距目标还差 ¥180k</span><span>剩余 18 天</span></div>
+        </div>
+      </div>
+      <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-card);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-size:12px;color:var(--c-muted);margin-bottom:6px;">年度预算消耗率</div>
+          <div class="num" style="text-align:left;font-size:22px;font-weight:700;">¥4.1M</div>
+          <div style="font-size:11.5px;color:var(--c-warning);font-weight:600;margin-top:4px;">● 接近 85% 预警线</div>
+        </div>
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="25" fill="none" stroke="var(--c-surface-2)" stroke-width="6"/>
+          <circle cx="32" cy="32" r="25" fill="none" stroke="var(--c-warning)" stroke-width="6" stroke-dasharray="\${dash}" stroke-dashoffset="\${off}" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+          <text x="32" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="var(--c-ink)">82%</text>
+        </svg>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'kpi-comparison-multi') {
+    return \`<div class="demo-box" style="padding:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:1px solid var(--c-border);">
+        <div>
+          <div style="font-size:12px;color:var(--c-muted);">本月签约总合同额（含构成拆解）</div>
+          <div class="num" style="text-align:left;font-size:28px;font-weight:700;margin-top:3px;">¥642,800</div>
+        </div>
+        <span class="d-pill">较上月 +14.2%</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-top:12px;">
+        \${[['新签客户','¥368,000','占比 57%'],['老客续费','¥194,800','占比 30%'],['增购扩容','¥80,000','占比 13%']].map((x, i) => \`
+          <div style="padding:\${i===0?'0 10px 0 0':(i===2?'0 0 0 12px':'0 12px')};\${i>0?'border-left:1px solid var(--c-border);':''}">
+            <div style="font-size:11.5px;color:var(--c-muted);">\${x[0]}</div>
+            <div class="num" style="text-align:left;font-size:15px;font-weight:700;margin:3px 0;">\${x[1]}</div>
+            <div style="font-size:11px;color:var(--c-primary);font-weight:600;">\${x[2]}</div>
+          </div>
+        \`).join('')}
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'kpi-hero-bento') {
+    return \`<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:10px;">
+      <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+        <div>
+          <span class="d-pill">★ 北极星核心指标</span>
+          <div style="font-size:12.5px;color:var(--c-muted);margin-top:8px;">平台月度交易总额 GMV</div>
+          <div class="num" style="text-align:left;font-size:30px;font-weight:700;margin-top:2px;">¥12.48M</div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:4px;height:36px;">
+          \${[42,56,48,66,74,69,88,100].map((h,i)=>\`<span style="flex:1;height:\${h}%;border-radius:3px;background:\${i===7?'var(--c-primary)':'color-mix(in srgb,var(--c-primary) 28%,var(--c-surface-2))'};"></span>\`).join('')}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        \${[['付费企业','1,284','+6.4%'],['客单价','¥9,720','+2.1%'],['转化率','4.82%','+0.5%'],['复购率','68.5%','+3.2%']].map(k=>\`
+          <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-btn);padding:10px 11px;">
+            <div style="font-size:11px;color:var(--c-muted);">\${k[0]}</div>
+            <div class="num" style="text-align:left;font-size:16px;font-weight:700;margin:3px 0;">\${k[1]}</div>
+            <div style="font-size:11px;color:var(--c-success);font-weight:600;">\${k[2]}</div>
+          </div>
+        \`).join('')}
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'kpi-status-alert') {
+    const cards = [
+      { title: 'API 可用性 SLA', val: '99.98%', rule: '安全线 ≥ 99.9%', status: '运行正常', color: 'success', act: '查看监控 →' },
+      { title: '队列积压任务', val: '1,420', rule: '预警线 > 1,000', status: '轻度预警', color: 'warning', act: '扩容消费 →' },
+      { title: '支付失败率', val: '3.85%', rule: '红线 > 2.0%', status: '严重告警', color: 'danger', act: '立即排查 →' },
+    ];
+    return \`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      \${cards.map(c=>\`
+        <div style="background:var(--c-surface);border:1px solid var(--c-border);border-left:4px solid var(--c-\${c.color});border-radius:var(--r-btn);padding:12px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--c-\${c.color});">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--c-\${c.color});"></span>\${c.status}
+          </div>
+          <div style="font-size:12px;color:var(--c-muted);">\${c.title}</div>
+          <div class="num" style="text-align:left;font-size:21px;font-weight:700;">\${c.val}</div>
+          <div style="font-size:11px;color:var(--c-muted);padding-top:6px;border-top:1px solid var(--c-border);display:flex;justify-content:space-between;">
+            <span>\${c.rule}</span>
+            <span style="color:var(--c-primary);font-weight:600;cursor:pointer;" onclick="showToast('进入 \${c.title}')">\${c.act}</span>
+          </div>
+        </div>
+      \`).join('')}
+    </div>\`;
+  }
+
+  // --- 5 Page Section / Chapter Divider Demos ---
+  if (id === 'section-accent-bar') {
+    const isNum = ui.secHeaderStyle === 'num';
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-xs \${!isNum?'primary':''}" onclick="ui.secHeaderStyle='bar';renderGrid()">左侧主色竖条风</button>
+        <button class="btn btn-xs \${isNum?'primary':''}" onclick="ui.secHeaderStyle='num';renderGrid()">等宽编号章节风 (01/02)</button>
+      </div>
+      \${[['01','基本信息与归属','用于标识单据来源部门与负责人','编辑本节'],['02','财务结算明细','汇总各渠道费用并校验税率','导出明细']].map(([n,t,s,btn])=>\`
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--c-border);">
+            <div style="display:flex;align-items:center;gap:10px;">
+              \${isNum
+                ? \`<span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--c-primary);color:var(--c-on-primary);">\${n}</span>\`
+                : \`<span style="width:4px;height:28px;border-radius:99px;background:var(--c-primary);flex-shrink:0;"></span>\`}
+              <div>
+                <div style="font-size:14px;font-weight:700;">\${t}</div>
+                <div style="font-size:11.5px;color:var(--c-muted);">\${s}</div>
+              </div>
+            </div>
+            <button class="btn btn-xs">\${btn}</button>
+          </div>
+          <div style="padding:10px 0 2px;font-size:12px;color:var(--c-muted);">（此处放置「\${t}」对应的表单或表格内容区域...）</div>
+        </div>
+      \`).join('')}
+    </div>\`;
+  }
+
+  if (id === 'section-centered-label') {
+    const lineCss = ui.secLineStyle === 'dashed'
+      ? 'border-top:1px dashed var(--c-border);'
+      : (ui.secLineStyle === 'fade'
+        ? 'height:1px;background:linear-gradient(90deg,transparent,var(--c-border),transparent);border:none;'
+        : 'border-top:1px solid var(--c-border);');
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;gap:6px;">
+        \${[['solid','实线分隔'],['dashed','虚线分隔'],['fade','两端淡出渐变']].map(([k,l])=>\`<button class="btn btn-xs \${ui.secLineStyle===k?'primary':''}" onclick="ui.secLineStyle='\${k}';renderGrid()">\${l}</button>\`).join('')}
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="flex:1;\${lineCss}"></span>
+        <span style="font-size:12px;font-weight:700;color:var(--c-muted);letter-spacing:0.06em;">第一章 · 核心必填字段</span>
+        <span style="flex:1;\${lineCss}"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="flex:1;\${lineCss}"></span>
+        <span class="d-pill">第二章 · 高级配置（选填）</span>
+        <span style="flex:1;\${lineCss}"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:var(--c-ink);">左对齐标题 + 右延展细线</span>
+        <span style="flex:1;\${lineCss}"></span>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'section-band-alternation') {
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;">
+      <div style="padding:14px 18px;background:var(--c-surface);">
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--c-primary);font-weight:700;">SECTION 01 · CANVAS BAND</div>
+        <div style="font-size:14px;font-weight:700;margin-top:3px;">浅色主画布章节（无生硬边框）</div>
+        <div style="font-size:12px;color:var(--c-muted);margin-top:2px;">依靠背景明暗对比与上下留白自然分隔章节。</div>
+      </div>
+      <div style="padding:14px 18px;background:var(--c-surface-2);">
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--c-primary);font-weight:700;">SECTION 02 · TINTED SURFACE BAND</div>
+        <div style="font-size:14px;font-weight:700;margin-top:3px;">柔和浅灰交替色带</div>
+        <div style="font-size:12px;color:var(--c-muted);margin-top:2px;">适合放数据总览、客户案例或参数对照表。</div>
+      </div>
+      <div style="padding:14px 18px;background:var(--c-ink);color:var(--c-canvas);">
+        <div style="font-family:var(--font-mono);font-size:10.5px;opacity:0.75;font-weight:700;">SECTION 03 · INVERSE EMPHASIS BAND</div>
+        <div style="font-size:14px;font-weight:700;margin-top:3px;">反色深色强调章节带</div>
+        <div style="font-size:12px;opacity:0.78;margin-top:2px;">制造强视觉停顿，常用于核心数据亮点或行动召唤（CTA）。</div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'section-collapsible-accordion') {
+    const secs = [
+      ['s1', '01', '基础项目信息', '已完成 4/4', 'success', '包含项目名称、所属部门、负责人与预算周期等必填基础字段。'],
+      ['s2', '02', '审批流与权限配置', '进行中 1/3', 'warning', '配置多级审批人节点、抄送角色以及数据可见范围规则。'],
+      ['s3', '03', 'Webhook 与第三方集成', '选填', 'primary', '配置外部回调地址、签名密钥与失败重试策略（默认折叠减少干扰）。'],
+    ];
+    return \`<div style="display:flex;flex-direction:column;gap:8px;">
+      \${secs.map(([k, num, title, badge, clr, bodyTxt]) => \`
+        <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-btn);overflow:hidden;">
+          <div style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:\${ui.accOpen[k]?'var(--c-surface-2)':'var(--c-surface)'};" onclick="ui.accOpen['\${k}']=!ui.accOpen['\${k}'];renderGrid()">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--c-muted);">\${num}</span>
+              <strong style="font-size:13px;">\${title}</strong>
+              <span style="font-size:11px;padding:2px 7px;border-radius:99px;font-weight:600;background:color-mix(in srgb,var(--c-\${clr}) 14%,var(--c-surface));color:var(--c-\${clr});">\${badge}</span>
+            </div>
+            <span style="font-size:11px;color:var(--c-muted);">\${ui.accOpen[k]?'▾ 收起':'▸ 展开'}</span>
+          </div>
+          \${ui.accOpen[k] ? \`<div style="padding:12px 14px;font-size:12.5px;color:var(--c-muted);border-top:1px solid var(--c-border);">\${bodyTxt}</div>\` : ''}
+        </div>
+      \`).join('')}
+    </div>\`;
+  }
+
+  if (id === 'section-tabs-anchor') {
+    const isAnchor = ui.secNavMode === 'anchor';
+    const tabs = [['overview','概览摘要',''],['finance','财务明细','12'],['logs','审批记录','4'],['settings','高级设置','']];
+    const anchors = [['c1','01 经营摘要','展示本季度核心 KPI 指标与环比变化结论。'],['c2','02 渠道拆解','按华东/华南/华北区域对比各渠道投入产出比。'],['c3','03 风险与待办','列出超预算告警项及需要管理层审批的待办清单。']];
+    const activeA = anchors.find(a => a[0] === ui.secActiveAnchor) || anchors[0];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-xs \${isAnchor?'primary':''}" onclick="ui.secNavMode='anchor';renderGrid()">左侧目录锚点导航</button>
+        <button class="btn btn-xs \${!isAnchor?'primary':''}" onclick="ui.secNavMode='tabs';renderGrid()">顶部下划线章节 Tabs</button>
+      </div>
+      \${isAnchor ? \`
+        <div style="display:grid;grid-template-columns:150px 1fr;gap:14px;border-top:1px solid var(--c-border);padding-top:12px;">
+          <div style="display:flex;flex-direction:column;gap:3px;border-left:2px solid var(--c-border);">
+            \${anchors.map(([k,l])=>\`<div onclick="ui.secActiveAnchor='\${k}';renderGrid()" style="padding:6px 10px;font-size:12px;cursor:pointer;margin-left:-2px;border-left:2px solid \${ui.secActiveAnchor===k?'var(--c-primary)':'transparent'};color:\${ui.secActiveAnchor===k?'var(--c-primary)':'var(--c-muted)'};font-weight:\${ui.secActiveAnchor===k?700:500};">\${l}</div>\`).join('')}
+          </div>
+          <div style="padding:10px 12px;background:var(--c-canvas);border-radius:var(--r-btn);border:1px solid var(--c-border);">
+            <strong style="font-size:13.5px;">\${activeA[1]}</strong>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--c-muted);line-height:1.55;">\${activeA[2]}</p>
+          </div>
+        </div>
+      \` : \`
+        <div>
+          <div style="display:flex;gap:16px;border-bottom:1px solid var(--c-border);">
+            \${tabs.map(([k,l,cnt])=>\`
+              <div onclick="ui.secActiveTab='\${k}';renderGrid()" style="padding:8px 2px;font-size:13px;cursor:pointer;margin-bottom:-1px;border-bottom:2px solid \${ui.secActiveTab===k?'var(--c-primary)':'transparent'};color:\${ui.secActiveTab===k?'var(--c-primary)':'var(--c-muted)'};font-weight:\${ui.secActiveTab===k?700:500};display:inline-flex;align-items:center;gap:5px;">
+                <span>\${l}</span>\${cnt?\`<span style="font-size:10.5px;padding:1px 6px;border-radius:99px;background:var(--c-surface-2);color:var(--c-muted);">\${cnt}</span>\`:''}
+              </div>
+            \`).join('')}
+          </div>
+          <div style="padding:12px 2px 2px;font-size:12.5px;color:var(--c-muted);">当前激活章节视图：<strong>\${tabs.find(t=>t[0]===ui.secActiveTab)[1]}</strong>（不同业务板块彻底隔离，避免单页无限拉长）</div>
+        </div>
+      \`}
+    </div>\`;
+  }
+
   // form-validation-states
   return \`<div class="demo-box" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
     <div>
@@ -1256,6 +2103,20 @@ function toggleMulti(o) {
   else ui.multiVals.push(o);
   renderGrid();
 }
+function saveInlineCell(idx, field, val, isNum) {
+  const parsed = isNum ? (Number(val) || 0) : val;
+  if (ui.inlineData[idx][field] !== parsed) {
+    ui.inlineData[idx][field] = parsed;
+    ui.inlineDirty[idx + ':' + field] = true;
+  }
+  ui.inlineEditing = null;
+  renderGrid();
+}
+function toggleBatchRow(id) {
+  if (ui.batchSelected.has(id)) ui.batchSelected.delete(id);
+  else ui.batchSelected.add(id);
+  renderGrid();
+}
 
 function renderCatBar() {
   document.getElementById('catBar').innerHTML = CATEGORIES.map(c =>
@@ -1266,7 +2127,10 @@ function renderCatBar() {
 function renderGrid() {
   const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
   const list = COMPONENTS.filter(c => {
-    if (ui.cat !== 'all' && c.category !== ui.cat) return false;
+    if (ui.cat !== 'all') {
+      const matchCat = c.category === ui.cat || (Array.isArray(c.tags) && c.tags.includes(ui.cat));
+      if (!matchCat) return false;
+    }
     if (q && !(c.id + ' ' + c.name + ' ' + c.enName + ' ' + c.whenToUse + ' ' + c.specs.join(' ')).toLowerCase().includes(q)) return false;
     return true;
   });

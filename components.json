@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/components.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/components.html",
-  "total": 16,
-  "generatedAt": "2026-12-12T17:54:17.864Z",
+  "total": 35,
+  "generatedAt": "2026-12-12T18:00:45.158Z",
   "references": [
     {
       "name": "GitHub Primer Forms",
@@ -77,7 +77,10 @@
       "name": "树形展开表格",
       "enName": "Tree Data Table",
       "category": "hierarchy",
-      "categoryZh": "树状与层级结构",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格 · 树状与层级",
       "whenToUse": "既要展示树状层级，又要对每一层对比金额、进度、负责人等多列数据（如 WBS 项目计划、预算科目拆分、BOM 物料清单）。",
       "specs": [
         "第一列为树形主列：父行带展开/折叠按钮，子行相对父行缩进并显示层级连接符。",
@@ -105,7 +108,10 @@
       "name": "主从明细表（可编辑子表）",
       "enName": "Master-Detail Editable Table",
       "category": "detail-form",
-      "categoryZh": "明细表与复杂表单",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格 · 明细表与表单",
       "whenToUse": "一张主单下挂多条动态明细行：采购申请单、费用报销单、销售订单、入库单等最核心的企业单据结构。",
       "specs": [
         "上部为「主表信息区」（2~3 列网格：单号、申请人、日期、币种）；下部为「明细表区域」。",
@@ -119,7 +125,10 @@
       "name": "展开式主从子表",
       "enName": "Expandable Row Master-Detail",
       "category": "detail-form",
-      "categoryZh": "明细表与复杂表单",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格 · 明细表与表单",
       "whenToUse": "主列表展示汇总订单/批次，点击某行展开查看其内部包含的多个商品/子任务明细，无需跳转新页面。",
       "specs": [
         "主表行首设展开触发按钮（▸/▾），展开后在当前行正下方插入浅色背景的嵌套子表区域。",
@@ -263,6 +272,311 @@
         "明确区分「禁用态 Disabled（不可提交、灰显）」与「只读态 Read-only（可复制、清晰可读）」。"
       ],
       "promptSnippet": "【组件：专业表单字段与校验规范（ID: form-validation-states）】遵循 Primer/Carbon 规范：独立清晰 Label（不用 placeholder 替代）、红色必填 * 标记、聚焦高亮、错误态红框+底部具体修正文案，以及明确的禁用态与只读态区分。"
+    },
+    {
+      "id": "table-density-zebra",
+      "name": "密度切换 & 斑马纹 / 边框表格",
+      "enName": "Density & Zebra Striping Table",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "不同角色对信息密度偏好不同（财务/运维喜欢紧凑多看行，管理层喜欢宽松易读），给用户自己切密度 + 斑马纹辅助横向对齐。",
+      "specs": [
+        "提供三档行高密度：紧凑 Compact（32px）、标准 Default（44px）、宽松 Comfortable（56px）。",
+        "支持一键开启/关闭隔行斑马纹（Zebra Striping）与纵向网格线（Bordered），宽表横向扫视不串行。",
+        "悬停行柔和背景高亮，数字列统一右对齐且开启 tabular-nums。"
+      ],
+      "promptSnippet": "【表格样式：密度切换与斑马纹表格（ID: table-density-zebra）】表头工具栏提供紧凑/标准/宽松三档行高切换、斑马纹开关与纵向边框开关，数字列右对齐并使用 tabular-nums 等宽字体。"
+    },
+    {
+      "id": "table-grouped-summary",
+      "name": "分组折叠 & 小计/总计汇总表",
+      "enName": "Grouped & Aggregated Summary Table",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "按大区、部门、状态或客户维度分组查看明细，并需要在每组顶部看到该组小计、表底看到全局总计（常见于销售报表、财务台账）。",
+      "specs": [
+        "每个分组拥有独立折叠标题行（含分组名、条数徽章、该组聚合小计金额），点击可展开/收起组内明细。",
+        "表格最底部固定高亮「总计行（Grand Total）」，使用加粗双细线顶边框与其他行区分。"
+      ],
+      "promptSnippet": "【表格样式：分组折叠汇总表（ID: table-grouped-summary）】按业务维度分组展示，每组配可折叠的分组小计行（显示条数与分组汇总金额），表底配加粗高亮的全局总计行（Grand Total）。"
+    },
+    {
+      "id": "table-frozen-columns",
+      "name": "冻结首列 / 尾列横向滚动宽表",
+      "enName": "Frozen / Pinned Columns Wide Table",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "字段超过 8~15 列的宽表（如 ERP 订单、CRM 客户池、薪资明细），横向滚动看右侧字段时，最左侧名称和最右侧操作列始终固定不动。",
+      "specs": [
+        "使用 CSS sticky 冻结首列（左侧）与操作列（右侧），并在冻结边界添加柔和投影区分滚动层。",
+        "中间业务列可自由横向滑动，确保任何位置都能明确知道当前是哪条记录并直接点击操作。"
+      ],
+      "promptSnippet": "【表格样式：冻结首尾列横向滚动宽表（ID: table-frozen-columns）】支持多列宽表横向滚动，最左侧标识列与最右侧操作列保持 sticky 吸边冻结并带柔和边界阴影。"
+    },
+    {
+      "id": "table-multi-header",
+      "name": "多级复合表头报表",
+      "enName": "Multi-Level Grouped Header Table",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "对比多个时间周期或指标大类（如“Q3 实际：目标/完成/达成率” vs “Q4 预测：预算/环比”），用双层表头归类避免列名冗长重复。",
+      "specs": [
+        "采用两层表头（colspan / rowspan）：上层为大类分组标题居中对齐，下层为具体子指标列名。",
+        "大类之间使用清晰纵向分割线隔离，指标值按正负涨跌着色（绿升/红降或按业务约定）。"
+      ],
+      "promptSnippet": "【表格样式：多级复合表头表格（ID: table-multi-header）】使用双层合并表头（colspan/rowspan）对指标大类进行分组归类，各指标大类间加纵向分隔线，数值列右对齐并带环比着色。"
+    },
+    {
+      "id": "table-inline-click-edit",
+      "name": "单元格点击即编辑表格（类 Excel）",
+      "enName": "Inline Click-to-Edit Spreadsheet Grid",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "高频批量修改价格、库存、排期或负责人（像 Excel / Airtable 一样点哪格改哪格，无需逐条点开弹窗）。",
+      "specs": [
+        "点击任意可编辑单元格立即切换为输入框/下拉，回车或失焦确认。",
+        "被修改过的单元格右上角显示主色小三角（脏数据标记 Dirty Indicator），顶部状态条实时统计“已修改 N 处”并提供一键保存/撤销。"
+      ],
+      "promptSnippet": "【表格样式：类 Excel 单元格点击即编辑表格（ID: table-inline-click-edit）】点击单元格原地变为输入框，已改动单元格右上角显示脏数据角标，顶部栏实时提示修改计数并提供“保存全部 / 撤销”按钮。"
+    },
+    {
+      "id": "table-batch-toolbar",
+      "name": "勾选触发批量操作栏表格",
+      "enName": "Selection & Contextual Bulk-Action Bar",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "需要批量审批、批量导出、批量打标签或批量删除的列表（类似 Gmail / Linear / Stripe 后台）。",
+      "specs": [
+        "未勾选时显示常规搜索/筛选栏；勾选 1 行及以上时，顶部平滑切换为高亮的「批量操作条」（显示“已选 N 项”及批量动作按钮）。",
+        "被勾选行自动染淡色主色背景，表头复选框支持全选/半选联动，右侧提供一键取消选择。"
+      ],
+      "promptSnippet": "【表格样式：勾选联动批量操作栏表格（ID: table-batch-toolbar）】行首带多选框，选中任意行后表格顶部自动切换为主色高亮的批量操作条（显示选中数量、批量审批/导出/删除及取消选择），选中行淡色高亮。"
+    },
+    {
+      "id": "table-drawer-preview",
+      "name": "左表右详情分栏联动（Split View）",
+      "enName": "Master Table + Side Detail Drawer",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "逐条审核工单、简历、合同或客户档案时，点左侧列表任意一行，右侧立即展示完整详情与快捷操作，不用反复前进后退切页。",
+      "specs": [
+        "左侧保持精简核心列（名称/状态/金额），当前选中行用主色左竖条 + 高亮背景标出。",
+        "右侧固定详情面板展示完整属性键值对、处理进度与主操作按钮，点击另一行无缝切换。"
+      ],
+      "promptSnippet": "【表格样式：左表右详情分栏视图（ID: table-drawer-preview / Split View）】左侧为精简主表格（当前行带主色左指示条高亮），右侧为联动详情面板展示完整属性与快捷审批按钮，点击行无需跳转即可连续审核。"
+    },
+    {
+      "id": "table-view-switcher",
+      "name": "表格 / 卡片 / 看板三视图切换",
+      "enName": "Table / Card Grid / Kanban View Switcher",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "同一份业务数据既要支持精准对数（表格）、又要方便视觉浏览（卡片）或按流程推进状态（看板），类似 Notion / Linear / 飞书多维表格。",
+      "specs": [
+        "右上角提供分段切换器：☰ 表格视图 / ⊞ 卡片网格 / ▥ 状态看板。",
+        "三种视图共享同一套数据源与筛选状态，表格适合批量扫视，卡片适合富信息/移动端，看板适合按状态列分组推进。"
+      ],
+      "promptSnippet": "【表格样式：多视图切换数据列表（ID: table-view-switcher）】右上角提供“表格 / 卡片网格 / 状态看板”三视图分段切换器，共享同一数据源，满足对数、视觉浏览与流程推进三种场景。"
+    },
+    {
+      "id": "table-visual-cells",
+      "name": "数据可视化增强型表格",
+      "enName": "Rich Visual Data Cells Table",
+      "category": "table",
+      "tags": [
+        "table"
+      ],
+      "categoryZh": "表格展示方式",
+      "whenToUse": "经营分析、渠道投放、健康度监控等需要一眼看出“谁好谁差、趋势是升是降”的高管/BI 表格。",
+      "specs": [
+        "混合多种高信息密度单元格：主副标题双行 + 等宽编号、迷你折线趋势图（Sparkline）、热力底色单元格（按分数高低自动染绿/黄/红淡底）、成员头像堆叠与内嵌进度条。",
+        "视觉元素克制对齐，确保图表服务于快速对比而不是制造花哨噪音。"
+      ],
+      "promptSnippet": "【表格样式：数据可视化增强型表格（ID: table-visual-cells）】在单元格内融合双行标题、迷你 SVG 折线趋势图（Sparkline）、热力色阶评分格、内嵌进度条与堆叠头像，让数据异常与趋势一目了然。"
+    },
+    {
+      "id": "kpi-trend-sparkline",
+      "name": "趋势折线 / 面积图 KPI 指标卡",
+      "enName": "Trend Sparkline KPI Card",
+      "category": "kpi",
+      "tags": [
+        "kpi"
+      ],
+      "categoryZh": "KPI 指标卡",
+      "whenToUse": "展示随时间波动的核心业务指标（如日活 DAU、月营收 MRR、订单量），既看当前大数字，又一眼看出近期走势是上升还是下滑。",
+      "specs": [
+        "顶部：指标名称 + 环比/同比涨跌胶囊（绿升红降或按业务约定，带箭头 ↑/↓）。",
+        "中部：超大加粗核心数值（开启 tabular-nums 等宽对齐）+ 副标题说明对比基准（如“较上月 +¥19,800”）。",
+        "底部：内嵌轻量 SVG 迷你折线/渐变面积图（Sparkline），不画坐标轴噪音，突出趋势斜率。"
+      ],
+      "promptSnippet": "【KPI 指标卡：趋势折线面积图款（ID: kpi-trend-sparkline）】顶部为指标标题+涨跌趋势徽章，中部为大号等宽核心数值与对比说明，底部配无坐标轴噪音的平滑 SVG 迷你折线面积图。"
+    },
+    {
+      "id": "kpi-goal-progress",
+      "name": "目标进度条 / 环形仪表 KPI 卡",
+      "enName": "Goal Progress & Ring Gauge KPI",
+      "category": "kpi",
+      "tags": [
+        "kpi"
+      ],
+      "categoryZh": "KPI 指标卡",
+      "whenToUse": "有明确目标配额或上限容量的指标（如季度业绩达成率、预算消耗进度、存储空间使用率、SLA 达标率）。",
+      "specs": [
+        "横向进度款：大数字 + “当前值 / 目标值”对照 + 圆角进度条（接近上限自动变预警色）+ 达成百分比。",
+        "环形仪表款：右侧配 SVG 环形进度圈（Ring Gauge）居中显示百分比，视觉聚焦度极强。"
+      ],
+      "promptSnippet": "【KPI 指标卡：目标进度与环形仪表款（ID: kpi-goal-progress）】展示“当前完成值 / 目标值”对照，搭配横向目标进度条或 SVG 环形进度仪表盘，到达阈值自动切换语义告警色。"
+    },
+    {
+      "id": "kpi-comparison-multi",
+      "name": "多维对比 / 主副拆分 KPI 卡",
+      "enName": "Multi-Dimension & Breakdown KPI",
+      "category": "kpi",
+      "tags": [
+        "kpi"
+      ],
+      "categoryZh": "KPI 指标卡",
+      "whenToUse": "一个核心汇总数字下面需要同时看清构成拆解（如总营收拆分为“新签 / 续费 / 增购”，或“今日 / 昨日 / 近7日均值”横向对比）。",
+      "specs": [
+        "上半区展示主指标大数值与整体环比；中间用细分割线隔开。",
+        "下半区用 3 等分网格展示构成子项（含各子项数值与占比），用竖向细线分隔，一张卡片替代三张零散小卡。"
+      ],
+      "promptSnippet": "【KPI 指标卡：多维对比与子项拆解款（ID: kpi-comparison-multi）】上半部突出核心总指标，下半部通过细分割线划分为 2~3 列子维度对照（如新签/续费/流失或今日/昨日/周均），信息紧凑且层次清晰。"
+    },
+    {
+      "id": "kpi-hero-bento",
+      "name": "主次非对称 Bento 指标看板",
+      "enName": "Hero + Sub-KPI Bento Grid",
+      "category": "kpi",
+      "tags": [
+        "kpi"
+      ],
+      "categoryZh": "KPI 指标卡",
+      "whenToUse": "页面顶部有 1 个绝对核心的“北极星指标”（如总 GMV）和 4 个辅助观测指标，避免 5 张等大卡片平铺导致没有视觉焦点。",
+      "specs": [
+        "左侧大卡占 1.3 倍宽且跨 2 行高度，放核心北极星指标 + 迷你柱状分布图 + 核心结论标签。",
+        "右侧 2×2 紧凑网格放 4 个辅助次级指标，形成清晰的主次阅读节奏（Bento Box 便当盒美学）。"
+      ],
+      "promptSnippet": "【KPI 指标卡：主次非对称 Bento 看板（ID: kpi-hero-bento）】采用左大右小 Bento 网格：左侧跨两行的主卡突出核心北极星指标与迷你柱状图，右侧 2×2 网格放 4 个辅助指标，主次分明。"
+    },
+    {
+      "id": "kpi-status-alert",
+      "name": "阈值状态告警型 KPI 卡",
+      "enName": "Threshold Alert & Live Status KPI",
+      "category": "kpi",
+      "tags": [
+        "kpi"
+      ],
+      "categoryZh": "KPI 指标卡",
+      "whenToUse": "运维监控、风控大盘、供应链履约等需要立刻发现“哪项超标/亮红灯”的实时值守场景。",
+      "specs": [
+        "卡片左侧配 4px 语义色竖条（正常绿 / 预警黄 / 严重红），顶部带状态指示圆点与状态文案。",
+        "底部明确写出判断基准（如“安全阈值 < 100ms”）并提供快捷下钻链接（“排查异常 →”）。"
+      ],
+      "promptSnippet": "【KPI 指标卡：阈值告警状态款（ID: kpi-status-alert）】卡片左侧带 4px 语义状态竖条（绿/黄/红），顶部显示实时状态点与标签，底部注明阈值规则并提供“排查/下钻”快捷入口。"
+    },
+    {
+      "id": "section-accent-bar",
+      "name": "左色条 / 编号章节头 + 细分割线",
+      "enName": "Accent Bar & Numbered Chapter Header",
+      "category": "section-divider",
+      "tags": [
+        "section-divider"
+      ],
+      "categoryZh": "页面章节分隔",
+      "whenToUse": "中后台详情页、经营报表、长表单最稳妥的章节分隔方式，结构严谨、扫描效率最高。",
+      "specs": [
+        "支持两种头标风格一键切换：① 左侧 4px 品牌主色圆角竖条；② 等宽字体章节编号胶囊（01 / 02 / 03）。",
+        "左侧放章节标题 + 一句灰字说明，右侧放该章节专属操作按钮（如“编辑本节 / 导出”），下方贯通 1px 细分割线。"
+      ],
+      "promptSnippet": "【章节分隔：左色条/编号章节标题头（ID: section-accent-bar）】每个页面章节顶部使用“左侧 4px 主色竖条（或 01/02 编号徽章）+ 加粗章节名 + 副标题说明 + 右侧局部操作按钮 + 底部 1px 细分割线”。"
+    },
+    {
+      "id": "section-centered-label",
+      "name": "居中文字 / 胶囊横线分隔",
+      "enName": "Centered Text / Pill Horizontal Divider",
+      "category": "section-divider",
+      "tags": [
+        "section-divider"
+      ],
+      "categoryZh": "页面章节分隔",
+      "whenToUse": "长表单内部区分“必填基础项”与“选填高级项”，或时间线/文档里优雅划分大章节。",
+      "specs": [
+        "支持实线、虚线、渐变淡出线三种线条质感，中间嵌入纯文字标题或胶囊徽章（如“第一章 · 结算配置”）。",
+        "上下保留充足留白（24px~32px），避免文字与上方内容黏连。"
+      ],
+      "promptSnippet": "【章节分隔：居中标签横线分隔符（ID: section-centered-label）】使用贯通实线或虚线，正中嵌入章节名称或胶囊徽章（支持实线/虚线/淡出渐变三种样式），上下留足呼吸间距。"
+    },
+    {
+      "id": "section-band-alternation",
+      "name": "明暗色带交替区块（无边框分隔）",
+      "enName": "Alternating Surface Band Sections",
+      "category": "section-divider",
+      "tags": [
+        "section-divider"
+      ],
+      "categoryZh": "页面章节分隔",
+      "whenToUse": "追求高级感与呼吸感的官网、产品介绍页、年度报告或现代 SaaS 工作台（Apple / Stripe / Linear 标志性手法）。",
+      "specs": [
+        "不用生硬的线条框住每个模块，而是通过「纯白/主画布底 → 浅灰/柔和次表面底 → 深色反色强调带」的整幅背景色交替自然区分章节。",
+        "每个色带配合较大的上下内边距（Section Padding）与左上角小型眉标（Eyebrow），视觉极具节奏感。"
+      ],
+      "promptSnippet": "【章节分隔：明暗色带交替分区（ID: section-band-alternation）】取消生硬分割线，通过整幅背景色在 canvas / surface / 反色深色带之间交替切换，配合充足上下留白与眉标实现高级感章节分隔。"
+    },
+    {
+      "id": "section-collapsible-accordion",
+      "name": "可折叠手风琴章节卡片",
+      "enName": "Collapsible Accordion Chapter Cards",
+      "category": "section-divider",
+      "tags": [
+        "section-divider"
+      ],
+      "categoryZh": "页面章节分隔",
+      "whenToUse": "超长配置页、审批单、商品发布页（50+ 字段）——默认只展开当前核心章节，其余次要章节折叠收起，并显示完成状态。",
+      "specs": [
+        "每个章节为独立卡片容器，标题栏显示序号、章节名、状态胶囊（如“已完成 4/4”或“选填”）以及右侧展开/收起箭头（▾/▸）。",
+        "点击整个标题栏即可平滑展开或折叠该章节内容，显著降低长页面认知负担。"
+      ],
+      "promptSnippet": "【章节分隔：可折叠手风琴章节卡片（ID: section-collapsible-accordion）】将长页面拆分为多个独立可折叠章节卡片，每个章节头显示序号、标题、填写进度状态徽章与展开箭头，支持按需展开收起。"
+    },
+    {
+      "id": "section-tabs-anchor",
+      "name": "章节标签页 & 左侧目录锚点导航",
+      "enName": "Chapter Tabs & Sticky TOC Anchor Rail",
+      "category": "section-divider",
+      "tags": [
+        "section-divider"
+      ],
+      "categoryZh": "页面章节分隔",
+      "whenToUse": "信息量极大的详情页（如客户 360° 档案、系统设置中心、长文档）：用顶部 Tabs 隔离不同视图，或用左侧固定章节目录一键定位滚动。",
+      "specs": [
+        "支持两种模式切换：① 顶部下划线章节 Tabs（带数据角标，切换互不干扰）；② 左侧固定章节大纲（当前阅读章节左侧高亮主色竖线，点击直达对应章节）。"
+      ],
+      "promptSnippet": "【章节分隔：顶部章节 Tabs 与左侧目录锚点（ID: section-tabs-anchor）】提供带数量角标的顶部下划线章节标签页，以及左侧固定目录大纲（带主色左指示条标记当前章节，点击快速跳转定位）。"
     }
   ]
 }

@@ -1209,7 +1209,7 @@ const html = `<!DOCTYPE html>
           品牌设计规范 <span class="view-count" id="brandsTotalBadge">134</span>
         </button>
         <a class="view-btn" href="./components.html" style="text-decoration:none;">
-          表单与组件图鉴 <span class="view-count">16</span>
+          表单与组件图鉴 <span class="view-count">35</span>
         </a>
         <button class="view-btn" id="tabResources" onclick="switchMainView('resources')">
           UI/UX 资源导航 <span class="view-count" id="resTotalBadge">0</span>
