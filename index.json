@@ -5,9 +5,10 @@
   "pagesUrl": "https://bushihuaixiaohai.github.io/my-design-hub/",
   "resourcesRawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/resources/awesome-design.md",
   "total": 134,
-  "generatedAt": "2026-12-12T17:27:22.794Z",
+  "generatedAt": "2026-12-12T17:45:07.357Z",
   "styles": [
     {
+      "id": "1win",
       "slug": "1win",
       "name": "1win",
       "category": "consumer",
@@ -16,6 +17,9 @@
       "theme": "dark",
       "tagline": "Crypto casino and sportsbook. Near-black canvas, vivid green action color, dense game-tile rails",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "10px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#141415",
         "surface": "#2e3035",
@@ -29,6 +33,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/1win/DESIGN.md"
     },
     {
+      "id": "airbnb",
       "slug": "airbnb",
       "name": "Airbnb",
       "category": "ecommerce",
@@ -37,6 +42,9 @@
       "theme": "light",
       "tagline": "Travel marketplace. Warm coral accent, photography-driven, rounded UI",
       "fontStyle": "sans",
+      "fontDisplay": "'Airbnb Cereal VF'",
+      "cardRadius": "20px",
+      "btnRadius": "14px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f7f7",
@@ -50,6 +58,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/airbnb/DESIGN.md"
     },
     {
+      "id": "airtable",
       "slug": "airtable",
       "name": "Airtable",
       "category": "design",
@@ -58,6 +67,9 @@
       "theme": "light",
       "tagline": "Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic",
       "fontStyle": "sans",
+      "fontDisplay": "Haas Groot Disp",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f8fafc",
@@ -71,6 +83,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/airtable/DESIGN.md"
     },
     {
+      "id": "algolia",
       "slug": "algolia",
       "name": "Algolia",
       "category": "backend",
@@ -79,6 +92,9 @@
       "theme": "light",
       "tagline": "Search and discovery API. Midnight-navy bands, tightly tracked Sora headlines, electric-blue gradient CTAs",
       "fontStyle": "sans",
+      "fontDisplay": "Sora",
+      "cardRadius": "9px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#f6f6f6",
         "surface": "#ffffff",
@@ -92,6 +108,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/algolia/DESIGN.md"
     },
     {
+      "id": "aljazeera",
       "slug": "aljazeera",
       "name": "Al Jazeera",
       "category": "consumer",
@@ -100,6 +117,9 @@
       "theme": "light",
       "tagline": "Global news network. Flat white paper, dense Roboto headlines, orange signature and live red",
       "fontStyle": "sans",
+      "fontDisplay": "Roboto",
+      "cardRadius": "18px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -113,6 +133,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/aljazeera/DESIGN.md"
     },
     {
+      "id": "anthropic",
       "slug": "anthropic",
       "name": "Anthropic",
       "category": "ai",
@@ -121,6 +142,9 @@
       "theme": "light",
       "tagline": "AI safety lab. Warm ivory paper, sans lead-ins running into serif sentences, oat-toned pills",
       "fontStyle": "serif",
+      "fontDisplay": "Anthropic Serif",
+      "cardRadius": "12px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#faf9f5",
         "surface": "#f5f4ed",
@@ -134,6 +158,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/anthropic/DESIGN.md"
     },
     {
+      "id": "apple",
       "slug": "apple",
       "name": "Apple",
       "category": "consumer",
@@ -142,6 +167,9 @@
       "theme": "light",
       "tagline": "Consumer electronics. Premium white space, SF Pro, cinematic imagery",
       "fontStyle": "sans",
+      "fontDisplay": "SF Pro Display",
+      "cardRadius": "18px",
+      "btnRadius": "11px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -155,6 +183,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/apple/DESIGN.md"
     },
     {
+      "id": "arc",
       "slug": "arc",
       "name": "Arc",
       "category": "saas",
@@ -163,6 +192,9 @@
       "theme": "light",
       "tagline": "Web browser. Single-page farewell letter, handwritten signature band, soft Exposure serif",
       "fontStyle": "serif",
+      "fontDisplay": "Exposure VAR",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -176,6 +208,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/arc/DESIGN.md"
     },
     {
+      "id": "basecamp",
       "slug": "basecamp",
       "name": "Basecamp",
       "category": "saas",
@@ -184,6 +217,9 @@
       "theme": "light",
       "tagline": "Project management. Document-like pages on rotating pastel canvases, yellow marker highlights",
       "fontStyle": "sans",
+      "fontDisplay": "Graphik",
+      "cardRadius": "7.61904px",
+      "btnRadius": "6.4287px",
       "colors": {
         "canvas": "#f5faf6",
         "surface": "#ffffff",
@@ -197,6 +233,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/basecamp/DESIGN.md"
     },
     {
+      "id": "binance",
       "slug": "binance",
       "name": "Binance",
       "category": "fintech",
@@ -205,6 +242,9 @@
       "theme": "dark",
       "tagline": "Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency",
       "fontStyle": "sans",
+      "fontDisplay": "BinanceNova",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#0b0e11",
         "surface": "#1e2329",
@@ -218,6 +258,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/binance/DESIGN.md"
     },
     {
+      "id": "bitbucket",
       "slug": "bitbucket",
       "name": "Bitbucket",
       "category": "devtools",
@@ -226,6 +267,9 @@
       "theme": "light",
       "tagline": "Git code hosting. One saturated Atlassian blue, Charlie Display headlines, pill CTAs, angled color bands",
       "fontStyle": "sans",
+      "fontDisplay": "Charlie Display",
+      "cardRadius": "20px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f8f8f8",
@@ -239,6 +283,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/bitbucket/DESIGN.md"
     },
     {
+      "id": "bmw",
       "slug": "bmw",
       "name": "BMW",
       "category": "auto",
@@ -247,6 +292,9 @@
       "theme": "light",
       "tagline": "Luxury automotive. Dark premium surfaces, precise German engineering aesthetic",
       "fontStyle": "sans",
+      "fontDisplay": "'BMW Type Next Latin'",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafafa",
@@ -260,6 +308,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/bmw/DESIGN.md"
     },
     {
+      "id": "bmw-m",
       "slug": "bmw-m",
       "name": "BMW M",
       "category": "auto",
@@ -268,6 +317,9 @@
       "theme": "dark",
       "tagline": "Performance automotive. Motorsport-inspired contrast, M color accents, precision-driven layout",
       "fontStyle": "sans",
+      "fontDisplay": "BMWTypeNextLatin",
+      "cardRadius": "6px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#000000",
         "surface": "#1a1a1a",
@@ -281,6 +333,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/bmw-m/DESIGN.md"
     },
     {
+      "id": "bugatti",
       "slug": "bugatti",
       "name": "Bugatti",
       "category": "auto",
@@ -289,6 +342,9 @@
       "theme": "dark",
       "tagline": "Luxury hypercar. Cinema-black canvas, monochrome austerity, monumental display type",
       "fontStyle": "sans",
+      "fontDisplay": "Bugatti Display",
+      "cardRadius": "10px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#000000",
         "surface": "#141414",
@@ -302,6 +358,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/bugatti/DESIGN.md"
     },
     {
+      "id": "cal",
       "slug": "cal",
       "name": "Cal.com",
       "category": "saas",
@@ -310,6 +367,9 @@
       "theme": "light",
       "tagline": "Open-source scheduling. Clean neutral UI, developer-oriented simplicity",
       "fontStyle": "sans",
+      "fontDisplay": "Cal Sans",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f5f5f5",
@@ -323,6 +383,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/cal/DESIGN.md"
     },
     {
+      "id": "character",
       "slug": "character",
       "name": "Character.AI",
       "category": "ai",
@@ -331,6 +392,9 @@
       "theme": "light",
       "tagline": "AI companion chat. Quiet zinc-grey shell, single near-black pill CTA, floating sign-up card",
       "fontStyle": "sans",
+      "fontDisplay": "atHauss",
+      "cardRadius": "24px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#f4f4f5",
         "surface": "#f8f8f8",
@@ -344,6 +408,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/character/DESIGN.md"
     },
     {
+      "id": "chase",
       "slug": "chase",
       "name": "Chase",
       "category": "fintech",
@@ -352,6 +417,9 @@
       "theme": "light",
       "tagline": "Consumer banking. Saturated Chase Blue, separate account-opening green, Open Sans throughout",
       "fontStyle": "sans",
+      "fontDisplay": "Open Sans",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -365,6 +433,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/chase/DESIGN.md"
     },
     {
+      "id": "circleci",
       "slug": "circleci",
       "name": "CircleCI",
       "category": "backend",
@@ -373,6 +442,9 @@
       "theme": "light",
       "tagline": "CI/CD platform. Cool-grey bands with deep navy panels, light Inter headlines",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "16px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#f4f6f9",
         "surface": "#ffffff",
@@ -386,6 +458,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/circleci/DESIGN.md"
     },
     {
+      "id": "claude",
       "slug": "claude",
       "name": "Claude",
       "category": "ai",
@@ -394,6 +467,9 @@
       "theme": "light",
       "tagline": "Anthropic's AI assistant. Warm terracotta accent, clean editorial layout",
       "fontStyle": "serif",
+      "fontDisplay": "Copernicus",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#faf9f5",
         "surface": "#efe9de",
@@ -407,6 +483,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/claude/DESIGN.md"
     },
     {
+      "id": "clay",
       "slug": "clay",
       "name": "Clay",
       "category": "design",
@@ -415,6 +492,9 @@
       "theme": "light",
       "tagline": "Creative agency. Organic shapes, soft gradients, art-directed layout",
       "fontStyle": "sans",
+      "fontDisplay": "Plain Black",
+      "cardRadius": "16px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#fffaf0",
         "surface": "#f5f0e0",
@@ -428,6 +508,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/clay/DESIGN.md"
     },
     {
+      "id": "clickhouse",
       "slug": "clickhouse",
       "name": "ClickHouse",
       "category": "backend",
@@ -436,6 +517,9 @@
       "theme": "dark",
       "tagline": "Fast analytics database. Yellow-accented, technical documentation style",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#0a0a0a",
         "surface": "#1a1a1a",
@@ -449,6 +533,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/clickhouse/DESIGN.md"
     },
     {
+      "id": "cohere",
       "slug": "cohere",
       "name": "Cohere",
       "category": "ai",
@@ -457,6 +542,9 @@
       "theme": "light",
       "tagline": "Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic",
       "fontStyle": "sans",
+      "fontDisplay": "CohereText",
+      "cardRadius": "22px",
+      "btnRadius": "16px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -470,6 +558,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/cohere/DESIGN.md"
     },
     {
+      "id": "coinbase",
       "slug": "coinbase",
       "name": "Coinbase",
       "category": "fintech",
@@ -478,6 +567,9 @@
       "theme": "light",
       "tagline": "Crypto exchange. Clean blue identity, trust-focused, institutional feel",
       "fontStyle": "sans",
+      "fontDisplay": "'Coinbase Display'",
+      "cardRadius": "16px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f7f7",
@@ -491,6 +583,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/coinbase/DESIGN.md"
     },
     {
+      "id": "composio",
       "slug": "composio",
       "name": "Composio",
       "category": "backend",
@@ -499,6 +592,9 @@
       "theme": "dark",
       "tagline": "Tool integration platform. Modern dark with colorful integration icons",
       "fontStyle": "sans",
+      "fontDisplay": "'abcDiatype'",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#0f0f0f",
         "surface": "#181818",
@@ -512,6 +608,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/composio/DESIGN.md"
     },
     {
+      "id": "cursor",
       "slug": "cursor",
       "name": "Cursor",
       "category": "devtools",
@@ -520,6 +617,9 @@
       "theme": "light",
       "tagline": "AI-first code editor. Sleek dark interface, gradient accents",
       "fontStyle": "sans",
+      "fontDisplay": "'CursorGothic'",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#f7f7f4",
         "surface": "#ffffff",
@@ -533,6 +633,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/cursor/DESIGN.md"
     },
     {
+      "id": "databricks",
       "slug": "databricks",
       "name": "Databricks",
       "category": "backend",
@@ -541,6 +642,9 @@
       "theme": "light",
       "tagline": "Data and AI platform. White and warm-stone bands, deep navy-teal sections, DM Sans and DM Mono",
       "fontStyle": "sans",
+      "fontDisplay": "DM Sans",
+      "cardRadius": "8px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -554,6 +658,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/databricks/DESIGN.md"
     },
     {
+      "id": "deepseek",
       "slug": "deepseek",
       "name": "DeepSeek",
       "category": "ai",
@@ -562,6 +667,9 @@
       "theme": "light",
       "tagline": "Open-weight LLM lab. Glass prompt box in a pale blue sky, thin Montserrat headlines",
       "fontStyle": "sans",
+      "fontDisplay": "Montserrat",
+      "cardRadius": "16px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#f9f8f8",
         "surface": "#ffffff",
@@ -575,6 +683,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/deepseek/DESIGN.md"
     },
     {
+      "id": "dell-1996",
       "slug": "dell-1996",
       "name": "Dell (1996)",
       "category": "retro",
@@ -583,6 +692,9 @@
       "theme": "light",
       "tagline": "Catalog-era enterprise web. Literal black page frame, flat color-block \"ribbon cards\", chunky Helvetica-Black titles over Times Roman body, and hand-cut GIF stickers (NEW! bursts, award seals, beveled product photos).",
       "fontStyle": "sans",
+      "fontDisplay": "Arial Black",
+      "cardRadius": "10px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -596,6 +708,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/dell-1996/DESIGN.md"
     },
     {
+      "id": "deloitte",
       "slug": "deloitte",
       "name": "Deloitte",
       "category": "enterprise",
@@ -604,6 +717,9 @@
       "theme": "light",
       "tagline": "Global consultancy. Charcoal navigation, photographic hero scrims, decisive teal accent",
       "fontStyle": "sans",
+      "fontDisplay": "Open Sans",
+      "cardRadius": "10px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -617,6 +733,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/deloitte/DESIGN.md"
     },
     {
+      "id": "dji",
       "slug": "dji",
       "name": "DJI",
       "category": "consumer",
@@ -625,6 +742,9 @@
       "theme": "light",
       "tagline": "Drone and camera maker. Studio product tiles, engineering-blue pills, tight Open Sans",
       "fontStyle": "sans",
+      "fontDisplay": "Open Sans",
+      "cardRadius": "16px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f9fa",
@@ -638,6 +758,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/dji/DESIGN.md"
     },
     {
+      "id": "docker",
       "slug": "docker",
       "name": "Docker",
       "category": "backend",
@@ -646,6 +767,9 @@
       "theme": "light",
       "tagline": "Container platform. Warm off-white with near-black and electric-blue bands, GT Planar type",
       "fontStyle": "sans",
+      "fontDisplay": "GT Planar",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#fffdfa",
         "surface": "#f5f2ee",
@@ -659,6 +783,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/docker/DESIGN.md"
     },
     {
+      "id": "dribbble",
       "slug": "dribbble",
       "name": "Dribbble",
       "category": "design",
@@ -667,6 +792,9 @@
       "theme": "light",
       "tagline": "Designer showcase and hiring. Gallery-first white pages, Mona Sans, near-black pills, pink accents",
       "fontStyle": "sans",
+      "fontDisplay": "Mona Sans",
+      "cardRadius": "16px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f3f3f6",
@@ -680,6 +808,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/dribbble/DESIGN.md"
     },
     {
+      "id": "elevenlabs",
       "slug": "elevenlabs",
       "name": "ElevenLabs",
       "category": "ai",
@@ -688,6 +817,9 @@
       "theme": "light",
       "tagline": "AI voice platform. Dark cinematic UI, audio-waveform aesthetics",
       "fontStyle": "serif",
+      "fontDisplay": "'Waldenburg'",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#f5f5f5",
         "surface": "#ffffff",
@@ -701,6 +833,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/elevenlabs/DESIGN.md"
     },
     {
+      "id": "expo",
       "slug": "expo",
       "name": "Expo",
       "category": "devtools",
@@ -709,6 +842,9 @@
       "theme": "light",
       "tagline": "React Native platform. Dark theme, tight letter-spacing, code-centric",
       "fontStyle": "sans",
+      "fontDisplay": "'Inter'",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -722,6 +858,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/expo/DESIGN.md"
     },
     {
+      "id": "ferrari",
       "slug": "ferrari",
       "name": "Ferrari",
       "category": "auto",
@@ -730,6 +867,9 @@
       "theme": "dark",
       "tagline": "Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness",
       "fontStyle": "sans",
+      "fontDisplay": "'FerrariSans'",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#181818",
         "surface": "#303030",
@@ -743,6 +883,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/ferrari/DESIGN.md"
     },
     {
+      "id": "figma",
       "slug": "figma",
       "name": "Figma",
       "category": "design",
@@ -751,6 +892,9 @@
       "theme": "light",
       "tagline": "Collaborative design tool. Vibrant multi-color, playful yet professional",
       "fontStyle": "sans",
+      "fontDisplay": "figmaSans",
+      "cardRadius": "24px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f7f5",
@@ -764,6 +908,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/figma/DESIGN.md"
     },
     {
+      "id": "framer",
       "slug": "framer",
       "name": "Framer",
       "category": "design",
@@ -772,6 +917,9 @@
       "theme": "dark",
       "tagline": "Website builder. Bold black and blue, motion-first, design-forward",
       "fontStyle": "sans",
+      "fontDisplay": "GT Walsheim Framer Medium",
+      "cardRadius": "15px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#090909",
         "surface": "#141414",
@@ -785,6 +933,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/framer/DESIGN.md"
     },
     {
+      "id": "gamma",
       "slug": "gamma",
       "name": "Gamma",
       "category": "saas",
@@ -793,6 +942,9 @@
       "theme": "light",
       "tagline": "AI presentations. Starry navy night to bright sky gradients, rounded ES Build display type",
       "fontStyle": "sans",
+      "fontDisplay": "ES Build",
+      "cardRadius": "16px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -806,6 +958,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/gamma/DESIGN.md"
     },
     {
+      "id": "gemini",
       "slug": "gemini",
       "name": "Gemini",
       "category": "ai",
@@ -814,6 +967,9 @@
       "theme": "light",
       "tagline": "Google's AI assistant. Warm off-white chat shell, floating prompt pill, soft sky-blue glow",
       "fontStyle": "sans",
+      "fontDisplay": "Google Sans Flex",
+      "cardRadius": "16px",
+      "btnRadius": "28px",
       "colors": {
         "canvas": "#faf9f9",
         "surface": "#ffffff",
@@ -827,6 +983,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/gemini/DESIGN.md"
     },
     {
+      "id": "ghost",
       "slug": "ghost",
       "name": "Ghost",
       "category": "consumer",
@@ -835,6 +992,9 @@
       "theme": "light",
       "tagline": "Open-source publishing. Bold Inter, white, slate and navy bands, small black 6px buttons",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "16px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f1f5f9",
@@ -848,6 +1008,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/ghost/DESIGN.md"
     },
     {
+      "id": "gitbook",
       "slug": "gitbook",
       "name": "GitBook",
       "category": "saas",
@@ -856,6 +1017,9 @@
       "theme": "light",
       "tagline": "Documentation platform. Paper-white pages, warm near-black pills, hot-orange headline highlight",
       "fontStyle": "sans",
+      "fontDisplay": "General Sans",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafaf9",
@@ -869,6 +1033,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/gitbook/DESIGN.md"
     },
     {
+      "id": "github",
       "slug": "github",
       "name": "GitHub",
       "category": "devtools",
@@ -877,6 +1042,9 @@
       "theme": "light",
       "tagline": "Code hosting platform. Graph-paper grid framing, light and pure-black themes, Mona Sans headlines",
       "fontStyle": "sans",
+      "fontDisplay": "Mona Sans",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f2f5f3",
@@ -890,6 +1058,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/github/DESIGN.md"
     },
     {
+      "id": "gitlab",
       "slug": "gitlab",
       "name": "GitLab",
       "category": "devtools",
@@ -898,6 +1067,9 @@
       "theme": "light",
       "tagline": "DevSecOps platform. Square-cornered graphite and paper-white bands, GitLab Sans, gradient accents",
       "fontStyle": "sans",
+      "fontDisplay": "GitLab Sans",
+      "cardRadius": "16px",
+      "btnRadius": "16px",
       "colors": {
         "canvas": "#fcfbfc",
         "surface": "#f2f1f5",
@@ -911,6 +1083,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/gitlab/DESIGN.md"
     },
     {
+      "id": "hashicorp",
       "slug": "hashicorp",
       "name": "HashiCorp",
       "category": "backend",
@@ -919,6 +1092,9 @@
       "theme": "dark",
       "tagline": "Infrastructure automation. Enterprise-clean, black and white",
       "fontStyle": "sans",
+      "fontDisplay": "hashicorpSans",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#000000",
         "surface": "#15181e",
@@ -932,6 +1108,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/hashicorp/DESIGN.md"
     },
     {
+      "id": "hp",
       "slug": "hp",
       "name": "HP",
       "category": "consumer",
@@ -940,6 +1117,9 @@
       "theme": "light",
       "tagline": "PC and printer maker. Pure white canvas, HP Electric Blue signal CTA, geometric Forma DJR Micro, blue chevron decorations",
       "fontStyle": "sans",
+      "fontDisplay": "Forma DJR Micro",
+      "cardRadius": "8px",
+      "btnRadius": "4px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -953,6 +1133,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/hp/DESIGN.md"
     },
     {
+      "id": "huggingface",
       "slug": "huggingface",
       "name": "Hugging Face",
       "category": "ai",
@@ -961,6 +1142,9 @@
       "theme": "light",
       "tagline": "AI model hub. Developer-dense white hub, black pill buttons, IBM Plex Mono repo names",
       "fontStyle": "sans",
+      "fontDisplay": "Source Sans Pro",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f9fafb",
@@ -974,6 +1158,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/huggingface/DESIGN.md"
     },
     {
+      "id": "ibm",
       "slug": "ibm",
       "name": "IBM",
       "category": "consumer",
@@ -982,6 +1167,9 @@
       "theme": "light",
       "tagline": "Enterprise technology. Carbon design system, structured blue palette",
       "fontStyle": "sans",
+      "fontDisplay": "IBM Plex Sans",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f4f4f4",
@@ -995,6 +1183,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/ibm/DESIGN.md"
     },
     {
+      "id": "intercom",
       "slug": "intercom",
       "name": "Intercom",
       "category": "saas",
@@ -1003,6 +1192,9 @@
       "theme": "light",
       "tagline": "Customer messaging. Friendly blue palette, conversational UI patterns",
       "fontStyle": "sans",
+      "fontDisplay": "Saans",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#f5f1ec",
         "surface": "#ffffff",
@@ -1016,6 +1208,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/intercom/DESIGN.md"
     },
     {
+      "id": "jenkins",
       "slug": "jenkins",
       "name": "Jenkins",
       "category": "devtools",
@@ -1024,6 +1217,9 @@
       "theme": "light",
       "tagline": "Open-source automation server. Document-first white pages, charcoal top bar, cerulean footer",
       "fontStyle": "serif",
+      "fontDisplay": "Georgia",
+      "cardRadius": "16px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f9fafb",
@@ -1037,6 +1233,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/jenkins/DESIGN.md"
     },
     {
+      "id": "jobright",
       "slug": "jobright",
       "name": "Jobright",
       "category": "ai",
@@ -1045,6 +1242,9 @@
       "theme": "light",
       "tagline": "AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines",
       "fontStyle": "sans",
+      "fontDisplay": "Titillium Web",
+      "cardRadius": "24px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f2f4f5",
@@ -1058,6 +1258,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/jobright/DESIGN.md"
     },
     {
+      "id": "kraken",
       "slug": "kraken",
       "name": "Kraken",
       "category": "fintech",
@@ -1066,6 +1267,9 @@
       "theme": "dark",
       "tagline": "Crypto trading platform. Purple-accented dark UI, data-dense dashboards",
       "fontStyle": "sans",
+      "fontDisplay": "Kraken-Brand",
+      "cardRadius": "12px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#101114",
         "surface": "#202023",
@@ -1079,6 +1283,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/kraken/DESIGN.md"
     },
     {
+      "id": "lamborghini",
       "slug": "lamborghini",
       "name": "Lamborghini",
       "category": "auto",
@@ -1087,6 +1292,9 @@
       "theme": "dark",
       "tagline": "Luxury automotive. True black cathedral, gold accent, LamboType custom Neo-Grotesk",
       "fontStyle": "sans",
+      "fontDisplay": "LamboType",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#000000",
         "surface": "#202020",
@@ -1100,6 +1308,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/lamborghini/DESIGN.md"
     },
     {
+      "id": "langchain",
       "slug": "langchain",
       "name": "LangChain",
       "category": "ai",
@@ -1108,6 +1317,9 @@
       "theme": "dark",
       "tagline": "Agent engineering platform. Near-black canvas lit in ice blue, ultra-light headlines, monospaced UI voice",
       "fontStyle": "sans",
+      "fontDisplay": "TWK Lausanne",
+      "cardRadius": "18px",
+      "btnRadius": "13.5px",
       "colors": {
         "canvas": "#030710",
         "surface": "#131720",
@@ -1121,6 +1333,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/langchain/DESIGN.md"
     },
     {
+      "id": "linear.app",
       "slug": "linear.app",
       "name": "Linear",
       "category": "saas",
@@ -1129,6 +1342,9 @@
       "theme": "dark",
       "tagline": "Project management for engineers. Ultra-minimal, precise, purple accent",
       "fontStyle": "sans",
+      "fontDisplay": "Linear Display",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#010102",
         "surface": "#0f1011",
@@ -1142,6 +1358,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/linear.app/DESIGN.md"
     },
     {
+      "id": "loom",
       "slug": "loom",
       "name": "Loom",
       "category": "saas",
@@ -1150,6 +1367,9 @@
       "theme": "light",
       "tagline": "Async video messaging. Crisp white paper, confident cobalt blue, pillowy rounded surfaces",
       "fontStyle": "sans",
+      "fontDisplay": "Charlie Display",
+      "cardRadius": "16px",
+      "btnRadius": "24px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -1163,6 +1383,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/loom/DESIGN.md"
     },
     {
+      "id": "lovable",
       "slug": "lovable",
       "name": "Lovable",
       "category": "devtools",
@@ -1171,6 +1392,9 @@
       "theme": "light",
       "tagline": "AI full-stack builder. Playful gradients, friendly dev aesthetic",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "12px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#f7f4ed",
         "surface": "#eeebe5",
@@ -1184,6 +1408,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/lovable/DESIGN.md"
     },
     {
+      "id": "mastercard",
       "slug": "mastercard",
       "name": "Mastercard",
       "category": "fintech",
@@ -1192,6 +1417,9 @@
       "theme": "dark",
       "tagline": "Global payments network. Warm cream canvas, orbital pill shapes, editorial warmth",
       "fontStyle": "sans",
+      "fontDisplay": "font-weight: 450",
+      "cardRadius": "0px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#141413",
         "surface": "#232322",
@@ -1205,6 +1433,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/mastercard/DESIGN.md"
     },
     {
+      "id": "mckinsey",
       "slug": "mckinsey",
       "name": "McKinsey",
       "category": "enterprise",
@@ -1213,6 +1442,9 @@
       "theme": "light",
       "tagline": "Management consulting. Light oversized headlines, full-bleed photography, zero-radius corners",
       "fontStyle": "sans",
+      "fontDisplay": "McKinsey Sans",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -1226,6 +1458,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/mckinsey/DESIGN.md"
     },
     {
+      "id": "mercury",
       "slug": "mercury",
       "name": "Mercury",
       "category": "fintech",
@@ -1234,6 +1467,9 @@
       "theme": "light",
       "tagline": "Startup banking platform. Ink-violet night world, indigo action pill, light custom sans",
       "fontStyle": "sans",
+      "fontDisplay": "arcadiaDisplay",
+      "cardRadius": "16px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#fbfcfd",
         "surface": "#ffffff",
@@ -1247,6 +1483,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/mercury/DESIGN.md"
     },
     {
+      "id": "meta",
       "slug": "meta",
       "name": "Meta",
       "category": "ecommerce",
@@ -1255,6 +1492,9 @@
       "theme": "light",
       "tagline": "Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs",
       "fontStyle": "sans",
+      "fontDisplay": "Optimistic VF",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f1f4f7",
@@ -1268,6 +1508,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/meta/DESIGN.md"
     },
     {
+      "id": "midjourney",
       "slug": "midjourney",
       "name": "Midjourney",
       "category": "ai",
@@ -1276,6 +1517,9 @@
       "theme": "dark",
       "tagline": "AI image generation. Midnight-indigo landing in JetBrains Mono, glass pill buttons, near-white app shell",
       "fontStyle": "sans",
+      "fontDisplay": "DM Sans",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#06051d",
         "surface": "#16152c",
@@ -1289,6 +1533,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/midjourney/DESIGN.md"
     },
     {
+      "id": "minimax",
       "slug": "minimax",
       "name": "Minimax",
       "category": "ai",
@@ -1297,6 +1542,9 @@
       "theme": "light",
       "tagline": "AI model provider. Bold dark interface with neon accents",
       "fontStyle": "sans",
+      "fontDisplay": "DM Sans",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f8fa",
@@ -1310,6 +1558,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/minimax/DESIGN.md"
     },
     {
+      "id": "mintlify",
       "slug": "mintlify",
       "name": "Mintlify",
       "category": "saas",
@@ -1318,6 +1567,9 @@
       "theme": "light",
       "tagline": "Documentation platform. Clean, green-accented, reading-optimized",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f7f7",
@@ -1331,6 +1583,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/mintlify/DESIGN.md"
     },
     {
+      "id": "miro",
       "slug": "miro",
       "name": "Miro",
       "category": "design",
@@ -1339,6 +1592,9 @@
       "theme": "light",
       "tagline": "Visual collaboration. Bright yellow accent, infinite canvas aesthetic",
       "fontStyle": "sans",
+      "fontDisplay": "Roobert PRO",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f8fa",
@@ -1352,6 +1608,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/miro/DESIGN.md"
     },
     {
+      "id": "mistral.ai",
       "slug": "mistral.ai",
       "name": "Mistral AI",
       "category": "ai",
@@ -1360,6 +1617,9 @@
       "theme": "light",
       "tagline": "Open-weight LLM provider. French-engineered minimalism, purple-toned",
       "fontStyle": "serif",
+      "fontDisplay": "PP Editorial Old",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafafa",
@@ -1373,6 +1633,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/mistral.ai/DESIGN.md"
     },
     {
+      "id": "mixpanel",
       "slug": "mixpanel",
       "name": "Mixpanel",
       "category": "backend",
@@ -1381,6 +1642,9 @@
       "theme": "light",
       "tagline": "Product analytics. Pale hairline-ruled pages, Garnett type, prismatic violet-to-coral glow",
       "fontStyle": "sans",
+      "fontDisplay": "Garnett",
+      "cardRadius": "12px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#fafafa",
         "surface": "#ffffff",
@@ -1394,6 +1658,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/mixpanel/DESIGN.md"
     },
     {
+      "id": "monday",
       "slug": "monday",
       "name": "monday.com",
       "category": "saas",
@@ -1402,6 +1667,9 @@
       "theme": "light",
       "tagline": "Work OS. Heavy Poppins display, electric-indigo CTA, multi-status accent palette",
       "fontStyle": "sans",
+      "fontDisplay": "Poppins",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -1415,6 +1683,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/monday/DESIGN.md"
     },
     {
+      "id": "mongodb",
       "slug": "mongodb",
       "name": "MongoDB",
       "category": "backend",
@@ -1423,6 +1692,9 @@
       "theme": "light",
       "tagline": "Document database. Green leaf branding, developer documentation focus",
       "fontStyle": "sans",
+      "fontDisplay": "Euclid Circular A",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f9fbfa",
@@ -1436,6 +1708,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/mongodb/DESIGN.md"
     },
     {
+      "id": "mydealz",
       "slug": "mydealz",
       "name": "mydealz",
       "category": "ecommerce",
@@ -1444,6 +1717,9 @@
       "theme": "light",
       "tagline": "German deals community. Dense white-card feed, hot and cold voting pill, brand green",
       "fontStyle": "sans",
+      "fontDisplay": "Averta CY",
+      "cardRadius": "8px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#f3f5f7",
         "surface": "#ffffff",
@@ -1457,6 +1733,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/mydealz/DESIGN.md"
     },
     {
+      "id": "nerdwallet",
       "slug": "nerdwallet",
       "name": "NerdWallet",
       "category": "fintech",
@@ -1465,6 +1742,9 @@
       "theme": "light",
       "tagline": "Personal finance comparison platform. Deep spruce green, mint washes, near-square corners",
       "fontStyle": "sans",
+      "fontDisplay": "Gotham",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f7f7",
@@ -1478,6 +1758,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/nerdwallet/DESIGN.md"
     },
     {
+      "id": "netlify",
       "slug": "netlify",
       "name": "Netlify",
       "category": "backend",
@@ -1486,6 +1767,9 @@
       "theme": "light",
       "tagline": "Web deployment platform. Large rounded white stages, tight Systemia headlines, electric-cyan pill",
       "fontStyle": "sans",
+      "fontDisplay": "Systemia",
+      "cardRadius": "16px",
+      "btnRadius": "20px",
       "colors": {
         "canvas": "#f7f6f4",
         "surface": "#ffffff",
@@ -1499,6 +1783,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/netlify/DESIGN.md"
     },
     {
+      "id": "nike",
       "slug": "nike",
       "name": "Nike",
       "category": "ecommerce",
@@ -1507,6 +1792,9 @@
       "theme": "light",
       "tagline": "Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography",
       "fontStyle": "sans",
+      "fontDisplay": "Nike Futura ND",
+      "cardRadius": "16px",
+      "btnRadius": "24px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -1520,6 +1808,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/nike/DESIGN.md"
     },
     {
+      "id": "nintendo-2001",
       "slug": "nintendo-2001",
       "name": "Nintendo.com (2001)",
       "category": "retro",
@@ -1528,6 +1817,9 @@
       "theme": "light",
       "tagline": "Y2K \"console chrome\" web. Brushed-periwinkle beveled metal panels, a halftone-dotted carbon nav glowing amber, outlined Arial-Black box-art wordmarks over circuit-board hero fields, and a pixel Mario welcome bubble.",
       "fontStyle": "sans",
+      "fontDisplay": "Arial Black",
+      "cardRadius": "10px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#7a8aba",
         "surface": "#ffffff",
@@ -1541,6 +1833,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/nintendo-2001/DESIGN.md"
     },
     {
+      "id": "notion",
       "slug": "notion",
       "name": "Notion",
       "category": "saas",
@@ -1549,6 +1842,9 @@
       "theme": "light",
       "tagline": "All-in-one workspace. Warm minimalism, serif headings, soft surfaces",
       "fontStyle": "sans",
+      "fontDisplay": "Notion Sans",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f5f4",
@@ -1562,6 +1858,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/notion/DESIGN.md"
     },
     {
+      "id": "nuxt",
       "slug": "nuxt",
       "name": "Nuxt",
       "category": "devtools",
@@ -1570,6 +1867,9 @@
       "theme": "dark",
       "tagline": "Vue framework. Dark-native neutrals, Outfit display type, single mint-green accent",
       "fontStyle": "sans",
+      "fontDisplay": "Outfit",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#0a0a0a",
         "surface": "#111111",
@@ -1583,6 +1883,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/nuxt/DESIGN.md"
     },
     {
+      "id": "nvidia",
       "slug": "nvidia",
       "name": "NVIDIA",
       "category": "consumer",
@@ -1591,6 +1892,9 @@
       "theme": "light",
       "tagline": "GPU computing. Green-black energy, technical power aesthetic",
       "fontStyle": "sans",
+      "fontDisplay": "NVIDIA-EMEA",
+      "cardRadius": "10px",
+      "btnRadius": "2px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f7f7",
@@ -1604,6 +1908,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/nvidia/DESIGN.md"
     },
     {
+      "id": "ollama",
       "slug": "ollama",
       "name": "Ollama",
       "category": "ai",
@@ -1612,6 +1917,9 @@
       "theme": "light",
       "tagline": "Run LLMs locally. Terminal-first, monochrome simplicity",
       "fontStyle": "sans",
+      "fontDisplay": "SF Pro Rounded",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafafa",
@@ -1625,6 +1933,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/ollama/DESIGN.md"
     },
     {
+      "id": "openai",
       "slug": "openai",
       "name": "OpenAI",
       "category": "ai",
@@ -1633,6 +1942,9 @@
       "theme": "light",
       "tagline": "AI research and products. Editorial near-monochrome stage, black ink on paper white, full-bleed imagery",
       "fontStyle": "sans",
+      "fontDisplay": "OpenAI Sans",
+      "cardRadius": "24px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -1646,6 +1958,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/openai/DESIGN.md"
     },
     {
+      "id": "opencode.ai",
       "slug": "opencode.ai",
       "name": "OpenCode AI",
       "category": "ai",
@@ -1654,6 +1967,9 @@
       "theme": "light",
       "tagline": "AI coding platform. Developer-centric dark theme",
       "fontStyle": "mono",
+      "fontDisplay": "Berkeley Mono",
+      "cardRadius": "10px",
+      "btnRadius": "4px",
       "colors": {
         "canvas": "#fdfcfc",
         "surface": "#f1eeee",
@@ -1667,6 +1983,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/opencode.ai/DESIGN.md"
     },
     {
+      "id": "oracle",
       "slug": "oracle",
       "name": "Oracle",
       "category": "backend",
@@ -1675,6 +1992,9 @@
       "theme": "light",
       "tagline": "Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark",
       "fontStyle": "serif",
+      "fontDisplay": "Georgia",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fbf9f8",
@@ -1688,6 +2008,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/oracle/DESIGN.md"
     },
     {
+      "id": "oura",
       "slug": "oura",
       "name": "Oura",
       "category": "consumer",
@@ -1696,6 +2017,9 @@
       "theme": "light",
       "tagline": "Smart ring wellness brand. Warm paper cream, editorial serif, earth-tone accents",
       "fontStyle": "serif",
+      "fontDisplay": "Editorial New",
+      "cardRadius": "24px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#f7f1e8",
         "surface": "#ffffff",
@@ -1709,6 +2033,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/oura/DESIGN.md"
     },
     {
+      "id": "palantir",
       "slug": "palantir",
       "name": "Palantir",
       "category": "enterprise",
@@ -1717,6 +2042,9 @@
       "theme": "light",
       "tagline": "Data and defense software. Stark dark industrial system, technical monospace details",
       "fontStyle": "sans",
+      "fontDisplay": "Alliance No.2",
+      "cardRadius": "6px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f7f7",
@@ -1730,6 +2058,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/palantir/DESIGN.md"
     },
     {
+      "id": "paypal",
       "slug": "paypal",
       "name": "PayPal",
       "category": "fintech",
@@ -1738,6 +2067,9 @@
       "theme": "light",
       "tagline": "Digital payments. Monochrome-first, colossal weight-900 headlines, full-bleed color moments",
       "fontStyle": "sans",
+      "fontDisplay": "PayPal Pro",
+      "cardRadius": "16px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f0f2f9",
@@ -1751,6 +2083,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/paypal/DESIGN.md"
     },
     {
+      "id": "perplexity",
       "slug": "perplexity",
       "name": "Perplexity",
       "category": "ai",
@@ -1759,6 +2092,9 @@
       "theme": "light",
       "tagline": "AI answer engine. Near-white app shell, teal-navy ink instead of black, translucent tonal fills",
       "fontStyle": "serif",
+      "fontDisplay": "pplxSerif",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#fbfbfb",
         "surface": "#ffffff",
@@ -1772,6 +2108,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/perplexity/DESIGN.md"
     },
     {
+      "id": "pinterest",
       "slug": "pinterest",
       "name": "Pinterest",
       "category": "consumer",
@@ -1780,6 +2117,9 @@
       "theme": "light",
       "tagline": "Visual discovery platform. Red accent, masonry grid, image-first",
       "fontStyle": "sans",
+      "fontDisplay": "Pin Sans",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f3",
@@ -1793,6 +2133,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/pinterest/DESIGN.md"
     },
     {
+      "id": "planetscale",
       "slug": "planetscale",
       "name": "PlanetScale",
       "category": "backend",
@@ -1801,6 +2142,9 @@
       "theme": "light",
       "tagline": "Serverless database. Plain-text manual look, single 16px monospace size, ASCII diagrams",
       "fontStyle": "mono",
+      "fontDisplay": "ui-monospace",
+      "cardRadius": "10px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#fafafa",
         "surface": "#ebebeb",
@@ -1814,6 +2158,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/planetscale/DESIGN.md"
     },
     {
+      "id": "playstation",
       "slug": "playstation",
       "name": "PlayStation",
       "category": "consumer",
@@ -1822,6 +2167,9 @@
       "theme": "dark",
       "tagline": "Gaming console retail. Three-surface channel layout, cyan hover-scale interaction",
       "fontStyle": "sans",
+      "fontDisplay": "PlayStation SST",
+      "cardRadius": "16px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#000000",
         "surface": "#121314",
@@ -1835,6 +2183,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/playstation/DESIGN.md"
     },
     {
+      "id": "posthog",
       "slug": "posthog",
       "name": "PostHog",
       "category": "backend",
@@ -1843,6 +2192,9 @@
       "theme": "light",
       "tagline": "Product analytics. Playful hedgehog branding, developer-friendly dark UI",
       "fontStyle": "sans",
+      "fontDisplay": "IBM Plex Sans Variable",
+      "cardRadius": "8px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#eeefe9",
         "surface": "#ffffff",
@@ -1856,6 +2208,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/posthog/DESIGN.md"
     },
     {
+      "id": "prisma",
       "slug": "prisma",
       "name": "Prisma",
       "category": "backend",
@@ -1864,6 +2217,9 @@
       "theme": "light",
       "tagline": "TypeScript ORM and database. Soft white cards on paper grain, near-black pills, Sora display",
       "fontStyle": "sans",
+      "fontDisplay": "Sora",
+      "cardRadius": "14px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f5f5f5",
@@ -1877,6 +2233,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/prisma/DESIGN.md"
     },
     {
+      "id": "ramp",
       "slug": "ramp",
       "name": "Ramp",
       "category": "fintech",
@@ -1885,6 +2242,9 @@
       "theme": "light",
       "tagline": "Spend management. Near-monochrome white and stone, one grotesque face, acid-lime primary",
       "fontStyle": "sans",
+      "fontDisplay": "Lausanne",
+      "cardRadius": "10px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f4f2f0",
@@ -1898,6 +2258,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/ramp/DESIGN.md"
     },
     {
+      "id": "raycast",
       "slug": "raycast",
       "name": "Raycast",
       "category": "devtools",
@@ -1906,6 +2267,9 @@
       "theme": "dark",
       "tagline": "Productivity launcher. Sleek dark chrome, vibrant gradient accents",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "10px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#07080a",
         "surface": "#0d0d0d",
@@ -1919,6 +2283,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/raycast/DESIGN.md"
     },
     {
+      "id": "renault",
       "slug": "renault",
       "name": "Renault",
       "category": "auto",
@@ -1927,6 +2292,9 @@
       "theme": "light",
       "tagline": "French automotive. Vivid aurora gradients, NouvelR proprietary typeface, zero-radius buttons",
       "fontStyle": "sans",
+      "fontDisplay": "NouvelR",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f7f7f7",
@@ -1940,6 +2308,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/renault/DESIGN.md"
     },
     {
+      "id": "replicate",
       "slug": "replicate",
       "name": "Replicate",
       "category": "ai",
@@ -1948,6 +2317,9 @@
       "theme": "light",
       "tagline": "Run ML models via API. Clean white canvas, code-forward",
       "fontStyle": "sans",
+      "fontDisplay": "rb-freigeist-neue",
+      "cardRadius": "16px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#f9f7f3",
         "surface": "#ffffff",
@@ -1961,6 +2333,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/replicate/DESIGN.md"
     },
     {
+      "id": "replit",
       "slug": "replit",
       "name": "Replit",
       "category": "devtools",
@@ -1969,6 +2342,9 @@
       "theme": "light",
       "tagline": "AI app builder and IDE. Warm cream canvas, glowing prompt box, orange actions, peach bento tiles",
       "fontStyle": "sans",
+      "fontDisplay": "Replit Diatype",
+      "cardRadius": "16px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#faf6f1",
         "surface": "#ffffff",
@@ -1982,6 +2358,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/replit/DESIGN.md"
     },
     {
+      "id": "resend",
       "slug": "resend",
       "name": "Resend",
       "category": "saas",
@@ -1990,6 +2367,9 @@
       "theme": "dark",
       "tagline": "Email API for developers. Minimal dark theme, monospace accents",
       "fontStyle": "sans",
+      "fontDisplay": "Domaine Display",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#000000",
         "surface": "#0a0a0c",
@@ -2003,6 +2383,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/resend/DESIGN.md"
     },
     {
+      "id": "retool",
       "slug": "retool",
       "name": "Retool",
       "category": "devtools",
@@ -2011,6 +2392,9 @@
       "theme": "dark",
       "tagline": "Internal-tools builder. Warm charcoal and bone, light Saans headlines, bone pill buttons, hairline grids",
       "fontStyle": "sans",
+      "fontDisplay": "Saans",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#151515",
         "surface": "#242424",
@@ -2024,6 +2408,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/retool/DESIGN.md"
     },
     {
+      "id": "revolut",
       "slug": "revolut",
       "name": "Revolut",
       "category": "fintech",
@@ -2032,6 +2417,9 @@
       "theme": "dark",
       "tagline": "Digital banking. Sleek dark interface, gradient cards, fintech precision",
       "fontStyle": "sans",
+      "fontDisplay": "Aeonik Pro",
+      "cardRadius": "20px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#000000",
         "surface": "#16181a",
@@ -2045,6 +2433,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/revolut/DESIGN.md"
     },
     {
+      "id": "runwayml",
       "slug": "runwayml",
       "name": "Runway",
       "category": "ai",
@@ -2053,6 +2442,9 @@
       "theme": "dark",
       "tagline": "AI creative-tools platform with an editorial film-festival aesthetic — cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs.",
       "fontStyle": "sans",
+      "fontDisplay": "text-transform: uppercase",
+      "cardRadius": "8px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#000000",
         "surface": "#030303",
@@ -2066,6 +2458,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/runwayml/DESIGN.md"
     },
     {
+      "id": "sanity",
       "slug": "sanity",
       "name": "Sanity",
       "category": "backend",
@@ -2074,6 +2467,9 @@
       "theme": "dark",
       "tagline": "Headless content platform with a dark-first editorial marketing surface — 112px display type, IBM Plex Mono technical eyebrows, and a single coral-red accent reserved for the highest-priority CTA.",
       "fontStyle": "sans",
+      "fontDisplay": "waldenburgNormal",
+      "cardRadius": "16px",
+      "btnRadius": "99999px",
       "colors": {
         "canvas": "#0b0b0b",
         "surface": "#212121",
@@ -2087,6 +2483,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/sanity/DESIGN.md"
     },
     {
+      "id": "sap",
       "slug": "sap",
       "name": "SAP",
       "category": "saas",
@@ -2095,6 +2492,9 @@
       "theme": "light",
       "tagline": "Enterprise business software. White canvas, flat blue bands, application-frame chrome",
       "fontStyle": "sans",
+      "fontDisplay": "72 Brand Variable",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2108,6 +2508,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/sap/DESIGN.md"
     },
     {
+      "id": "sentry",
       "slug": "sentry",
       "name": "Sentry",
       "category": "backend",
@@ -2116,6 +2517,9 @@
       "theme": "light",
       "tagline": "Error monitoring. Dark dashboard, data-dense, pink-purple accent",
       "fontStyle": "sans",
+      "fontDisplay": "Sentri Display",
+      "cardRadius": "10px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2129,6 +2533,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/sentry/DESIGN.md"
     },
     {
+      "id": "shopify",
       "slug": "shopify",
       "name": "Shopify",
       "category": "ecommerce",
@@ -2137,6 +2542,9 @@
       "theme": "light",
       "tagline": "E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type",
       "fontStyle": "sans",
+      "fontDisplay": "NeueHaasGrotesk Display",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2150,6 +2558,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/shopify/DESIGN.md"
     },
     {
+      "id": "sketch",
       "slug": "sketch",
       "name": "Sketch",
       "category": "design",
@@ -2158,6 +2567,9 @@
       "theme": "light",
       "tagline": "Mac design tool. Reckless serif over Inter, soft grey canvases, glossy black pills with pastel halos",
       "fontStyle": "serif",
+      "fontDisplay": "Reckless",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#f5f5f5",
         "surface": "#ffffff",
@@ -2171,6 +2583,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/sketch/DESIGN.md"
     },
     {
+      "id": "slack",
       "slug": "slack",
       "name": "Slack",
       "category": "saas",
@@ -2179,6 +2592,9 @@
       "theme": "light",
       "tagline": "Team messaging platform. Signature aubergine purple, clean white workspace, approachable typography",
       "fontStyle": "sans",
+      "fontDisplay": "Salesforce-Avant-Garde",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2192,6 +2608,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/slack/DESIGN.md"
     },
     {
+      "id": "snowflake",
       "slug": "snowflake",
       "name": "Snowflake",
       "category": "backend",
@@ -2200,6 +2617,9 @@
       "theme": "light",
       "tagline": "Data cloud. White and cool-grey bands, one sky-blue action color, heavy Texta display type",
       "fontStyle": "sans",
+      "fontDisplay": "Texta",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafafa",
@@ -2213,6 +2633,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/snowflake/DESIGN.md"
     },
     {
+      "id": "spacex",
       "slug": "spacex",
       "name": "SpaceX",
       "category": "consumer",
@@ -2221,6 +2642,9 @@
       "theme": "light",
       "tagline": "Space technology. Stark black and white, full-bleed imagery, futuristic",
       "fontStyle": "sans",
+      "fontDisplay": "D-DIN-Bold",
+      "cardRadius": "16px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2234,6 +2658,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/spacex/DESIGN.md"
     },
     {
+      "id": "spotify",
       "slug": "spotify",
       "name": "Spotify",
       "category": "consumer",
@@ -2242,6 +2667,9 @@
       "theme": "dark",
       "tagline": "Music streaming. Vibrant green on dark, bold type, album-art-driven",
       "fontStyle": "sans",
+      "fontDisplay": "SpotifyMixUITitle",
+      "cardRadius": "0px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#121212",
         "surface": "#181818",
@@ -2255,6 +2683,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/spotify/DESIGN.md"
     },
     {
+      "id": "squareup",
       "slug": "squareup",
       "name": "Square",
       "category": "fintech",
@@ -2263,6 +2692,9 @@
       "theme": "light",
       "tagline": "Commerce platform. High-contrast display serif, geometric sans, Square Blue pill CTAs",
       "fontStyle": "sans",
+      "fontDisplay": "Exact Block",
+      "cardRadius": "10px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2276,6 +2708,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/squareup/DESIGN.md"
     },
     {
+      "id": "starbucks",
       "slug": "starbucks",
       "name": "Starbucks",
       "category": "ecommerce",
@@ -2284,6 +2717,9 @@
       "theme": "light",
       "tagline": "Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography",
       "fontStyle": "sans",
+      "fontDisplay": "letterSpacingNormal",
+      "cardRadius": "16px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#f2f0eb",
         "surface": "#eae8e3",
@@ -2297,6 +2733,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/starbucks/DESIGN.md"
     },
     {
+      "id": "storybook",
       "slug": "storybook",
       "name": "Storybook",
       "category": "devtools",
@@ -2305,6 +2742,9 @@
       "theme": "light",
       "tagline": "UI component workshop. Midnight-navy home with pink and blue glows, bright white catalog pages",
       "fontStyle": "sans",
+      "fontDisplay": "Nunito Sans",
+      "cardRadius": "22px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f8fafc",
@@ -2318,6 +2758,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/storybook/DESIGN.md"
     },
     {
+      "id": "stripe",
       "slug": "stripe",
       "name": "Stripe",
       "category": "fintech",
@@ -2326,6 +2767,9 @@
       "theme": "light",
       "tagline": "Payment infrastructure. Signature purple gradients, weight-300 elegance",
       "fontStyle": "sans",
+      "fontDisplay": "sohne-var",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f9fc",
@@ -2339,6 +2783,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/stripe/DESIGN.md"
     },
     {
+      "id": "suno",
       "slug": "suno",
       "name": "Suno",
       "category": "consumer",
@@ -2347,6 +2792,9 @@
       "theme": "dark",
       "tagline": "AI music creation. Near-black listening room, ivory pill buttons, Editorial New serif",
       "fontStyle": "sans",
+      "fontDisplay": "Neue Montreal",
+      "cardRadius": "16px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#101012",
         "surface": "#252529",
@@ -2360,6 +2808,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/suno/DESIGN.md"
     },
     {
+      "id": "supabase",
       "slug": "supabase",
       "name": "Supabase",
       "category": "backend",
@@ -2368,6 +2817,9 @@
       "theme": "light",
       "tagline": "Open-source Firebase alternative. Dark emerald theme, code-first",
       "fontStyle": "sans",
+      "fontDisplay": "Circular",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafafa",
@@ -2381,6 +2833,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/supabase/DESIGN.md"
     },
     {
+      "id": "superhuman",
       "slug": "superhuman",
       "name": "Superhuman",
       "category": "devtools",
@@ -2389,6 +2842,9 @@
       "theme": "light",
       "tagline": "Fast email client. Premium dark UI, keyboard-first, purple glow",
       "fontStyle": "sans",
+      "fontDisplay": "'Super Sans VF'",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafaf8",
@@ -2402,6 +2858,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/superhuman/DESIGN.md"
     },
     {
+      "id": "svelte",
       "slug": "svelte",
       "name": "Svelte",
       "category": "devtools",
@@ -2410,6 +2867,9 @@
       "theme": "light",
       "tagline": "Web framework. Editorial near-white paper, DM Serif Display headlines, manual-like reading pages",
       "fontStyle": "serif",
+      "fontDisplay": "DM Serif Display",
+      "cardRadius": "10px",
+      "btnRadius": "4px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2423,6 +2883,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/svelte/DESIGN.md"
     },
     {
+      "id": "tailwindcss",
       "slug": "tailwindcss",
       "name": "Tailwind CSS",
       "category": "devtools",
@@ -2431,6 +2892,9 @@
       "theme": "light",
       "tagline": "Utility-first CSS framework. White drafting sheet with faint rules, huge tight Inter headlines",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafafa",
@@ -2444,6 +2908,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/tailwindcss/DESIGN.md"
     },
     {
+      "id": "tesla",
       "slug": "tesla",
       "name": "Tesla",
       "category": "auto",
@@ -2452,6 +2917,9 @@
       "theme": "light",
       "tagline": "Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans",
       "fontStyle": "sans",
+      "fontDisplay": "Universal Sans Display",
+      "cardRadius": "4px",
+      "btnRadius": "4px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f4f4f4",
@@ -2465,6 +2933,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/tesla/DESIGN.md"
     },
     {
+      "id": "theverge",
       "slug": "theverge",
       "name": "The Verge",
       "category": "consumer",
@@ -2473,6 +2942,9 @@
       "theme": "dark",
       "tagline": "Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type",
       "fontStyle": "sans",
+      "fontDisplay": "-apple-system",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#131313",
         "surface": "#222222",
@@ -2486,6 +2958,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/theverge/DESIGN.md"
     },
     {
+      "id": "threads",
       "slug": "threads",
       "name": "Threads",
       "category": "consumer",
@@ -2494,6 +2967,9 @@
       "theme": "light",
       "tagline": "Social app by Meta. Monochrome content-first shell, black pill buttons, hairline post rows",
       "fontStyle": "sans",
+      "fontDisplay": "system-ui",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f5f5f5",
@@ -2507,6 +2983,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/threads/DESIGN.md"
     },
     {
+      "id": "todoist",
       "slug": "todoist",
       "name": "Todoist",
       "category": "saas",
@@ -2515,6 +2992,9 @@
       "theme": "light",
       "tagline": "Task manager. Warm off-white page, Graphik headlines, single tactile red action",
       "fontStyle": "sans",
+      "fontDisplay": "Graphik",
+      "cardRadius": "15px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#fefdfc",
         "surface": "#ffffff",
@@ -2528,6 +3008,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/todoist/DESIGN.md"
     },
     {
+      "id": "together.ai",
       "slug": "together.ai",
       "name": "Together AI",
       "category": "ai",
@@ -2536,6 +3017,9 @@
       "theme": "light",
       "tagline": "Open-source AI infrastructure. Technical, blueprint-style design",
       "fontStyle": "sans",
+      "fontDisplay": "The Future",
+      "cardRadius": "8px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2549,6 +3033,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/together.ai/DESIGN.md"
     },
     {
+      "id": "uber",
       "slug": "uber",
       "name": "Uber",
       "category": "consumer",
@@ -2557,6 +3042,9 @@
       "theme": "light",
       "tagline": "Mobility platform. Bold black and white, tight type, urban energy",
       "fontStyle": "sans",
+      "fontDisplay": "UberMove",
+      "cardRadius": "12px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#efefef",
@@ -2570,6 +3058,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/uber/DESIGN.md"
     },
     {
+      "id": "v0",
       "slug": "v0",
       "name": "v0",
       "category": "ai",
@@ -2578,6 +3067,9 @@
       "theme": "light",
       "tagline": "AI app builder. Near-monochrome off-white canvas, single prompt box, tightly tracked Geist headlines",
       "fontStyle": "sans",
+      "fontDisplay": "Geist",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#fafafa",
         "surface": "#ffffff",
@@ -2591,6 +3083,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/v0/DESIGN.md"
     },
     {
+      "id": "vercel",
       "slug": "vercel",
       "name": "Vercel",
       "category": "devtools",
@@ -2599,6 +3092,9 @@
       "theme": "light",
       "tagline": "Frontend deployment platform. Black and white precision, Geist font",
       "fontStyle": "sans",
+      "fontDisplay": "Geist",
+      "cardRadius": "12px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#fafafa",
@@ -2612,6 +3108,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/vercel/DESIGN.md"
     },
     {
+      "id": "vite",
       "slug": "vite",
       "name": "Vite",
       "category": "devtools",
@@ -2620,6 +3117,9 @@
       "theme": "dark",
       "tagline": "Frontend build tool. Dark hairline-ruled cells, grainy electric-violet texture",
       "fontStyle": "sans",
+      "fontDisplay": "APK Protocol",
+      "cardRadius": "12px",
+      "btnRadius": "11px",
       "colors": {
         "canvas": "#16171d",
         "surface": "#14121a",
@@ -2633,6 +3133,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/vite/DESIGN.md"
     },
     {
+      "id": "vodafone",
       "slug": "vodafone",
       "name": "Vodafone",
       "category": "consumer",
@@ -2641,6 +3142,9 @@
       "theme": "light",
       "tagline": "Global telecom brand. Monumental uppercase display, Vodafone Red chapter bands",
       "fontStyle": "sans",
+      "fontDisplay": "Vodafone",
+      "cardRadius": "6px",
+      "btnRadius": "6px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f2f2f2",
@@ -2654,6 +3158,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/vodafone/DESIGN.md"
     },
     {
+      "id": "voltagent",
       "slug": "voltagent",
       "name": "VoltAgent",
       "category": "ai",
@@ -2662,6 +3167,9 @@
       "theme": "dark",
       "tagline": "AI agent framework. Void-black canvas, emerald accent, terminal-native",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "8px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#101010",
         "surface": "#1a1a1a",
@@ -2675,6 +3183,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/voltagent/DESIGN.md"
     },
     {
+      "id": "warp",
       "slug": "warp",
       "name": "Warp",
       "category": "devtools",
@@ -2683,6 +3192,9 @@
       "theme": "dark",
       "tagline": "Modern terminal. Dark IDE-like interface, block-based command UI",
       "fontStyle": "sans",
+      "fontDisplay": "Inter",
+      "cardRadius": "6px",
+      "btnRadius": "4px",
       "colors": {
         "canvas": "#2b2622",
         "surface": "#383330",
@@ -2696,6 +3208,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/warp/DESIGN.md"
     },
     {
+      "id": "webflow",
       "slug": "webflow",
       "name": "Webflow",
       "category": "design",
@@ -2704,6 +3217,9 @@
       "theme": "light",
       "tagline": "Visual web builder. Blue-accented, polished marketing site aesthetic",
       "fontStyle": "sans",
+      "fontDisplay": "WF Visual Sans Variable",
+      "cardRadius": "8px",
+      "btnRadius": "8px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2717,6 +3233,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/webflow/DESIGN.md"
     },
     {
+      "id": "wired",
       "slug": "wired",
       "name": "WIRED",
       "category": "consumer",
@@ -2725,6 +3242,9 @@
       "theme": "light",
       "tagline": "Tech magazine. Paper-white broadsheet density, custom serif, ink-blue links",
       "fontStyle": "serif",
+      "fontDisplay": "WiredDisplay",
+      "cardRadius": "10px",
+      "btnRadius": "10px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f5f5f5",
@@ -2738,6 +3258,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/wired/DESIGN.md"
     },
     {
+      "id": "wise",
       "slug": "wise",
       "name": "Wise",
       "category": "fintech",
@@ -2746,6 +3267,9 @@
       "theme": "light",
       "tagline": "International money transfer. Bright green accent, friendly and clear",
       "fontStyle": "sans",
+      "fontDisplay": "Wise Sans",
+      "cardRadius": "16px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#e8ebe6",
@@ -2759,6 +3283,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/wise/DESIGN.md"
     },
     {
+      "id": "x.ai",
       "slug": "x.ai",
       "name": "xAI",
       "category": "ai",
@@ -2767,6 +3292,9 @@
       "theme": "dark",
       "tagline": "Elon Musk's AI lab. Stark monochrome, futuristic minimalism",
       "fontStyle": "sans",
+      "fontDisplay": "universalSans",
+      "cardRadius": "10px",
+      "btnRadius": "9999px",
       "colors": {
         "canvas": "#0a0a0a",
         "surface": "#1a1c20",
@@ -2780,6 +3308,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/x.ai/DESIGN.md"
     },
     {
+      "id": "ysl",
       "slug": "ysl",
       "name": "Saint Laurent",
       "category": "ecommerce",
@@ -2788,6 +3317,9 @@
       "theme": "light",
       "tagline": "Luxury fashion house. Severe black-on-white storefront, small uppercase Helvetica, square corners",
       "fontStyle": "sans",
+      "fontDisplay": "Helvetica_Reg",
+      "cardRadius": "0px",
+      "btnRadius": "0px",
       "colors": {
         "canvas": "#ffffff",
         "surface": "#f6f6f6",
@@ -2801,6 +3333,7 @@
       "githubUrl": "https://github.com/bushihuaixiaohai/my-design-hub/blob/main/styles/ysl/DESIGN.md"
     },
     {
+      "id": "zapier",
       "slug": "zapier",
       "name": "Zapier",
       "category": "saas",
@@ -2809,6 +3342,9 @@
       "theme": "light",
       "tagline": "Automation platform. Warm orange, friendly illustration-driven",
       "fontStyle": "sans",
+      "fontDisplay": "Degular Display",
+      "cardRadius": "12px",
+      "btnRadius": "12px",
       "colors": {
         "canvas": "#fffefb",
         "surface": "#f8f4f0",

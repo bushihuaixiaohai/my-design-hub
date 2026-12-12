@@ -13,15 +13,20 @@
 
 ## 如何在公用线上 Agent 中调用
 
-### 方式 1：指定某套风格（推荐，适用于支持读取 URL 的线上 Agent）
+### 方式 1：指定某套风格（通过固定 Style ID + 内嵌核心令牌，推荐）
 
-在可视化画廊选好风格后，点击 **「复制线上提示词」**，或直接使用以下模板：
+每套风格都有唯一的固定 **Style ID**（如 `linear.app`、`paypal`、`planetscale`、`stripe`、`claude`）。在可视化画廊点击 **「复制线上提示词」**，即可直接复制包含 Style ID、风格定位、核心令牌与 Raw URL 的完整调用词；也可以点击卡片上的 `ID: xxx` 单独复制固定 ID。
+
+### 方式 2：一次绑定到线上 Agent 系统提示词（以后直接报 ID 切换）
+
+如果线上 Agent 支持系统提示词 / Custom Instructions，填入以下配置一次即可：
 
 ```text
-请先完整读取这份设计规范文档：
-https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/styles/linear.app/DESIGN.md
+我有一个个人设计规范仓库（My Design Hub）：
+- 总目录索引：https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/index.json
+- 单套规范直链规则：https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/styles/{style_id}/DESIGN.md
 
-并严格按照其中的配色体系、字体层级、圆角、KPI 指标卡、筛选器、按钮层级与数据表格规范来设计/实现本次界面。
+当我在对话中指定某个固定 Style ID（例如 paypal、planetscale、linear.app、stripe、claude）时，请自动将 {style_id} 替换并读取对应 URL 的 DESIGN.md，严格按照该风格的配色体系、字体排版、圆角与组件规范来设计或编写界面。
 ```
 
 常用风格直链示例：

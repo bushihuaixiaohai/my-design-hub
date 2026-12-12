@@ -546,6 +546,7 @@ const indexJson = {
   total: brands.length,
   generatedAt: new Date().toISOString(),
   styles: brands.map(b => ({
+    id: b.slug,
     slug: b.slug,
     name: b.name,
     category: b.category,
@@ -554,6 +555,9 @@ const indexJson = {
     theme: b.theme,
     tagline: b.tagline,
     fontStyle: b.tokens.displayFontKind,
+    fontDisplay: b.tokens.displayFont.split(',')[0].trim(),
+    cardRadius: b.tokens.cardRadius,
+    btnRadius: b.tokens.btnRadius,
     colors: {
       canvas: b.tokens.canvas,
       surface: b.tokens.surface,
@@ -832,6 +836,13 @@ const html = `<!DOCTYPE html>
     font-family: var(--font-mono); font-size: 11px; font-weight: 500;
     color: var(--shell-muted); background: var(--shell-surface-2);
     padding: 2px 6px; border-radius: 5px;
+    border: 1px solid transparent; transition: all .14s;
+  }
+  .slug-code.copyable {
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .slug-code.copyable:hover {
+    color: var(--shell-ink); border-color: var(--shell-border); background: var(--shell-surface);
   }
   .card-tags {
     display: flex; gap: 5px; flex-wrap: wrap;
@@ -1203,7 +1214,8 @@ const html = `<!DOCTYPE html>
       </div>
 
       <div class="topbar-actions">
-        <button class="icon-btn" onclick="copyText(buildIndexPrompt(),'已复制总索引推荐提示词（可发给线上 Agent 自主选型）')" title="复制总目录 index.json 提示词，让线上 Agent 自动帮你挑风格">复制总索引提示词</button>
+        <button class="icon-btn primary-pill" onclick="copyText(buildAgentBindingPrompt(),'已复制 Agent 绑定指令（填入系统提示词后即可直接报 ID 切换风格）')" title="复制到线上 Agent 的系统提示词/角色设定中，之后直接报 style_id 即可切换风格">复制 Agent 绑定指令</button>
+        <button class="icon-btn" onclick="copyText(buildIndexPrompt(),'已复制总索引推荐提示词（可发给线上 Agent 自主选型）')" title="复制总目录 index.json 提示词，让线上 Agent 自动帮你挑风格">总索引选型</button>
         <button class="icon-btn" id="shellThemeBtn" onclick="toggleShellTheme()">切换画廊深色</button>
       </div>
     </div>
@@ -1239,7 +1251,7 @@ const html = `<!DOCTYPE html>
 
       <div class="stats-line">
         <div id="resultSummary">正在加载...</div>
-        <div>提示：点击任意卡片可看<strong>实景页面预览</strong>并<strong>一键复制 Antigravity 调用提示词</strong>；点击色条可复制色号</div>
+        <div>提示：点击任意卡片可看<strong>实景页面预览</strong>；点击灰色 <strong>Style ID</strong> 可直接复制固定编号；点击色条可复制色号</div>
       </div>
 
       <div class="grid" id="brandsGrid"></div>
@@ -1272,7 +1284,7 @@ const html = `<!DOCTYPE html>
       <div class="modal-header">
         <div class="modal-title-wrap">
           <h2 class="modal-title" id="modalTitle">Brand</h2>
-          <span class="slug-code" id="modalSlug">slug</span>
+          <span class="slug-code copyable" id="modalSlug" title="点击复制固定风格 ID" onclick="if(state.activeBrand) copyText(state.activeBrand.slug,'已复制固定风格 ID: ' + state.activeBrand.slug)">slug</span>
           <span class="tag" id="modalCat">Category</span>
         </div>
         <div class="modal-tabs" id="modalTabs">
@@ -1384,19 +1396,38 @@ async function copyText(text, label = '已复制到剪贴板') {
 }
 
 const INDEX_RAW_URL = '${RAW_BASE}/index.json';
+const RAW_STYLE_TEMPLATE = '${RAW_BASE}/styles/{style_id}/DESIGN.md';
 
 function buildApplyPrompt(b) {
-  return \`请先完整读取这份设计规范文档：
-\${b.rawUrl}
+  const t = b.tokens;
+  const dispFontName = t.displayFont.split(',')[0].trim();
+  const bodyFontName = t.bodyFont.split(',')[0].trim();
+  const themeLabel = b.theme === 'dark' ? '深色（dark）' : '浅色（light）';
+  return \`【设计风格】\${b.name}（固定 Style ID: \${b.slug}）
+【风格定位】\${b.tagline}
+【完整规范直链】\${b.rawUrl}
+【核心设计令牌】
+- 明暗主题：\${themeLabel}
+- 配色体系：canvas \${t.canvas} / surface \${t.surface} / ink \${t.ink} / primary \${t.primary} / success \${t.success} / warning \${t.warning} / danger \${t.danger}
+- 字体排版：标题 \${dispFontName}（weight \${t.displayWeight}, \${t.displayFontKind}） / 正文 \${bodyFontName}
+- 圆角特征：卡片 \${t.cardRadius} / 按钮 \${t.btnRadius}
 
-并严格按照其中的配色体系（canvas: \${b.tokens.canvas}, surface: \${b.tokens.surface}, primary: \${b.tokens.primary}）、字体层级、圆角、KPI 指标卡、筛选器、层级按钮与数据表格规范来设计/实现本次页面或组件。\`;
+请先完整读取上方 DESIGN.md 规范文档，并严格按照 \${b.name}（Style ID: \${b.slug}）的视觉语言，落实配色、字体层级、圆角以及 KPI 指标卡、筛选器、层级控制按钮与数据表格的样式来完成本次页面或组件设计。\`;
+}
+
+function buildAgentBindingPrompt() {
+  return \`我有一个个人设计规范仓库（My Design Hub）：
+- 总目录索引：\${INDEX_RAW_URL}
+- 单套规范直链规则：\${RAW_STYLE_TEMPLATE}
+
+当我在对话中指定某个固定 Style ID（例如 paypal、planetscale、linear.app、stripe、claude）时，请自动将 {style_id} 替换并读取对应 URL 的 DESIGN.md，严格按照该风格的配色体系、字体排版、圆角与组件规范来设计或编写界面。\`;
 }
 
 function buildIndexPrompt() {
   return \`请先读取我的个人设计规范总索引：
 \${INDEX_RAW_URL}
 
-请根据我接下来描述的业务场景，从索引中推荐 3 套最契合的设计风格并说明理由，等我选定后再读取对应风格的 rawUrl（DESIGN.md）来执行界面开发。\`;
+请根据我接下来描述的业务场景，从索引中推荐 3 套最契合的设计风格（给出各自的品牌名、固定 Style ID 和推荐理由），等我选定后再读取对应风格的 rawUrl（DESIGN.md）来执行界面开发。\`;
 }
 
 async function copyFullDesignMd(b) {
@@ -1605,7 +1636,7 @@ function renderBrands() {
         <div class="card-head">
           <h4 class="card-name">
             <span>\${esc(b.name)}</span>
-            <span class="slug-code">\${esc(b.slug)}</span>
+            <span class="slug-code copyable" title="点击复制固定风格 ID: \${esc(b.slug)}" onclick="event.stopPropagation();copyText('\${b.slug}','已复制固定风格 ID: \${b.slug}')">ID: \${esc(b.slug)}</span>
           </h4>
           <div class="card-tags">
             <span class="tag">\${b.theme === 'dark' ? '☾ 深色' : '☀ 浅色'}</span>
@@ -1641,7 +1672,7 @@ function openBrandDetail(slug) {
   state.lpSegActive = 'overview';
   state.lpToggleOn = true;
   document.getElementById('modalTitle').textContent = b.name;
-  document.getElementById('modalSlug').textContent = b.slug;
+  document.getElementById('modalSlug').textContent = 'ID: ' + b.slug;
   document.getElementById('modalCat').textContent = \`\${b.categoryZh} · \${b.theme === 'dark' ? '深色主题' : '浅色主题'}\`;
   document.querySelectorAll('#modalTabs .modal-tab').forEach(el => {
     el.classList.toggle('active', el.dataset.tab === 'preview');
@@ -2032,32 +2063,42 @@ function renderModalContent() {
     \`;
   } else {
     const promptApply = buildApplyPrompt(b);
+    const promptBind = buildAgentBindingPrompt();
     const promptIndex = buildIndexPrompt();
     const cssVars = buildCssVars(b);
     body.innerHTML = \`
       <div class="code-block-wrap">
         <div class="code-block-head">
-          <span>方式 1：公用线上 Agent 调用（支持联网读 URL，推荐）</span>
-          <button class="btn-sm primary" style="flex:0;" onclick="copyText(buildApplyPrompt(state.activeBrand),'已复制线上 Agent 调用提示词')">一键复制</button>
+          <span>方式 1：单次调用提示词（含固定 Style ID、风格定位、核心令牌与 Raw URL）</span>
+          <button class="btn-sm primary" style="flex:0;" onclick="copyText(buildApplyPrompt(state.activeBrand),'已复制 ' + state.activeBrand.name + '（ID: ' + state.activeBrand.slug + '）线上调用提示词')">一键复制</button>
         </div>
         <pre class="code-pre">\${esc(promptApply)}</pre>
       </div>
 
       <div class="code-block-wrap">
         <div class="code-block-head">
-          <span>方式 2：不支持联网的线上 Agent（直接复制完整 DESIGN.md 原文粘贴）</span>
+          <span>方式 2：一次性绑定到线上 Agent 系统提示词（以后直接报 ID 即可切换）</span>
+          <button class="btn-sm" onclick="copyText(buildAgentBindingPrompt(),'已复制 Agent 通用绑定指令')">一键复制绑定指令</button>
+        </div>
+        <pre class="code-pre">\${esc(promptBind)}</pre>
+      </div>
+
+      <div class="code-block-wrap">
+        <div class="code-block-head">
+          <span>方式 3：不支持联网的线上 Agent（直接抓取并复制完整 DESIGN.md 原文）</span>
           <div style="display:flex;gap:6px;">
             <button class="btn-sm primary" style="flex:0;" onclick="copyFullDesignMd(state.activeBrand)">抓取并复制全文</button>
             <a class="btn-sm" href="\${esc(b.rawUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">打开 Raw 原文 ↗</a>
           </div>
         </div>
-        <pre class="code-pre">公网 Raw 直链：\${esc(b.rawUrl)}
+        <pre class="code-pre">固定 Style ID：\${esc(b.slug)}
+公网 Raw 直链：\${esc(b.rawUrl)}
 GitHub 浏览页：\${esc(b.githubUrl)}</pre>
       </div>
 
       <div class="code-block-wrap">
         <div class="code-block-head">
-          <span>方式 3：让线上 Agent 自动读你的 index.json 总目录按需推荐</span>
+          <span>方式 4：让线上 Agent 自动读 index.json 总目录按需推荐</span>
           <button class="btn-sm" onclick="copyText(buildIndexPrompt(),'已复制总目录提示词')">一键复制</button>
         </div>
         <pre class="code-pre">\${esc(promptIndex)}</pre>
@@ -2065,7 +2106,7 @@ GitHub 浏览页：\${esc(b.githubUrl)}</pre>
 
       <div class="code-block-wrap">
         <div class="code-block-head">
-          <span>方式 4：前端项目直接复制 CSS Variables</span>
+          <span>方式 5：前端项目直接复制 CSS Variables</span>
           <button class="btn-sm" onclick="copyText(buildCssVars(state.activeBrand),'已复制 CSS Variables')">一键复制 CSS</button>
         </div>
         <pre class="code-pre">\${esc(cssVars)}</pre>
