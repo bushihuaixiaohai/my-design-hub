@@ -1212,7 +1212,7 @@ const html = `<!DOCTYPE html>
           表单与组件图鉴 <span class="view-count">40</span>
         </a>
         <a class="view-btn" href="./bi-patterns.html" style="text-decoration:none;">
-          BI 与汇报规范 <span class="view-count">17</span>
+          BI 与汇报规范 <span class="view-count">23</span>
         </a>
         <button class="view-btn" id="tabResources" onclick="switchMainView('resources')">
           UI/UX 资源导航 <span class="view-count" id="resTotalBadge">0</span>

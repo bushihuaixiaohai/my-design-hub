@@ -16,10 +16,10 @@ const OUT_BI_JSON = path.join(REPO_ROOT, 'bi-patterns.json');
 const OUT_BI_HTML = path.join(REPO_ROOT, 'bi-patterns.html');
 
 const CATEGORIES = [
-  { id: 'all', label: '全部 BI 规范 (17)' },
+  { id: 'all', label: '全部 BI 规范 (23)' },
   { id: 'charts', label: '图表选型图鉴 (7)' },
   { id: 'palettes', label: '数据配色与语义 (3)' },
-  { id: 'layouts', label: '看板与报告骨架 (3)' },
+  { id: 'layouts', label: '看板与报告骨架 (9)' },
   { id: 'storytelling', label: '结论与洞察排版 (2)' },
   { id: 'governance', label: '口径、筛选与数值 (2)' },
 ];
@@ -211,6 +211,86 @@ const PATTERNS = [
       '文末附「数据口径与统计说明」附录区，兼顾严谨性与打印分页友好。',
     ],
     promptSnippet: '【汇报布局骨架：麦肯锡式单栏数据分析报告（ID: bi-layout-memo-report）】居中 960px~1080px 单栏阅读流：封面标题+统计周期 → 顶部三栏执行摘要 → 逐章“结论前置标题 + 左图右洞察(2:1)” → 文末口径说明，适配导出 PDF。',
+  },
+  {
+    id: 'bi-layout-dense-report',
+    name: '高密度内部深度报告（按需分大/中/小章节尺度）',
+    enName: 'Information-Dense Internal Report (Scaled Chapters)',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '信息量极大的内部周报、经营复盘、业务诊断资料：不能浪费太多大面积留白，需要按内容轻重把章节清晰分成「L1 大章 / L2 子节 / L3 细节块」，并在一屏内紧排多组数据表与洞察。',
+    specs: [
+      '三级章节视觉阶梯清晰拉开：L1 大章（全宽强调底条 + 18~20px 粗体 + 章节编号）、L2 子节（左 3px 竖线 + 14~15px 半粗 + 紧排 2~3 列数据卡片/小表）、L3 注释块（12px 浅灰眉标 + 口径说明）。',
+      '支持按阅读场景调节章节紧凑度：高密紧凑（10px 间距，一屏塞 3 倍信息）、标准深度（16px 间距）、大章强区隔（大章间 28px 留白 + 强分隔）。',
+      '配套左侧粘性小目录大纲，让密级文档在几十页内容中依然一眼能定位到目标子节。',
+    ],
+    promptSnippet: '【汇报布局骨架：高密度内部深度报告（ID: bi-layout-dense-report）】采用 L1大章（强调底条+大号编号）→ L2子节（左细竖线+紧排2~3列指标与紧凑表）→ L3细节口径的三级明确章节尺度，消除冗余空白，提高单屏信息密度并配左侧目录定位。',
+  },
+  {
+    id: 'bi-layout-pitch-deck',
+    name: '一屏一主题 · 汇报演讲模式（HTML Slide Deck）',
+    enName: 'Full-Screen Presentation Deck (1 Topic per Slide)',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '投屏给老板、评审委员会或全员做现场汇报演讲的 HTML 网页：每屏只讲 1 个核心主题（100vh / 16:9 吸附），大字号、少文字、强视觉焦点，替代传统 PPT 且能直接跑真实交互图表！',
+    specs: [
+      '每页严格占满 1 屏（100vh，居中垂直对齐），杜绝单页塞入多张表导致观众看不清；标题 ≥ 28~36px，正文 ≥ 16~20px。',
+      '4 种标准演讲页型组合：① 封面页 → ② 超大数字结论页 → ③ 单主图+底部金句聚焦页 → ④ 行动决议与排期页。',
+      '支持两种切换模式：PPT 左右翻页（键盘 ←/→ + 底部页码条 + 全屏按钮）或 滚轮整屏吸附（CSS scroll-snap-type: y mandatory）。',
+    ],
+    promptSnippet: '【汇报布局骨架：一屏一主题演讲模式（ID: bi-layout-pitch-deck / HTML Slide Deck）】采用 100vh 满屏分页结构，每屏只聚焦 1 个主题（封面 / 超大核心数字 / 单图聚焦+底部金句 / 行动决议），大字号适配投屏，内置底部页码进度条并支持键盘 ←/→ 翻页或滚轮 scroll-snap 整屏吸附。',
+  },
+  {
+    id: 'bi-layout-one-pager',
+    name: '一页纸高管速览（One-Pager · 适合截图/打印单页 A4）',
+    enName: 'Executive One-Pager (Zero-Scroll Single Sheet)',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '高管周会、投委会或发飞书/钉钉群的“一图看懂”简报：所有核心信息严控在一屏（或单张 A4 纸）内呈现，无需滚动，截图转发极方便。',
+    specs: [
+      '固定紧凑网格（16:9 或 A4 纵向比例），严控 4 大块：顶部 1 行标题与结论 → 4 个核心数字 → 左右 2 张主图 → 底部 3 条待办/风险。',
+      '每块严格限字数，杜绝内部滚动条，自带打印样式（@media print）确保一键导出单页 PDF 不分页断行。',
+    ],
+    promptSnippet: '【汇报布局骨架：一页纸高管速览（ID: bi-layout-one-pager）】严格限制在单屏/单张 A4 纸内无滚动呈现：顶部结论标题 → 4 项核心 KPI → 左右 2 张精选核心图 → 底部风险与行动条，适配整屏截图与 @media print 单页打印。',
+  },
+  {
+    id: 'bi-layout-scrollytelling',
+    name: '固定图表 + 滚动解说叙事报告（Scrollytelling）',
+    enName: 'Sticky Visual + Scrolling Narrative (Scrollytelling)',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '年度数据复盘、深度专题洞察、对外发布的互动式数据故事（参考《纽约时报》/ Apple 网页）：一侧核心图表固定吸顶，另一侧随着阅读步骤推进逐段高亮解读不同数据点。',
+    specs: [
+      '左右分栏（如左 55% position: sticky 固定图表舞台 + 右 45% 叙事卡片流）。',
+      '阅读/点击右侧不同故事步骤（步骤 1 → 步骤 2 → 步骤 3）时，左侧主图自动切换高亮焦点与批注，读者绝不会“看文字忘了图长啥样”。',
+    ],
+    promptSnippet: '【汇报布局骨架：固定图表+步进解说叙事报告（ID: bi-layout-scrollytelling）】采用左右分栏：左侧核心图表区域 position: sticky 固定不动，右侧分步叙事卡片随滚动/点击逐段切换左侧图表的高亮焦点与注释。',
+  },
+  {
+    id: 'bi-layout-compare-split',
+    name: '左右双栏并排对比复盘布局（A/B 或跨期对照）',
+    enName: 'Side-by-Side Comparison Report (Period / A-B)',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '专门用于“上期 vs 本期”、“华东 vs 华南”、“实验组 A vs 对照组 B”、“预算 vs 实际”的深度对照复盘报告。',
+    specs: [
+      '页面左右严格 50/50 对称排布，同行指标高度强制对齐，方便人眼横向直接比对。',
+      '中间嵌入醒目的「差值/胜出徽章（Delta Column）」，一眼标出哪一侧领先、领先多少百分比。',
+    ],
+    promptSnippet: '【汇报布局骨架：左右双栏对比复盘布局（ID: bi-layout-compare-split）】左右 50/50 镜像对称展示对比双方（如上期 vs 本期 / A组 vs B组），同行指标严格等高对齐，中间夹带醒目的差值（Delta）与胜出标记。',
+  },
+  {
+    id: 'bi-layout-war-room',
+    name: '三栏实时监控大屏 / 战情室布局（Command Center）',
+    enName: '3-Column Real-Time War Room / TV Dashboard',
+    category: 'layouts',
+    categoryZh: '看板与报告骨架',
+    whenToUse: '双11/大促指挥室、运维监控墙、客服实时大屏或公司展厅电视：100vw × 100vh 全屏无滚动、深色高对比，远距离 3 米外也能一眼看清实时跳动数字。',
+    specs: [
+      '经典三栏比例（左 26% 排名与结构 + 中 48% 巨型实时翻牌大数字与主趋势/地图 + 右 26% 实时事件流与告警状态）。',
+      '推荐使用深色科技主题（如 linear.app / voltagent / palantir）降低大屏眩光，顶部带实时刷新时钟与运行状态灯。',
+    ],
+    promptSnippet: '【BI 布局骨架：全屏三栏实时战情大屏（ID: bi-layout-war-room）】100vw×100vh 满屏零滚动深色三栏架构（左26%排行与占比 + 中48%超大实时核心数与主视觉 + 右26%实时动态与告警流），顶部配实时时间戳与在线状态灯。',
   },
 
   // --- 4. Data Storytelling & Report Modules (2) ---
@@ -516,7 +596,7 @@ const html = `<!DOCTYPE html>
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
         <a class="nav-pill" href="./components.html">表单与组件图鉴 (40)</a>
-        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (17)</a>
+        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (23)</a>
       </nav>
 
       <div class="skin-wrap">
@@ -578,6 +658,10 @@ const ui = {
   hmPrimary: 'margin',
   hmOverlays: ['rev'],
   hmSelectedCell: '0-0',
+  denseScale: 'compact',
+  deckSlide: 0,
+  deckNav: 'keys',
+  storyStep: 0,
 };
 
 let toastTimer = null;
@@ -636,7 +720,12 @@ function copyBiCatalogPrompt() {
 function copySingle(id) {
   const p = PATTERNS.find(x => x.id === id);
   const skin = SKINS.find(s => s.id === ui.skinId);
-  let txt = p.promptSnippet + '\\n执行要点：\\n' + p.specs.map((s,i) => \`\${i+1}. \${s}\`).join('\\n');
+  const denseMap = { compact: '高密紧凑（10px 紧排，信息密度最大）', standard: '标准深度（16px 均衡）', major: '大章强区隔（大章强视觉区分 + 子节紧凑）' };
+  const deckMap = { keys: 'PPT 左右翻页模式（键盘 ←/→ + 底部页码条）', snap: '滚轮整屏吸附模式（CSS scroll-snap-type: y mandatory）' };
+  let txt = p.promptSnippet;
+  if (id === 'bi-layout-dense-report') txt += \`\\n当前选定章节尺度：\${denseMap[ui.denseScale]}\`;
+  if (id === 'bi-layout-pitch-deck') txt += \`\\n当前选定演讲翻页方式：\${deckMap[ui.deckNav]}\`;
+  txt += '\\n执行要点：\\n' + p.specs.map((s,i) => \`\${i+1}. \${s}\`).join('\\n');
   txt += \`\\n涨跌色系约定：\${ui.polarity==='green-up'?'绿涨红跌（正向绿 / 负向红）':'红涨绿跌（正向红 / 负向绿）'}\`;
   if (skin && skin.rawUrl) {
     txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
@@ -1016,6 +1105,235 @@ function renderDemo(id) {
           <div style="padding:14px 8px;background:var(--c-surface-2);border-radius:6px;text-align:center;font-weight:600;">右侧洞察批注（1/3）</div>
         </div>
         <div style="font-size:10.5px;color:var(--c-muted);text-align:right;">附录：统计口径说明与数据更新时间 · 适配打印 PDF</div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-layout-dense-report') {
+    const gap = ui.denseScale === 'compact' ? '6px' : (ui.denseScale === 'major' ? '14px' : '10px');
+    const l1Pad = ui.denseScale === 'major' ? '10px 12px' : (ui.denseScale === 'compact' ? '5px 9px' : '7px 10px');
+    const l1Size = ui.denseScale === 'major' ? '14px' : (ui.denseScale === 'compact' ? '12px' : '13px');
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <span style="font-size:11.5px;color:var(--c-muted);font-weight:600;">按需切换章节尺度：</span>
+        <div style="display:flex;gap:4px;">
+          \${[['compact','高密紧凑'],['standard','标准深度'],['major','大章强区隔']].map(([k,l])=>\`<button class="btn btn-xs \${ui.denseScale===k?'primary':''}" onclick="ui.denseScale='\${k}';renderGrid()">\${l}</button>\`).join('')}
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:\${gap};background:var(--c-canvas);padding:10px;border-radius:var(--r-btn);border:1px solid var(--c-border);">
+        <!-- L1 Chapter Header -->
+        <div style="padding:\${l1Pad};border-radius:6px;background:color-mix(in srgb,var(--c-primary) 12%,var(--c-surface));border-left:4px solid var(--c-primary);display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:\${l1Size};color:var(--c-ink);">L1 第一大章 · Q4 区域经营深度诊断</strong>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--c-primary);font-weight:700;">CHAPTER 01</span>
+        </div>
+
+        <!-- L2 Subsections in tight 2-col grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:\${gap};">
+          <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:6px;padding:8px 10px;">
+            <div style="font-size:12px;font-weight:700;padding-left:6px;border-left:2.5px solid var(--c-primary);margin-bottom:6px;">L2 1.1 营收与毛利拆解</div>
+            <div class="num" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px;">
+              <div style="padding:4px 6px;background:var(--c-canvas);border-radius:4px;">签约 <strong>¥1,400w</strong></div>
+              <div style="padding:4px 6px;background:var(--c-canvas);border-radius:4px;">毛利 <strong style="color:\${pos};">64.2%</strong></div>
+            </div>
+            <div style="font-size:10.5px;color:var(--c-muted);margin-top:5px;">L3 口径：含税确认收入，不含退费</div>
+          </div>
+          <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:6px;padding:8px 10px;">
+            <div style="font-size:12px;font-weight:700;padding-left:6px;border-left:2.5px solid var(--c-warning);margin-bottom:6px;">L2 1.2 异常流失风险项</div>
+            <div style="font-size:11px;color:var(--c-muted);line-height:1.45;">华北中小客续费率 <strong class="num" style="color:\${neg};">-6.4%</strong>，集中于到期前 15 天未跟进客户。</div>
+            <div style="font-size:10.5px;color:var(--c-muted);margin-top:5px;">L3 负责人：客户成功部 · 截至 12/12</div>
+          </div>
+        </div>
+
+        <!-- Next L1 compact chapter indicator -->
+        <div style="padding:\${l1Pad};border-radius:6px;background:var(--c-surface);border:1px solid var(--c-border);border-left:4px solid var(--c-muted);display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:\${l1Size};">L1 第二大章 · 渠道 ROI 与投放复盘</strong>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--c-muted);">CHAPTER 02</span>
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-layout-pitch-deck') {
+    const slides = [
+      {
+        tag: 'SLIDE 01 · 封面页',
+        body: \`<div style="text-align:center;padding:18px 10px;">
+          <span class="pill">2026 Q4 经营汇报演讲</span>
+          <div style="font-size:20px;font-weight:800;margin:10px 0 6px;letter-spacing:-0.02em;">聚焦大客户留存，实现净营收 +24.6% 突破</div>
+          <div style="font-size:12px;color:var(--c-muted);">汇报人：商业分析团队 · 2026 年 12 月 · 一屏一主题演示模式</div>
+        </div>\`,
+      },
+      {
+        tag: 'SLIDE 02 · 大字核心结论页',
+        body: \`<div style="display:grid;grid-template-columns:1fr 1.3fr;gap:14px;align-items:center;padding:6px 4px;">
+          <div style="text-align:center;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--c-primary) 10%,var(--c-surface));">
+            <div style="font-size:11px;color:var(--c-muted);">Q4 净营收同比增速</div>
+            <div class="num" style="font-size:34px;font-weight:800;color:var(--c-primary);margin:4px 0;">+24.6%</div>
+            <div style="font-size:11px;font-weight:600;color:\${pos};">超额完成季度目标 12%</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;font-weight:600;">
+            <div>① 华东大区贡献 60% 核心增量</div>
+            <div>② 企业版年框续费率提升至 94%</div>
+            <div>③ 获客成本同比下降 11.8%</div>
+          </div>
+        </div>\`,
+      },
+      {
+        tag: 'SLIDE 03 · 单图聚焦页',
+        body: \`<div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13.5px;font-weight:700;">华东单区连续 4 季领跑，已成为绝对增长引擎</div>
+          <div style="display:flex;align-items:flex-end;gap:12px;height:66px;padding:6px 16px;background:var(--c-canvas);border-radius:8px;">
+            \${[['Q1',42],['Q2',58],['Q3',74],['Q4 ★',100]].map(([q,h],i)=>\`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;">
+              <div style="width:100%;height:\${h}%;border-radius:4px 4px 0 0;background:\${i===3?'var(--c-primary)':'var(--c-border)'};"></div>
+              <span style="font-size:10px;font-weight:700;color:\${i===3?'var(--c-primary)':'var(--c-muted)'};">\${q}</span>
+            </div>\`).join('')}
+          </div>
+          <div style="font-size:11.5px;color:var(--c-primary);font-weight:600;">💡 演讲金句：单页只放 1 张核心图，让全场目光锁在同一结论上。</div>
+        </div>\`,
+      },
+      {
+        tag: 'SLIDE 04 · 行动与决议页',
+        body: \`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 0;">
+          \${[['01 立即执行','复制华东大客打法至华南','负责：销售部'],['02 重点止损','优化注册→首看板漏斗','负责：产品部'],['03 预算申请','追加 Q1 生态渠道 120w','待本次决议']].map(([k,t,o])=>\`
+            <div style="padding:10px;border-radius:8px;background:var(--c-canvas);border:1px solid var(--c-border);">
+              <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--c-primary);font-weight:700;">\${k}</div>
+              <div style="font-size:12px;font-weight:700;margin:5px 0;">\${t}</div>
+              <div style="font-size:11px;color:var(--c-muted);">\${o}</div>
+            </div>
+          \`).join('')}
+        </div>\`,
+      },
+    ];
+    const cur = slides[ui.deckSlide];
+    return \`<div class="demo-box" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-xs \${ui.deckNav==='keys'?'primary':''}" onclick="ui.deckNav='keys';renderGrid()">PPT 左右翻页模式</button>
+          <button class="btn btn-xs \${ui.deckNav==='snap'?'primary':''}" onclick="ui.deckNav='snap';renderGrid()">滚轮整屏吸附 (scroll-snap)</button>
+        </div>
+        <span style="font-size:11px;font-family:var(--font-mono);color:var(--c-muted);">\${cur.tag}</span>
+      </div>
+
+      <!-- 16:9 Slide Stage -->
+      <div style="border:1.5px solid var(--c-border);border-radius:10px;background:var(--c-surface);padding:14px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,0.05);">
+        \${cur.body}
+      </div>
+
+      <!-- Bottom Presenter Control Bar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <button class="btn btn-xs" onclick="ui.deckSlide=(ui.deckSlide+3)%4;renderGrid()">◀ 上一屏</button>
+        <div style="flex:1;display:flex;align-items:center;gap:6px;">
+          <div style="flex:1;height:4px;background:var(--c-surface-2);border-radius:99px;overflow:hidden;">
+            <div style="width:\${((ui.deckSlide+1)/4)*100}%;height:100%;background:var(--c-primary);transition:width .2s;"></div>
+          </div>
+          <span class="num" style="font-size:11.5px;font-weight:700;color:var(--c-muted);">\${ui.deckSlide+1} / 4</span>
+        </div>
+        <button class="btn btn-xs primary" onclick="ui.deckSlide=(ui.deckSlide+1)%4;renderGrid()">下一屏 ▶</button>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-layout-one-pager') {
+    return \`<div class="demo-box" style="background:var(--c-canvas);padding:10px;">
+      <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:11px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--c-primary);padding-bottom:5px;">
+          <strong>一页纸经营简报 · 2026 W50</strong>
+          <span class="pill">单屏无滚动 · 适合截图/打印 A4</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+          \${[['GMV','¥140w','+18%'],['毛利','64%','+2pt'],['活跃','4.8k','+6%'],['告警','2项','需处理']].map(x=>\`
+            <div style="padding:6px;border:1px solid var(--c-border);border-radius:5px;background:var(--c-canvas);">
+              <div style="font-size:10px;color:var(--c-muted);">\${x[0]}</div>
+              <div class="num" style="font-weight:700;font-size:13px;">\${x[1]} <span style="font-size:10px;color:var(--c-primary);">\${x[2]}</span></div>
+            </div>
+          \`).join('')}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div style="padding:14px 8px;border:1px solid var(--c-border);border-radius:5px;text-align:center;color:var(--c-muted);">核心趋势图 A（左）</div>
+          <div style="padding:14px 8px;border:1px solid var(--c-border);border-radius:5px;text-align:center;color:var(--c-muted);">结构对比图 B（右）</div>
+        </div>
+        <div style="padding:6px 8px;border-radius:5px;background:var(--c-surface-2);display:flex;justify-content:space-between;font-size:10.5px;">
+          <span><strong>本周 3 条核心动作：</strong>① 推进华东大客签约 ② 修复支付超时 ③ 复盘 SMB 转化</span>
+        </div>
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-layout-scrollytelling') {
+    const steps = [
+      { idx: 0, title: '阶段 1 · Q1 起步蓄力', desc: '新产品上线初期，靠自然口碑缓慢爬坡至 ¥420w。', hi: 0 },
+      { idx: 1, title: '阶段 2 · Q3 拐点爆发', desc: '企业版发布叠加生态渠道发力，单季跃升 +52%。', hi: 2 },
+      { idx: 2, title: '阶段 3 · Q4 站稳高点', desc: '老客续费率达 94%，营收突破 ¥1,400w 新高。', hi: 3 },
+    ];
+    const cur = steps[ui.storyStep];
+    const heights = [34, 48, 76, 100];
+    const labels = ['Q1','Q2','Q3','Q4'];
+    return \`<div class="demo-box" style="display:grid;grid-template-columns:1.1fr 1fr;gap:10px;align-items:stretch;">
+      <div style="padding:10px 12px;border-radius:var(--r-btn);background:var(--c-canvas);border:1px solid var(--c-border);display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-size:10.5px;font-family:var(--font-mono);color:var(--c-primary);font-weight:700;">PINNED CHART · 固定舞台</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;height:78px;padding-top:10px;">
+          \${heights.map((h,i)=>\`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;">
+            <div style="width:100%;height:\${h}%;border-radius:4px 4px 0 0;transition:all .2s;background:\${i===cur.hi?'var(--c-primary)':'var(--c-border)'};"></div>
+            <span style="font-size:10px;font-weight:\${i===cur.hi?700:500};color:\${i===cur.hi?'var(--c-primary)':'var(--c-muted)'};">\${labels[i]}</span>
+          </div>\`).join('')}
+        </div>
+        <div style="font-size:11px;color:var(--c-muted);margin-top:6px;">当前高亮：<strong>\${labels[cur.hi]}</strong>（点击右侧步骤切换）</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        \${steps.map(s=>\`<div onclick="ui.storyStep=\${s.idx};renderGrid()" style="padding:7px 9px;border-radius:6px;cursor:pointer;border:1px solid \${ui.storyStep===s.idx?'var(--c-primary)':'var(--c-border)'};background:\${ui.storyStep===s.idx?'color-mix(in srgb,var(--c-primary) 10%,var(--c-surface))':'var(--c-surface)'};">
+          <div style="font-size:11.5px;font-weight:700;color:\${ui.storyStep===s.idx?'var(--c-primary)':'var(--c-ink)'};">\${s.title}</div>
+          <div style="font-size:11px;color:var(--c-muted);margin-top:2px;line-height:1.4;">\${s.desc}</div>
+        </div>\`).join('')}
+      </div>
+    </div>\`;
+  }
+
+  if (id === 'bi-layout-compare-split') {
+    const metrics = [
+      ['签约总额', '¥1,120 万', '+25.0%', '¥1,400 万', true],
+      ['新客转化率', '4.1%', '+0.7pt', '4.8%', true],
+      ['获客成本 CAC', '¥2,400', '-12.5%', '¥2,100', true],
+      ['中小客续费率', '86.0%', '-4.2pt', '81.8%', false],
+    ];
+    return \`<div class="demo-box" style="padding:0;overflow:hidden;font-size:12px;">
+      <div style="display:grid;grid-template-columns:1fr 84px 1fr;background:var(--c-surface-2);border-bottom:1px solid var(--c-border);font-weight:700;text-align:center;padding:8px 10px;">
+        <span>对照组 · 2026 Q3</span><span style="color:var(--c-primary);">差值 Δ</span><span>本期 · 2026 Q4</span>
+      </div>
+      \${metrics.map(([name, left, delta, right, good]) => \`
+        <div style="display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;padding:8px 10px;border-bottom:1px solid var(--c-border);">
+          <div style="display:flex;justify-content:space-between;padding-right:10px;"><span style="color:var(--c-muted);">\${name}</span><strong class="num">\${left}</strong></div>
+          <div style="text-align:center;"><span class="num" style="padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;background:color-mix(in srgb,\${good?pos:neg} 14%,var(--c-surface));color:\${good?pos:neg};">\${delta}</span></div>
+          <div style="display:flex;justify-content:space-between;padding-left:10px;"><strong class="num" style="color:var(--c-ink);">\${right}</strong><span style="color:var(--c-muted);">\${name}</span></div>
+        </div>
+      \`).join('')}
+    </div>\`;
+  }
+
+  if (id === 'bi-layout-war-room') {
+    return \`<div style="background:#0b1020;color:#e5edf7;border-radius:var(--r-card);padding:12px;border:1px solid #1e2a45;font-size:11px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #1e2a45;">
+        <strong style="letter-spacing:0.06em;color:#60a5fa;">◉ 实时经营指挥中心 · WAR ROOM</strong>
+        <span class="num" style="color:#34d399;">● LIVE · 02:45:18</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;">
+        <div style="background:#11192e;border:1px solid #1e2a45;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:5px;">
+          <div style="color:#94a3b8;font-weight:600;">左栏 · 区域实时排行</div>
+          <div class="num" style="display:flex;justify-content:space-between;"><span>1. 华东</span><strong style="color:#60a5fa;">¥482w</strong></div>
+          <div class="num" style="display:flex;justify-content:space-between;"><span>2. 华南</span><strong>¥340w</strong></div>
+          <div class="num" style="display:flex;justify-content:space-between;"><span>3. 华北</span><strong>¥265w</strong></div>
+        </div>
+        <div style="background:#11192e;border:1px solid #2563eb;border-radius:6px;padding:10px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px;">
+          <div style="color:#94a3b8;">中栏 · 今日实时 GMV</div>
+          <div class="num" style="font-size:24px;font-weight:800;color:#ffffff;letter-spacing:0.02em;">¥12,845,920</div>
+          <div style="color:#34d399;font-weight:600;">目标达成率 108.4% ↑</div>
+        </div>
+        <div style="background:#11192e;border:1px solid #1e2a45;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:5px;">
+          <div style="color:#94a3b8;font-weight:600;">右栏 · 实时告警流</div>
+          <div style="color:#34d399;">● 支付成功率 99.9%</div>
+          <div style="color:#fbbf24;">▲ 华南库存余 12%</div>
+          <div style="color:#60a5fa;">● 新增企业大单 +1</div>
+        </div>
       </div>
     </div>\`;
   }

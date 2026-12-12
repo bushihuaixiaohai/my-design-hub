@@ -997,7 +997,7 @@ const html = `<!DOCTYPE html>
       <nav class="nav-pills">
         <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
         <a class="nav-pill active" href="./components.html">表单与组件图鉴 (40)</a>
-        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (17)</a>
+        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报规范 (23)</a>
       </nav>
 
       <div class="skin-wrap">

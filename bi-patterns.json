@@ -3,8 +3,8 @@
   "branch": "main",
   "rawUrl": "https://raw.githubusercontent.com/bushihuaixiaohai/my-design-hub/main/bi-patterns.json",
   "galleryUrl": "https://bushihuaixiaohai.github.io/my-design-hub/bi-patterns.html",
-  "total": 17,
-  "generatedAt": "2026-12-12T18:40:21.063Z",
+  "total": 23,
+  "generatedAt": "2026-12-12T18:46:58.230Z",
   "palettes": {
     "categorical": [
       "#2563eb",
@@ -230,6 +230,86 @@
         "文末附「数据口径与统计说明」附录区，兼顾严谨性与打印分页友好。"
       ],
       "promptSnippet": "【汇报布局骨架：麦肯锡式单栏数据分析报告（ID: bi-layout-memo-report）】居中 960px~1080px 单栏阅读流：封面标题+统计周期 → 顶部三栏执行摘要 → 逐章“结论前置标题 + 左图右洞察(2:1)” → 文末口径说明，适配导出 PDF。"
+    },
+    {
+      "id": "bi-layout-dense-report",
+      "name": "高密度内部深度报告（按需分大/中/小章节尺度）",
+      "enName": "Information-Dense Internal Report (Scaled Chapters)",
+      "category": "layouts",
+      "categoryZh": "看板与报告骨架",
+      "whenToUse": "信息量极大的内部周报、经营复盘、业务诊断资料：不能浪费太多大面积留白，需要按内容轻重把章节清晰分成「L1 大章 / L2 子节 / L3 细节块」，并在一屏内紧排多组数据表与洞察。",
+      "specs": [
+        "三级章节视觉阶梯清晰拉开：L1 大章（全宽强调底条 + 18~20px 粗体 + 章节编号）、L2 子节（左 3px 竖线 + 14~15px 半粗 + 紧排 2~3 列数据卡片/小表）、L3 注释块（12px 浅灰眉标 + 口径说明）。",
+        "支持按阅读场景调节章节紧凑度：高密紧凑（10px 间距，一屏塞 3 倍信息）、标准深度（16px 间距）、大章强区隔（大章间 28px 留白 + 强分隔）。",
+        "配套左侧粘性小目录大纲，让密级文档在几十页内容中依然一眼能定位到目标子节。"
+      ],
+      "promptSnippet": "【汇报布局骨架：高密度内部深度报告（ID: bi-layout-dense-report）】采用 L1大章（强调底条+大号编号）→ L2子节（左细竖线+紧排2~3列指标与紧凑表）→ L3细节口径的三级明确章节尺度，消除冗余空白，提高单屏信息密度并配左侧目录定位。"
+    },
+    {
+      "id": "bi-layout-pitch-deck",
+      "name": "一屏一主题 · 汇报演讲模式（HTML Slide Deck）",
+      "enName": "Full-Screen Presentation Deck (1 Topic per Slide)",
+      "category": "layouts",
+      "categoryZh": "看板与报告骨架",
+      "whenToUse": "投屏给老板、评审委员会或全员做现场汇报演讲的 HTML 网页：每屏只讲 1 个核心主题（100vh / 16:9 吸附），大字号、少文字、强视觉焦点，替代传统 PPT 且能直接跑真实交互图表！",
+      "specs": [
+        "每页严格占满 1 屏（100vh，居中垂直对齐），杜绝单页塞入多张表导致观众看不清；标题 ≥ 28~36px，正文 ≥ 16~20px。",
+        "4 种标准演讲页型组合：① 封面页 → ② 超大数字结论页 → ③ 单主图+底部金句聚焦页 → ④ 行动决议与排期页。",
+        "支持两种切换模式：PPT 左右翻页（键盘 ←/→ + 底部页码条 + 全屏按钮）或 滚轮整屏吸附（CSS scroll-snap-type: y mandatory）。"
+      ],
+      "promptSnippet": "【汇报布局骨架：一屏一主题演讲模式（ID: bi-layout-pitch-deck / HTML Slide Deck）】采用 100vh 满屏分页结构，每屏只聚焦 1 个主题（封面 / 超大核心数字 / 单图聚焦+底部金句 / 行动决议），大字号适配投屏，内置底部页码进度条并支持键盘 ←/→ 翻页或滚轮 scroll-snap 整屏吸附。"
+    },
+    {
+      "id": "bi-layout-one-pager",
+      "name": "一页纸高管速览（One-Pager · 适合截图/打印单页 A4）",
+      "enName": "Executive One-Pager (Zero-Scroll Single Sheet)",
+      "category": "layouts",
+      "categoryZh": "看板与报告骨架",
+      "whenToUse": "高管周会、投委会或发飞书/钉钉群的“一图看懂”简报：所有核心信息严控在一屏（或单张 A4 纸）内呈现，无需滚动，截图转发极方便。",
+      "specs": [
+        "固定紧凑网格（16:9 或 A4 纵向比例），严控 4 大块：顶部 1 行标题与结论 → 4 个核心数字 → 左右 2 张主图 → 底部 3 条待办/风险。",
+        "每块严格限字数，杜绝内部滚动条，自带打印样式（@media print）确保一键导出单页 PDF 不分页断行。"
+      ],
+      "promptSnippet": "【汇报布局骨架：一页纸高管速览（ID: bi-layout-one-pager）】严格限制在单屏/单张 A4 纸内无滚动呈现：顶部结论标题 → 4 项核心 KPI → 左右 2 张精选核心图 → 底部风险与行动条，适配整屏截图与 @media print 单页打印。"
+    },
+    {
+      "id": "bi-layout-scrollytelling",
+      "name": "固定图表 + 滚动解说叙事报告（Scrollytelling）",
+      "enName": "Sticky Visual + Scrolling Narrative (Scrollytelling)",
+      "category": "layouts",
+      "categoryZh": "看板与报告骨架",
+      "whenToUse": "年度数据复盘、深度专题洞察、对外发布的互动式数据故事（参考《纽约时报》/ Apple 网页）：一侧核心图表固定吸顶，另一侧随着阅读步骤推进逐段高亮解读不同数据点。",
+      "specs": [
+        "左右分栏（如左 55% position: sticky 固定图表舞台 + 右 45% 叙事卡片流）。",
+        "阅读/点击右侧不同故事步骤（步骤 1 → 步骤 2 → 步骤 3）时，左侧主图自动切换高亮焦点与批注，读者绝不会“看文字忘了图长啥样”。"
+      ],
+      "promptSnippet": "【汇报布局骨架：固定图表+步进解说叙事报告（ID: bi-layout-scrollytelling）】采用左右分栏：左侧核心图表区域 position: sticky 固定不动，右侧分步叙事卡片随滚动/点击逐段切换左侧图表的高亮焦点与注释。"
+    },
+    {
+      "id": "bi-layout-compare-split",
+      "name": "左右双栏并排对比复盘布局（A/B 或跨期对照）",
+      "enName": "Side-by-Side Comparison Report (Period / A-B)",
+      "category": "layouts",
+      "categoryZh": "看板与报告骨架",
+      "whenToUse": "专门用于“上期 vs 本期”、“华东 vs 华南”、“实验组 A vs 对照组 B”、“预算 vs 实际”的深度对照复盘报告。",
+      "specs": [
+        "页面左右严格 50/50 对称排布，同行指标高度强制对齐，方便人眼横向直接比对。",
+        "中间嵌入醒目的「差值/胜出徽章（Delta Column）」，一眼标出哪一侧领先、领先多少百分比。"
+      ],
+      "promptSnippet": "【汇报布局骨架：左右双栏对比复盘布局（ID: bi-layout-compare-split）】左右 50/50 镜像对称展示对比双方（如上期 vs 本期 / A组 vs B组），同行指标严格等高对齐，中间夹带醒目的差值（Delta）与胜出标记。"
+    },
+    {
+      "id": "bi-layout-war-room",
+      "name": "三栏实时监控大屏 / 战情室布局（Command Center）",
+      "enName": "3-Column Real-Time War Room / TV Dashboard",
+      "category": "layouts",
+      "categoryZh": "看板与报告骨架",
+      "whenToUse": "双11/大促指挥室、运维监控墙、客服实时大屏或公司展厅电视：100vw × 100vh 全屏无滚动、深色高对比，远距离 3 米外也能一眼看清实时跳动数字。",
+      "specs": [
+        "经典三栏比例（左 26% 排名与结构 + 中 48% 巨型实时翻牌大数字与主趋势/地图 + 右 26% 实时事件流与告警状态）。",
+        "推荐使用深色科技主题（如 linear.app / voltagent / palantir）降低大屏眩光，顶部带实时刷新时钟与运行状态灯。"
+      ],
+      "promptSnippet": "【BI 布局骨架：全屏三栏实时战情大屏（ID: bi-layout-war-room）】100vw×100vh 满屏零滚动深色三栏架构（左26%排行与占比 + 中48%超大实时核心数与主视觉 + 右26%实时动态与告警流），顶部配实时时间戳与在线状态灯。"
     },
     {
       "id": "bi-exec-summary",
