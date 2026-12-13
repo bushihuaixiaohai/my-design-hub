@@ -675,6 +675,13 @@ const html = `<!DOCTYPE html>
   .topbar-actions {
     display: flex; align-items: center; gap: 8px;
   }
+  .skin-wrap { display: flex; align-items: center; gap: 8px; }
+  .skin-label { font-size: 12px; color: var(--shell-muted); font-weight: 600; }
+  .skin-select {
+    height: 36px; padding: 0 10px; border-radius: 8px;
+    border: 1px solid var(--shell-border); background: var(--shell-surface); color: var(--shell-ink);
+    font-size: 12.5px; max-width: 240px; cursor: pointer; outline: none;
+  }
   .icon-btn {
     border: 1px solid var(--shell-border); background: var(--shell-surface);
     color: var(--shell-ink); border-radius: 9px; height: 36px; padding: 0 12px;
@@ -1224,9 +1231,9 @@ const html = `<!DOCTYPE html>
         </button>
       </nav>
 
-      <div class="topbar-actions">
-        <button class="icon-btn primary-pill" onclick="copyText(buildAgentBindingPrompt(),'已复制 Agent 绑定指令（填入系统提示词后即可直接报 ID 切换风格）')" title="复制到线上 Agent 的系统提示词/角色设定中，之后直接报 style_id 即可切换风格">Agent 绑定指令</button>
-        <button class="icon-btn" id="shellThemeBtn" onclick="toggleShellTheme()">切换深色</button>
+      <div class="skin-wrap">
+        <span class="skin-label">皮肤：</span>
+        <select id="skinSelect" class="skin-select" onchange="applyShellSkin(this.value)"></select>
       </div>
     </div>
   </header>
@@ -1234,6 +1241,13 @@ const html = `<!DOCTYPE html>
   <main class="container">
     <!-- BRANDS VIEW -->
     <section id="brandsView">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 16px;border-radius:12px;background:var(--shell-surface);border:1px solid var(--shell-border);font-size:12.5px;color:var(--shell-muted);">
+        <span>收录 134 套大厂品牌 DESIGN.md 设计规范，点击卡片可看实景工作台预览；将「Agent 绑定指令」粘贴一次到线上 Agent 系统提示词即可直接报 ID 切换风格。</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="icon-btn primary-pill" style="height:32px;font-size:12px;" onclick="copyText(buildAgentBindingPrompt(),'已复制 Agent 绑定指令（填入系统提示词后即可直接报 ID 切换风格）')">复制 Agent 绑定指令</button>
+          <button class="icon-btn" style="height:32px;font-size:12px;" onclick="copyText(buildIndexPrompt(),'已复制总索引推荐提示词')">总索引选型</button>
+        </div>
+      </div>
       <div class="controls-bar">
         <div class="search-wrap">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -1481,10 +1495,46 @@ function buildCssVars(b) {
   return lines.join('\\n');
 }
 
+function hexLum(hex) {
+  const n = parseInt((hex || '#ffffff').replace('#',''), 16);
+  return 0.299*((n>>16)&255) + 0.587*((n>>8)&255) + 0.114*(n&255);
+}
+
+function applyShellSkin(id, silent = false) {
+  try { localStorage.setItem('mdh_skin_id', id); } catch {}
+  const r = document.documentElement.style;
+  if (id === '__neutral__' || !id) {
+    document.documentElement.setAttribute('data-shell-theme', 'light');
+    ['--shell-bg','--shell-surface','--shell-surface-2','--shell-ink','--shell-muted','--shell-border','--shell-accent','--shell-accent-ink'].forEach(k => r.removeProperty(k));
+    return;
+  }
+  if (id === '__dark__') {
+    document.documentElement.setAttribute('data-shell-theme', 'dark');
+    ['--shell-bg','--shell-surface','--shell-surface-2','--shell-ink','--shell-muted','--shell-border','--shell-accent','--shell-accent-ink'].forEach(k => r.removeProperty(k));
+    return;
+  }
+  const b = BRANDS.find(x => x.slug === id);
+  if (!b) return;
+  const t = b.tokens;
+  const isDark = b.theme === 'dark';
+  document.documentElement.setAttribute('data-shell-theme', isDark ? 'dark' : 'light');
+  r.setProperty('--shell-bg', t.canvas);
+  r.setProperty('--shell-surface', t.surface);
+  r.setProperty('--shell-surface-2', isDark ? 'color-mix(in srgb, ' + t.surface + ' 82%, #ffffff)' : 'color-mix(in srgb, ' + t.surface + ' 94%, #000000)');
+  r.setProperty('--shell-ink', t.ink);
+  r.setProperty('--shell-muted', 'color-mix(in srgb, ' + t.ink + ' 62%, ' + t.canvas + ')');
+  r.setProperty('--shell-border', isDark ? 'color-mix(in srgb, ' + t.canvas + ' 82%, #ffffff)' : 'color-mix(in srgb, ' + t.canvas + ' 86%, #000000)');
+  r.setProperty('--shell-accent', t.primary);
+  r.setProperty('--shell-accent-ink', hexLum(t.primary) > 155 ? '#0b0c0e' : '#ffffff');
+  if (!silent) showToast('已全站同步切换为 ' + b.name + ' 视觉皮肤');
+}
+
 function toggleShellTheme() {
   const isDark = document.documentElement.getAttribute('data-shell-theme') === 'dark';
-  document.documentElement.setAttribute('data-shell-theme', isDark ? 'light' : 'dark');
-  document.getElementById('shellThemeBtn').textContent = isDark ? '切换画廊深色' : '切换画廊浅色';
+  const next = isDark ? '__neutral__' : '__dark__';
+  const sel = document.getElementById('skinSelect');
+  if (sel) sel.value = next;
+  applyShellSkin(next, true);
 }
 
 function switchMainView(v) {
@@ -1778,7 +1828,7 @@ function renderModalContent() {
           <button class="seg-btn \${state.previewMode==='marketing'?'active':''}" onclick="setPreviewMode('marketing')">仅营销页 Hero</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn-sm" style="flex:0;" onclick="try{localStorage.setItem('mdh_skin_id','\${b.slug}');}catch{};showToast('已将 \${esc(b.name)} 设为全站皮肤（切到组件/BI/动效页自动生效）')">设为全站预览皮肤</button>
+          <button class="btn-sm" style="flex:0;" onclick="const sel=document.getElementById('skinSelect');if(sel)sel.value='\${b.slug}';applyShellSkin('\${b.slug}');">设为全站预览皮肤</button>
           <button class="btn-sm primary" style="flex:0;" onclick="copyBrandPrompt('\${b.slug}')">一键复制 \${esc(b.name)} 调用提示词</button>
         </div>
       </div>
@@ -2242,6 +2292,21 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Init
+const skinSel = document.getElementById('skinSelect');
+if (skinSel) {
+  skinSel.innerHTML = [
+    '<option value="__neutral__">默认清爽浅色（推荐）</option>',
+    '<option value="__dark__">默认极简深色</option>',
+    ...BRANDS.map(b => \`<option value="\${b.slug}">\${esc(b.name)} (\${b.slug}) · \${b.theme==='dark'?'深色':'浅色'}</option>\`)
+  ].join('');
+  try {
+    const saved = localStorage.getItem('mdh_skin_id');
+    if (saved && [...skinSel.options].some(o => o.value === saved)) {
+      skinSel.value = saved;
+      applyShellSkin(saved, true);
+    }
+  } catch {}
+}
 document.getElementById('brandsTotalBadge').textContent = BRANDS.length;
 document.getElementById('resTotalBadge').textContent = RESOURCES.reduce((sum, s) => sum + s.items.length, 0);
 document.getElementById('favCount').textContent = state.favorites.size;
