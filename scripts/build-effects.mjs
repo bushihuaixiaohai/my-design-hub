@@ -174,27 +174,32 @@ const html = `<!DOCTYPE html>
     backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1460px; margin: 0 auto; padding: 13px 24px;
+    max-width: 1460px; margin: 0 auto; padding: 12px 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   }
-  .brand-title { display: flex; align-items: center; gap: 11px; }
+  .brand-title { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
   .brand-mark {
     width: 34px; height: 34px; border-radius: 9px;
-    background: linear-gradient(135deg, #6366f1, #22d3ee); color: #fff;
-    display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    background: linear-gradient(135deg, #4f46e5, #0891b2); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
   }
-  .brand-title h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
-  .brand-title p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .brand-title h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-title p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
   .nav-pills {
     display: inline-flex; background: var(--surface-2);
     border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap;
   }
   .nav-pill {
     text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600;
-    padding: 7px 12px; border-radius: 7px; transition: all .15s;
+    padding: 6px 11px; border-radius: 7px; transition: all .15s;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   }
   .nav-pill:hover { color: var(--ink); }
-  .nav-pill.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+  .nav-pill.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .nav-count {
+    font-size: 10.5px; padding: 1px 6px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); font-weight: 600;
+  }
 
   .container { max-width: 1460px; margin: 0 auto; padding: 20px 24px 104px; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
@@ -337,24 +342,25 @@ const html = `<!DOCTYPE html>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-title">
-        <div class="brand-mark">FX</div>
+      <a class="brand-title" href="./index.html">
+        <div class="brand-mark">DH</div>
         <div>
-          <h1>视觉风格与动效可视化词典</h1>
-          <p>7 大类 · 72 个专业 UI 术语现场可玩样板 · 一键复制给线上 Agent</p>
+          <h1>My Design Hub</h1>
+          <p>${REPO_OWNER} · 个人设计规范中心</p>
         </div>
-      </div>
+      </a>
 
       <nav class="nav-pills">
-        <a class="nav-pill" href="./index.html">134 品牌规范</a>
-        <a class="nav-pill" href="./components.html">表单与组件 (45)</a>
-        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报 (36)</a>
-        <a class="nav-pill active" href="./effects.html">视觉与动效词典 (72)</a>
+        <a class="nav-pill" href="./index.html">品牌风格 <span class="nav-count">134</span></a>
+        <a class="nav-pill" href="./components.html">表单与组件 <span class="nav-count">45</span></a>
+        <a class="nav-pill" href="./bi-patterns.html">BI 与汇报 <span class="nav-count">36</span></a>
+        <a class="nav-pill active" href="./effects.html">视觉与动效 <span class="nav-count">72</span></a>
+        <a class="nav-pill" href="./index.html#resources">UI/UX 资源 <span class="nav-count">426</span></a>
       </nav>
 
       <div style="display:flex;gap:8px;">
         <button class="btn" onclick="copyText('请先读取我的视觉风格与动效词典：${RAW_BASE}/effects.json，按我在对话中指定的固定效果 ID（如 fx-bento-grid、fx-glassmorphism、fx-magnetic-button、fx-scroll-snap）精确实现对应前端视觉或动效。','已复制 72 项词典 JSON 索引提示词')">复制词典索引</button>
-        <button class="btn" id="themeBtn" onclick="toggleTheme()">切换深色背景</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">切换深色</button>
       </div>
     </div>
   </header>

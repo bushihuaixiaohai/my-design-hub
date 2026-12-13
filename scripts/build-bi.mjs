@@ -670,30 +670,35 @@ const html = `<!DOCTYPE html>
     border-bottom: 1px solid var(--c-border);
   }
   .topbar-inner {
-    max-width: 1440px; margin: 0 auto; padding: 13px 24px;
+    max-width: 1460px; margin: 0 auto; padding: 12px 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   }
-  .brand-title { display: flex; align-items: center; gap: 11px; }
+  .brand-title { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
   .brand-mark {
-    width: 34px; height: 34px; border-radius: var(--r-btn);
-    background: var(--c-primary); color: var(--c-on-primary);
-    display: grid; place-items: center; font-weight: 700; font-size: 13px;
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #4f46e5, #0891b2); color: #ffffff;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
   }
-  .brand-title h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
-  .brand-title p { margin: 2px 0 0; font-size: 12px; color: var(--c-muted); }
+  .brand-title h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-title p { margin: 2px 0 0; font-size: 11.5px; color: var(--c-muted); }
 
   .nav-pills {
     display: inline-flex; background: var(--c-surface-2);
     border: 1px solid var(--c-border); border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap;
   }
   .nav-pill {
-    text-decoration: none; color: var(--c-muted); font-size: 13px; font-weight: 600;
-    padding: 7px 13px; border-radius: 7px; transition: all .15s;
+    text-decoration: none; color: var(--c-muted); font-size: 12.5px; font-weight: 600;
+    padding: 6px 11px; border-radius: 7px; transition: all .15s;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   }
   .nav-pill:hover { color: var(--c-ink); }
   .nav-pill.active {
     background: var(--c-surface); color: var(--c-ink);
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .nav-count {
+    font-size: 10.5px; padding: 1px 6px; border-radius: 999px;
+    background: var(--c-surface-2); color: var(--c-muted); font-weight: 600;
   }
   .skin-wrap { display: flex; align-items: center; gap: 8px; }
   .skin-label { font-size: 12px; color: var(--c-muted); font-weight: 600; }
@@ -812,23 +817,24 @@ const html = `<!DOCTYPE html>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-title">
-        <div class="brand-mark">BI</div>
+      <a class="brand-title" href="./index.html">
+        <div class="brand-mark">DH</div>
         <div>
-          <h1>BI 看板与数据分析汇报规范</h1>
-          <p>图表选型 · 焦点配色 · 看板骨架 · 麦肯锡结论排版 · IBCS 口径与数字规范</p>
+          <h1>My Design Hub</h1>
+          <p>${REPO_OWNER} · 个人设计规范中心</p>
         </div>
-      </div>
+      </a>
 
       <nav class="nav-pills">
-        <a class="nav-pill" href="./index.html">134 品牌设计规范</a>
-        <a class="nav-pill" href="./components.html">表单与组件图鉴 (45)</a>
-        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报规范 (36)</a>
-        <a class="nav-pill" href="./effects.html">视觉与动效词典 (72)</a>
+        <a class="nav-pill" href="./index.html">品牌风格 <span class="nav-count">134</span></a>
+        <a class="nav-pill" href="./components.html">表单与组件 <span class="nav-count">45</span></a>
+        <a class="nav-pill active" href="./bi-patterns.html">BI 与汇报 <span class="nav-count">36</span></a>
+        <a class="nav-pill" href="./effects.html">视觉与动效 <span class="nav-count">72</span></a>
+        <a class="nav-pill" href="./index.html#resources">UI/UX 资源 <span class="nav-count">426</span></a>
       </nav>
 
       <div class="skin-wrap">
-        <span class="skin-label">套用品牌皮肤：</span>
+        <span class="skin-label">皮肤：</span>
         <select id="skinSelect" class="skin-select" onchange="applySkin(this.value)"></select>
       </div>
     </div>

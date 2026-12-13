@@ -633,41 +633,43 @@ const html = `<!DOCTYPE html>
   }
   .topbar-inner {
     max-width: 1460px; margin: 0 auto;
-    padding: 14px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
     flex-wrap: wrap;
   }
   .brand-title {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit;
   }
   .brand-mark {
     width: 34px; height: 34px; border-radius: 9px;
-    background: var(--shell-accent); color: var(--shell-accent-ink);
-    display: grid; place-items: center; font-weight: 700; font-size: 14px;
-    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, #4f46e5, #0891b2); color: #ffffff;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    letter-spacing: -0.04em; flex-shrink: 0;
   }
   .brand-title h1 {
-    margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em;
+    margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em;
     display: flex; align-items: center; gap: 8px;
   }
   .brand-title p {
-    margin: 2px 0 0; font-size: 12px; color: var(--shell-muted);
+    margin: 2px 0 0; font-size: 11.5px; color: var(--shell-muted);
   }
   .view-switch {
     display: inline-flex; background: var(--shell-surface-2);
-    border: 1px solid var(--shell-border); border-radius: 10px; padding: 3px; gap: 3px;
+    border: 1px solid var(--shell-border); border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap;
   }
   .view-btn {
     border: none; background: transparent; color: var(--shell-muted);
-    padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    padding: 6px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
     cursor: pointer; transition: all .16s ease; display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none; white-space: nowrap;
   }
+  .view-btn:hover { color: var(--shell-ink); }
   .view-btn.active {
     background: var(--shell-surface); color: var(--shell-ink);
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
   }
   .view-count {
-    font-size: 11px; padding: 1px 6px; border-radius: 999px;
+    font-size: 10.5px; padding: 1px 6px; border-radius: 999px;
     background: var(--shell-surface-2); color: var(--shell-muted); font-weight: 600;
   }
   .topbar-actions {
@@ -1196,36 +1198,35 @@ const html = `<!DOCTYPE html>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-title">
+      <a class="brand-title" href="./index.html">
         <div class="brand-mark">DH</div>
         <div>
           <h1>My Design Hub</h1>
-          <p>${REPO_OWNER}/${REPO_NAME} · 面向线上 Agent 的设计规范仓库 &amp; 实景选型画廊</p>
+          <p>${REPO_OWNER} · 个人设计规范中心</p>
         </div>
-      </div>
+      </a>
 
-      <div class="view-switch">
+      <nav class="view-switch">
         <button class="view-btn active" id="tabBrands" onclick="switchMainView('brands')">
-          品牌设计规范 <span class="view-count" id="brandsTotalBadge">134</span>
+          品牌风格 <span class="view-count" id="brandsTotalBadge">134</span>
         </button>
-        <a class="view-btn" href="./components.html" style="text-decoration:none;">
-          表单与组件图鉴 <span class="view-count">45</span>
+        <a class="view-btn" href="./components.html">
+          表单与组件 <span class="view-count">45</span>
         </a>
-        <a class="view-btn" href="./bi-patterns.html" style="text-decoration:none;">
-          BI 与汇报规范 <span class="view-count">36</span>
+        <a class="view-btn" href="./bi-patterns.html">
+          BI 与汇报 <span class="view-count">36</span>
         </a>
-        <a class="view-btn" href="./effects.html" style="text-decoration:none;">
-          视觉与动效词典 <span class="view-count">72</span>
+        <a class="view-btn" href="./effects.html">
+          视觉与动效 <span class="view-count">72</span>
         </a>
         <button class="view-btn" id="tabResources" onclick="switchMainView('resources')">
-          UI/UX 资源导航 <span class="view-count" id="resTotalBadge">0</span>
+          UI/UX 资源 <span class="view-count" id="resTotalBadge">426</span>
         </button>
-      </div>
+      </nav>
 
       <div class="topbar-actions">
-        <button class="icon-btn primary-pill" onclick="copyText(buildAgentBindingPrompt(),'已复制 Agent 绑定指令（填入系统提示词后即可直接报 ID 切换风格）')" title="复制到线上 Agent 的系统提示词/角色设定中，之后直接报 style_id 即可切换风格">复制 Agent 绑定指令</button>
-        <button class="icon-btn" onclick="copyText(buildIndexPrompt(),'已复制总索引推荐提示词（可发给线上 Agent 自主选型）')" title="复制总目录 index.json 提示词，让线上 Agent 自动帮你挑风格">总索引选型</button>
-        <button class="icon-btn" id="shellThemeBtn" onclick="toggleShellTheme()">切换画廊深色</button>
+        <button class="icon-btn primary-pill" onclick="copyText(buildAgentBindingPrompt(),'已复制 Agent 绑定指令（填入系统提示词后即可直接报 ID 切换风格）')" title="复制到线上 Agent 的系统提示词/角色设定中，之后直接报 style_id 即可切换风格">Agent 绑定指令</button>
+        <button class="icon-btn" id="shellThemeBtn" onclick="toggleShellTheme()">切换深色</button>
       </div>
     </div>
   </header>
@@ -2243,6 +2244,7 @@ document.getElementById('resTotalBadge').textContent = RESOURCES.reduce((sum, s)
 document.getElementById('favCount').textContent = state.favorites.size;
 renderCategoryBar();
 renderBrands();
+if (window.location.hash === '#resources') switchMainView('resources');
 </script>
 </body>
 </html>`;
