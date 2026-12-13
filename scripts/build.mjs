@@ -1777,7 +1777,10 @@ function renderModalContent() {
           <button class="seg-btn \${state.previewMode==='dashboard'?'active':''}" onclick="setPreviewMode('dashboard')">仅后台组件（KPI / 按钮 / 筛选 / 表格）</button>
           <button class="seg-btn \${state.previewMode==='marketing'?'active':''}" onclick="setPreviewMode('marketing')">仅营销页 Hero</button>
         </div>
-        <button class="btn-sm primary" style="flex:0;" onclick="copyBrandPrompt('\${b.slug}')">一键复制 \${esc(b.name)} 调用提示词</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-sm" style="flex:0;" onclick="try{localStorage.setItem('mdh_skin_id','\${b.slug}');}catch{};showToast('已将 \${esc(b.name)} 设为全站皮肤（切到组件/BI/动效页自动生效）')">设为全站预览皮肤</button>
+          <button class="btn-sm primary" style="flex:0;" onclick="copyBrandPrompt('\${b.slug}')">一键复制 \${esc(b.name)} 调用提示词</button>
+        </div>
       </div>
 
       <div class="live-preview-frame" style="background:\${t.canvas};color:\${t.ink};font-family:\${bodyFont};">

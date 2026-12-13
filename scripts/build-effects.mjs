@@ -11,6 +11,7 @@ const REPO_NAME = 'my-design-hub';
 const BRANCH = 'main';
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}`;
 
+const INDEX_JSON_PATH = path.join(REPO_ROOT, 'index.json');
 const OUT_JSON = path.join(REPO_ROOT, 'effects.json');
 const OUT_HTML = path.join(REPO_ROOT, 'effects.html');
 
@@ -113,6 +114,32 @@ const EFFECTS = [
   { id: 'fx-lightbox', name: '灯箱', en: 'Media Lightbox', cat: 'layout', catZh: '布局', brief: '点击小图/图表后在暗色遮罩正中全尺寸放大聚焦查看（点击体验）', tech: 'Dark overlay zoom preview with caption & close control' },
 ];
 
+const indexJson = JSON.parse(fs.readFileSync(INDEX_JSON_PATH, 'utf-8'));
+const SKIN_PRESETS = [
+  {
+    id: '__neutral__',
+    name: '默认清爽浅色（推荐）',
+    theme: 'light',
+    colors: { canvas: '#f4f6fa', surface: '#ffffff', ink: '#111827', primary: '#4f46e5', success: '#16a34a', warning: '#d97706', danger: '#dc2626' },
+    rawUrl: '',
+  },
+  {
+    id: '__dark__',
+    name: '默认炫酷深色舞台',
+    theme: 'dark',
+    colors: { canvas: '#0c0e14', surface: '#141822', ink: '#f3f5f9', primary: '#6366f1', success: '#34d399', warning: '#fbbf24', danger: '#f87171' },
+    rawUrl: '',
+  },
+  ...indexJson.styles.map(s => ({
+    id: s.id,
+    name: `${s.name} (${s.id}) · ${s.theme === 'dark' ? '深色' : '浅色'}`,
+    brandName: s.name,
+    theme: s.theme,
+    colors: s.colors,
+    rawUrl: s.rawUrl,
+  })),
+];
+
 const jsonOut = {
   repo: `${REPO_OWNER}/${REPO_NAME}`,
   branch: BRANCH,
@@ -199,6 +226,13 @@ const html = `<!DOCTYPE html>
   .nav-count {
     font-size: 10.5px; padding: 1px 6px; border-radius: 999px;
     background: var(--surface-2); color: var(--muted); font-weight: 600;
+  }
+  .skin-wrap { display: flex; align-items: center; gap: 8px; }
+  .skin-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .skin-select {
+    height: 36px; padding: 0 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-size: 12.5px; max-width: 240px; cursor: pointer; outline: none;
   }
 
   .container { max-width: 1460px; margin: 0 auto; padding: 20px 24px 104px; }
@@ -358,14 +392,18 @@ const html = `<!DOCTYPE html>
         <a class="nav-pill" href="./index.html#resources">UI/UX 资源 <span class="nav-count">426</span></a>
       </nav>
 
-      <div style="display:flex;gap:8px;">
-        <button class="btn" onclick="copyText('请先读取我的视觉风格与动效词典：${RAW_BASE}/effects.json，按我在对话中指定的固定效果 ID（如 fx-bento-grid、fx-glassmorphism、fx-magnetic-button、fx-scroll-snap）精确实现对应前端视觉或动效。','已复制 72 项词典 JSON 索引提示词')">复制词典索引</button>
-        <button class="btn" id="themeBtn" onclick="toggleTheme()">切换深色</button>
+      <div class="skin-wrap">
+        <span class="skin-label">皮肤：</span>
+        <select id="skinSelect" class="skin-select" onchange="applySkin(this.value)"></select>
       </div>
     </div>
   </header>
 
   <main class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;color:var(--muted);">
+      <span>7 大类共 72 个视觉与动效术语均可现场悬停、点击、滚动或重播体验；右上角切换任意 134 套品牌皮肤并跨页自动同步。</span>
+      <button class="btn primary" style="flex:0;" onclick="copyText('请先读取我的视觉风格与动效词典：${RAW_BASE}/effects.json，按我在对话中指定的固定效果 ID（如 fx-bento-grid、fx-glassmorphism、fx-magnetic-button、fx-scroll-snap）精确实现对应前端视觉或动效。','已复制 72 项词典 JSON 索引提示词')">复制词典 JSON 索引</button>
+    </div>
     <div class="controls">
       <input id="searchInput" class="search-input" type="text" placeholder="搜索 72 个术语（如 玻璃拟态、极光、聚光灯、FLIP、磁性、视差、打字机、瀑布流）..." oninput="renderGrid()" />
       <div class="cat-bar" id="catBar"></div>
@@ -384,10 +422,12 @@ const html = `<!DOCTYPE html>
 <script>
 const CATEGORIES = ${safeJson(CATEGORIES)};
 const EFFECTS = ${safeJson(EFFECTS)};
+const SKINS = ${safeJson(SKIN_PRESETS)};
 const FX_JSON_URL = '${RAW_BASE}/effects.json';
 
 const state = {
   cat: 'all',
+  skinId: '__neutral__',
   picked: [],
   respCols: 4,
 };
@@ -411,19 +451,41 @@ async function copyText(text, msg = '已复制到剪贴板') {
   showToast(msg);
 }
 
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  document.getElementById('themeBtn').textContent = next === 'dark' ? '切换浅色背景' : '切换深色背景';
+function hexLum(hex) {
+  const n = parseInt((hex || '#ffffff').replace('#',''), 16);
+  return 0.299*((n>>16)&255) + 0.587*((n>>8)&255) + 0.114*(n&255);
+}
+
+function applySkin(id, silent = false) {
+  const s = SKINS.find(x => x.id === id) || SKINS[0];
+  state.skinId = s.id;
+  try { localStorage.setItem('mdh_skin_id', s.id); } catch {}
+  document.documentElement.setAttribute('data-theme', s.theme);
+  const r = document.documentElement.style;
+  const isDark = s.theme === 'dark';
+  const c = s.colors;
+  r.setProperty('--bg', c.canvas);
+  r.setProperty('--surface', c.surface);
+  r.setProperty('--surface-2', isDark ? 'color-mix(in srgb, ' + c.surface + ' 82%, #ffffff)' : 'color-mix(in srgb, ' + c.surface + ' 94%, #000000)');
+  r.setProperty('--ink', c.ink);
+  r.setProperty('--muted', 'color-mix(in srgb, ' + c.ink + ' 62%, ' + c.canvas + ')');
+  r.setProperty('--border', isDark ? 'color-mix(in srgb, ' + c.canvas + ' 82%, #ffffff)' : 'color-mix(in srgb, ' + c.canvas + ' 86%, #000000)');
+  r.setProperty('--primary', c.primary);
+  r.setProperty('--primary-2', c.primary);
+  r.setProperty('--on-primary', hexLum(c.primary) > 155 ? '#0b0c0e' : '#ffffff');
+  if (!silent && s.brandName) showToast('已同步切换为 ' + s.brandName + ' 品牌皮肤');
 }
 
 function copySingle(id) {
   const fx = EFFECTS.find(x => x.id === id);
-  const prompt = \`请为当前页面/组件实现【\${fx.name}（\${fx.en} · 固定 ID: \${fx.id}）】效果：
+  const skin = SKINS.find(x => x.id === state.skinId);
+  let prompt = \`请为当前页面/组件实现【\${fx.name}（\${fx.en} · 固定 ID: \${fx.id}）】效果：
 - 视觉/交互定义：\${fx.brief}
 - 实现技术要点：\${fx.tech}
 - 词典参考：\${FX_JSON_URL}\`;
+  if (skin && skin.rawUrl) {
+    prompt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
+  }
   copyText(prompt, \`已复制「\${fx.name}」指令给 Agent\`);
 }
 
@@ -443,6 +505,7 @@ function clearPicked() {
 
 function copyBundle() {
   const list = state.picked.map(id => EFFECTS.find(x => x.id === id)).filter(Boolean);
+  const skin = SKINS.find(x => x.id === state.skinId);
   const lines = [
     '请在本次前端开发中融合以下指定的视觉风格、光影、交互与动效规范：',
     '',
@@ -450,6 +513,11 @@ function copyBundle() {
     '',
     \`规范词典参考：\${FX_JSON_URL}\`,
   ];
+  if (skin && skin.rawUrl) {
+    lines.push('');
+    lines.push(\`【整体品牌风格】请先读取并遵循 \${skin.brandName}（Style ID: \${skin.id}）的 DESIGN.md：\`);
+    lines.push(skin.rawUrl);
+  }
   copyText(lines.join('\\n'), \`已打包复制 \${list.length} 个视觉与动效要求\`);
 }
 
@@ -1102,6 +1170,14 @@ function renderGrid() {
   }).join('');
 }
 
+document.getElementById('skinSelect').innerHTML = SKINS.map(s => \`<option value="\${s.id}">\${s.name}</option>\`).join('');
+try {
+  const saved = localStorage.getItem('mdh_skin_id');
+  if (saved && SKINS.some(s => s.id === saved)) {
+    document.getElementById('skinSelect').value = saved;
+    applySkin(saved, true);
+  }
+} catch {}
 renderCatBar();
 renderGrid();
 </script>
