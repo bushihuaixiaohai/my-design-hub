@@ -882,6 +882,7 @@ const PATTERNS = ${safeJson(PATTERNS)};
 const SKINS = ${safeJson(SKIN_PRESETS)};
 const REFS = ${safeJson(BI_REFS)};
 const BI_JSON_URL = '${RAW_BASE}/bi-patterns.json';
+const SPEC_RAW_BASE = '${RAW_BASE}/specs';
 
 const ui = {
   cat: 'all',
@@ -965,20 +966,41 @@ function copyBiCatalogPrompt() {
 function copySingle(id) {
   const p = PATTERNS.find(x => x.id === id);
   const skin = SKINS.find(s => s.id === ui.skinId);
+  const specUrl = \`\${SPEC_RAW_BASE}/\${id}.md\`;
   const denseMap = { compact: '高密紧凑（10px 紧排，信息密度最大）', standard: '标准深度（16px 均衡）', major: '大章强区隔（大章强视觉区分 + 子节紧凑）' };
   const deckMap = { keys: 'PPT 左右翻页模式（键盘 ←/→ + 底部页码条）', snap: '滚轮整屏吸附模式（CSS scroll-snap-type: y mandatory）' };
-  let txt = p.promptSnippet;
-  if (id === 'bi-layout-dense-report') txt += \`\\n当前选定章节尺度：\${denseMap[ui.denseScale]}\`;
-  if (id === 'bi-layout-pitch-deck') txt += \`\\n当前选定演讲翻页方式：\${deckMap[ui.deckNav]}\`;
+  let txt = \`请严格按以下标准 BI Skill 规范文档（含参考 HTML/SVG 蓝图与执行红线）实现，不要自行改变结构：
+【BI Skill 直链】\${specUrl}
+\${p.promptSnippet}\`;
+  if (id === 'bi-layout-dense-report') txt += \`\\n【指定章节尺度】\${denseMap[ui.denseScale]}\`;
+  if (id === 'bi-layout-pitch-deck') txt += \`\\n【指定演讲翻页】\${deckMap[ui.deckNav]}\`;
   if (p.fontSpec) {
     txt += \`\\nGoogle Fonts CDN：<link href="\${p.fontSpec.cdn}" rel="stylesheet" />\\n标题 font-family: \${p.fontSpec.display}\\n正文 font-family: \${p.fontSpec.body}\\n数字/代码 font-family: \${p.fontSpec.num}\`;
   }
-  txt += '\\n执行要点：\\n' + p.specs.map((s,i) => \`\${i+1}. \${s}\`).join('\\n');
   txt += \`\\n涨跌色系约定：\${ui.polarity==='green-up'?'绿涨红跌（正向绿 / 负向红）':'红涨绿跌（正向红 / 负向绿）'}\`;
   if (skin && skin.rawUrl) {
-    txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
+    txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n品牌 DESIGN.md 直链：\${skin.rawUrl}\`;
   }
-  copyText(txt, \`已复制「\${p.name}」规范给 Agent\`);
+  copyText(txt, \`已复制「\${p.name}」标准 Skill 指令（含蓝图直链）\`);
+}
+
+async function copyFullBlueprint(id) {
+  const p = PATTERNS.find(x => x.id === id);
+  const skin = SKINS.find(s => s.id === ui.skinId);
+  const urls = [\`./specs/\${id}.md\`, \`\${SPEC_RAW_BASE}/\${id}.md\`];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u);
+      if (r.ok) {
+        let md = await r.text();
+        md += \`\\n## 附加全局约束\\n- 涨跌色系：\${ui.polarity==='green-up'?'绿涨红跌':'红涨绿跌'}\\n\`;
+        if (skin && skin.rawUrl) md += \`- 品牌风格：\${skin.brandName}（ID: \${skin.id}）：\${skin.rawUrl}\\n\`;
+        await copyText(md, \`已复制「\${p.name}」完整 Skill 蓝图（含参考代码，免联网直接粘贴）\`);
+        return;
+      }
+    } catch {}
+  }
+  copySingle(id);
 }
 
 function togglePick(id) {
@@ -1005,7 +1027,7 @@ function copyBundlePrompt() {
   ];
   items.forEach((p, i) => {
     lines.push(\`\${i+1}. \${p.promptSnippet}\`);
-    p.specs.forEach(s => lines.push(\`   - \${s}\`));
+    lines.push(\`   - 标准 Skill 蓝图直链（请先读取并严格复刻）：\${SPEC_RAW_BASE}/\${p.id}.md\`);
   });
   if (skin && skin.rawUrl) {
     lines.push('');
@@ -1893,8 +1915,9 @@ function renderGrid() {
       <div class="card-foot">
         <ul class="spec-list">\${p.specs.map(s => \`<li>\${s}</li>\`).join('')}</ul>
         <div class="card-actions">
-          <button class="btn primary" onclick="copySingle('\${p.id}')">复制规范给 Agent</button>
-          <button class="btn \${isPicked?'picked':''}" onclick="togglePick('\${p.id}')">\${isPicked?'✓ 已加入汇报打包':'+ 加入汇报打包'}</button>
+          <button class="btn primary" onclick="copySingle('\${p.id}')">复制 Skill 指令</button>
+          <button class="btn" onclick="copyFullBlueprint('\${p.id}')" title="直接复制含参考代码的完整 Skill 文档，免联网也能高保真复刻">复制完整蓝图</button>
+          <button class="btn \${isPicked?'picked':''}" onclick="togglePick('\${p.id}')">\${isPicked?'✓ 已选':'+ 打包'}</button>
         </div>
       </div>
     </article>\`;

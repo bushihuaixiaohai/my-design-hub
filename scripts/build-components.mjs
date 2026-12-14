@@ -1130,6 +1130,7 @@ const COMPONENTS = ${safeJson(COMPONENTS)};
 const SKINS = ${safeJson(SKIN_PRESETS)};
 const REFS = ${safeJson(GITHUB_REFS)};
 const COMP_JSON_URL = '${RAW_BASE}/components.json';
+const SPEC_RAW_BASE = '${RAW_BASE}/specs';
 
 const ui = {
   cat: 'all',
@@ -1265,24 +1266,46 @@ function copyAllCatalogUrl() {
 function copySingleComp(id) {
   const comp = COMPONENTS.find(c => c.id === id);
   const skin = SKINS.find(s => s.id === ui.skinId);
+  const specUrl = \`\${SPEC_RAW_BASE}/\${id}.md\`;
   const mhLabels = { classic: '经典财务网格框线风', accent: '现代彩色下划线分组风', tinted: '浅色块间隙分组风', ibcs: 'IBCS/麦肯锡咨询无竖线风' };
   const pwLabels = { full: '全屏铺满（width: 100%, padding: 0 16px）', wide: '宽屏微留白（max-width: 1480px, padding: 0 24px）', standard: '标准居中（max-width: 1180px, margin: 0 auto）', reading: '居中大留白阅读流（max-width: 880px, margin: 0 auto）' };
   const snLabels = { rail: '极简左竖线大纲（rail）', pill: '柔和胶囊高亮侧栏（pill）', collapsible: '可折叠收起窄图标侧栏（collapsible）', floating: '悬浮带阅读进度目录卡（floating）' };
   const tbLabels = { underline: '底部下划线 Tab（underline）', pill: '胶囊填充 Tab（pill）', segmented: '分段控制槽 Tab（segmented）', card: '卡片连接页签（card）', vertical: '左侧竖排 Tab（vertical）' };
   const ovLabels = { modal: '居中弹窗（Center Modal · 520px）', drawer: '右侧滑出抽屉（Side Drawer · 560px）', confirm: '高危二次确认框（Confirm Dialog · 400px）', fullscreen: '全屏沉浸分析弹窗（Fullscreen Modal）' };
   const hdrLabels = { slim: '极简紧凑页眉（52px · 仅站点名与主按钮）', 'two-row': '标准双层页头（96px · 标题操作+元数据/Tab）', hero: '封面叙事型高页眉（200px · 导语与完整元数据，随页面滚走）', shrink: '滚动收缩混合页眉（顶部200px高页眉 → 滚下自动缩成48px吸顶条）' };
-  let txt = comp.promptSnippet;
-  if (id === 'table-multi-header') txt += \`\\n当前选定表头风格：\${mhLabels[ui.mhStyle]}（\${ui.mhStyle}）\`;
-  if (id === 'layout-page-width') txt += \`\\n当前选定页面容器宽度：\${pwLabels[ui.pageWidthMode]}\`;
-  if (id === 'nav-sidebar-styles') txt += \`\\n当前选定侧边栏导航风格：\${snLabels[ui.sideNavStyle]}\`;
-  if (id === 'nav-inpage-tabs') txt += \`\\n当前选定页内 Tab 风格：\${tbLabels[ui.tabStyle]}\`;
-  if (id === 'overlay-modal-drawer') txt += \`\\n当前选定弹窗形态：\${ovLabels[ui.ovType]}\`;
-  if (id === 'layout-page-header') txt += \`\\n当前选定页眉规范：\${hdrLabels[ui.hdrMode]}\`;
-  txt += '\\n规范细节：\\n' + comp.specs.map((x, i) => \`\${i+1}. \${x}\`).join('\\n');
+  let txt = \`请严格按以下标准组件 Skill 规范文档（含参考 HTML/CSS 蓝图与交互红线）实现组件，不要自行改成其他形态：
+【组件 Skill 直链】\${specUrl}
+\${comp.promptSnippet}\`;
+  if (id === 'table-multi-header') txt += \`\\n【指定变体】\${mhLabels[ui.mhStyle]}（\${ui.mhStyle}）\`;
+  if (id === 'layout-page-width') txt += \`\\n【指定变体】\${pwLabels[ui.pageWidthMode]}\`;
+  if (id === 'nav-sidebar-styles') txt += \`\\n【指定变体】\${snLabels[ui.sideNavStyle]}\`;
+  if (id === 'nav-inpage-tabs') txt += \`\\n【指定变体】\${tbLabels[ui.tabStyle]}\`;
+  if (id === 'overlay-modal-drawer') txt += \`\\n【指定变体】\${ovLabels[ui.ovType]}\`;
+  if (id === 'layout-page-header') txt += \`\\n【指定变体】\${hdrLabels[ui.hdrMode]}\`;
   if (skin && skin.rawUrl) {
-    txt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
+    txt += \`\\n\\n【同时套用品牌视觉风格】\${skin.brandName}（Style ID: \${skin.id}）\\n品牌 DESIGN.md 直链：\${skin.rawUrl}\`;
   }
-  copyText(txt, \`已复制「\${comp.name}」组件规范给 Agent\`);
+  copyText(txt, \`已复制「\${comp.name}」标准 Skill 指令（含蓝图直链）\`);
+}
+
+async function copyFullBlueprint(id) {
+  const comp = COMPONENTS.find(c => c.id === id);
+  const skin = SKINS.find(s => s.id === ui.skinId);
+  const urls = [\`./specs/\${id}.md\`, \`\${SPEC_RAW_BASE}/\${id}.md\`];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u);
+      if (r.ok) {
+        let md = await r.text();
+        if (skin && skin.rawUrl) {
+          md += \`\\n## 6. 附加品牌风格\\n请同时读取并遵循 \${skin.brandName}（ID: \${skin.id}）：\${skin.rawUrl}\\n\`;
+        }
+        await copyText(md, \`已复制「\${comp.name}」完整 Skill 蓝图（含参考代码，免联网直接粘贴）\`);
+        return;
+      }
+    } catch {}
+  }
+  copySingleComp(id);
 }
 
 function togglePick(id) {
@@ -1311,7 +1334,7 @@ function copyBundlePrompt() {
   const lines = ['请为我设计/开发以下界面，页面需包含并严格落实以下组件规范：', ''];
   items.forEach((c, idx) => {
     lines.push(\`\${idx + 1}. \${c.promptSnippet}\`);
-    c.specs.forEach(s => lines.push(\`   - \${s}\`));
+    lines.push(\`   - 标准 Skill 蓝图直链（请先读取并严格按参考结构实现）：\${SPEC_RAW_BASE}/\${c.id}.md\`);
   });
   if (skin && skin.rawUrl) {
     lines.push('');
@@ -2957,8 +2980,9 @@ function renderGrid() {
       <div class="comp-foot">
         <ul class="spec-list">\${c.specs.map(s => \`<li>\${s}</li>\`).join('')}</ul>
         <div class="comp-actions">
-          <button class="btn primary" onclick="copySingleComp('\${c.id}')">复制组件指令给 Agent</button>
-          <button class="btn \${isPicked?'picked':''}" onclick="togglePick('\${c.id}')">\${isPicked?'✓ 已加入组合':'+ 加入组合打包'}</button>
+          <button class="btn primary" onclick="copySingleComp('\${c.id}')">复制 Skill 指令</button>
+          <button class="btn" onclick="copyFullBlueprint('\${c.id}')" title="直接复制含标准 HTML/CSS 参考代码的完整 Skill 文档，免联网也可 100% 复刻">复制完整蓝图</button>
+          <button class="btn \${isPicked?'picked':''}" onclick="togglePick('\${c.id}')">\${isPicked?'✓ 已选':'+ 打包'}</button>
         </div>
       </div>
     </article>\`;

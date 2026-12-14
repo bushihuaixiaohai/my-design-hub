@@ -424,6 +424,7 @@ const CATEGORIES = ${safeJson(CATEGORIES)};
 const EFFECTS = ${safeJson(EFFECTS)};
 const SKINS = ${safeJson(SKIN_PRESETS)};
 const FX_JSON_URL = '${RAW_BASE}/effects.json';
+const SPEC_RAW_BASE = '${RAW_BASE}/specs';
 
 const state = {
   cat: 'all',
@@ -479,14 +480,31 @@ function applySkin(id, silent = false) {
 function copySingle(id) {
   const fx = EFFECTS.find(x => x.id === id);
   const skin = SKINS.find(x => x.id === state.skinId);
-  let prompt = \`请为当前页面/组件实现【\${fx.name}（\${fx.en} · 固定 ID: \${fx.id}）】效果：
+  const specUrl = \`\${SPEC_RAW_BASE}/\${id}.md\`;
+  let prompt = \`请严格按以下标准视觉/动效 Skill 规范文档（含参考代码蓝图）实现【\${fx.name}（\${fx.en} · ID: \${fx.id}）】：
+【Skill 蓝图直链】\${specUrl}
 - 视觉/交互定义：\${fx.brief}
-- 实现技术要点：\${fx.tech}
-- 词典参考：\${FX_JSON_URL}\`;
+- 实现技术要点：\${fx.tech}\`;
   if (skin && skin.rawUrl) {
-    prompt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n规范直链：\${skin.rawUrl}\`;
+    prompt += \`\\n\\n【同时套用品牌风格】\${skin.brandName}（Style ID: \${skin.id}）\\n品牌 DESIGN.md 直链：\${skin.rawUrl}\`;
   }
-  copyText(prompt, \`已复制「\${fx.name}」指令给 Agent\`);
+  copyText(prompt, \`已复制「\${fx.name}」标准 Skill 指令\`);
+}
+
+async function copyFullBlueprint(id) {
+  const fx = EFFECTS.find(x => x.id === id);
+  const urls = [\`./specs/\${id}.md\`, \`\${SPEC_RAW_BASE}/\${id}.md\`];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u);
+      if (r.ok) {
+        const md = await r.text();
+        await copyText(md, \`已复制「\${fx.name}」完整 Skill 蓝图（含参考代码）\`);
+        return;
+      }
+    } catch {}
+  }
+  copySingle(id);
 }
 
 function togglePick(id) {
@@ -509,7 +527,7 @@ function copyBundle() {
   const lines = [
     '请在本次前端开发中融合以下指定的视觉风格、光影、交互与动效规范：',
     '',
-    ...list.map((fx, i) => \`\${i+1}. 【\${fx.name} / \${fx.en}（ID: \${fx.id}）】\${fx.brief}（实现要点：\${fx.tech}）\`),
+    ...list.map((fx, i) => \`\${i+1}. 【\${fx.name} / \${fx.en}（ID: \${fx.id}）】\${fx.brief}（Skill 蓝图：\${SPEC_RAW_BASE}/\${fx.id}.md）\`),
     '',
     \`规范词典参考：\${FX_JSON_URL}\`,
   ];
@@ -1162,7 +1180,8 @@ function renderGrid() {
         </div>
         <p class="card-brief">\${fx.brief}</p>
         <div class="card-actions">
-          <button class="btn primary" onclick="copySingle('\${fx.id}')">复制指令给 Agent</button>
+          <button class="btn primary" onclick="copySingle('\${fx.id}')">复制 Skill 指令</button>
+          <button class="btn" onclick="copyFullBlueprint('\${fx.id}')" title="复制含参考代码的完整 Skill 蓝图">复制蓝图</button>
           <button class="btn \${isPicked?'picked':''}" onclick="togglePick('\${fx.id}')">\${isPicked?'✓ 已选':'+ 打包'}</button>
         </div>
       </div>

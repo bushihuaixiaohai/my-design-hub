@@ -297,10 +297,23 @@ function extractBrand(slug, meta) {
     }
   }
 
-  // Canvas: prefer explicit canvas/bg token, and ensure it isn't a neon accent unless truly intentional
-  let canvas = pickByKey(colorMap, [
-    /^canvas$/, /^bg$/, /^background$/, /^page-bg$/, /^canvas-primary$/, /^bg-primary$/, /^canvas-dark$/, /^canvas-light$/, /^surface-0$/
+  // Detect dark-first intent from tagline + opening description
+  const introText = ((meta?.tagline || '') + ' ' + description.slice(0, 260));
+  const explicitDarkFirst = /\b(dark-first|dark theme|dark interface|dark ui|dark cinematic|dark emerald|dark dashboard|dark-native|dark premium|stark dark|near-black canvas|void-black|cinema-black|true black|midnight-navy|near-black listening|near-black app)\b/i.test(introText);
+  const darkSurfaceToken = pickByKey(colorMap, [
+    /^canvas-night$/, /^canvas-dark$/, /^bg-dark$/, /^surface-dark$/, /^canvas-deep$/, /^brand-dark-900$/, /^surface-night$/
   ]);
+
+  // Canvas: prefer explicit canvas/bg token, respecting dark-first brands when canvas-night/dark exists
+  let canvas = null;
+  if (explicitDarkFirst && darkSurfaceToken && luminance(darkSurfaceToken) < 95) {
+    canvas = darkSurfaceToken;
+  }
+  if (!canvas) {
+    canvas = pickByKey(colorMap, [
+      /^canvas$/, /^bg$/, /^background$/, /^page-bg$/, /^canvas-primary$/, /^bg-primary$/, /^canvas-dark$/, /^canvas-night$/, /^canvas-light$/, /^surface-0$/
+    ]);
+  }
   if (!canvas) {
     canvas = pickFromColorsByRole(
       colors,
@@ -309,7 +322,7 @@ function extractBrand(slug, meta) {
     );
   }
   if (!canvas) {
-    const darkHint = /\b(dark|black|midnight|void|obsidian|charcoal|cinema-black|near-black|true black)\b/i.test((meta?.tagline || '') + ' ' + description.slice(0, 220));
+    const darkHint = /\b(dark|black|midnight|void|obsidian|charcoal|cinema-black|near-black|true black)\b/i.test(introText);
     const neutrals = uniqueColors.filter(c => saturation(c.hex) < 0.35).sort((a, b) => luminance(a.hex) - luminance(b.hex));
     if (neutrals.length > 0) {
       canvas = darkHint ? neutrals[0].hex : neutrals[neutrals.length - 1].hex;
@@ -321,14 +334,14 @@ function extractBrand(slug, meta) {
   const isDark = luminance(canvas) < 115;
 
   // Surface: subtle card surface with low saturation and gentle separation from canvas
-  let surface = pickByKey(colorMap, [
-    /^surface-1$/, /^surface$/, /^surface-card$/, /^surface-soft$/, /^canvas-soft$/, /^bg-surface$/, /^card$/, /^surface-elevated$/, /^panel$/, /^surface-2$/
-  ]);
-  if (!surface || saturation(surface) > 0.35 || surface === canvas || contrastRatio(surface, canvas) > 4.2) {
+  let surface = isDark
+    ? pickByKey(colorMap, [/^canvas-night-elevated$/, /^canvas-night-soft$/, /^surface-dark-elevated$/, /^surface-dark-soft$/, /^surface-elevated-dark$/, /^surface-1$/, /^surface$/, /^surface-card$/])
+    : pickByKey(colorMap, [/^surface-1$/, /^surface$/, /^surface-card$/, /^surface-soft$/, /^canvas-soft$/, /^bg-surface$/, /^card$/, /^surface-elevated$/, /^panel$/, /^surface-2$/]);
+  if (!surface || saturation(surface) > 0.35 || surface === canvas || contrastRatio(surface, canvas) > 4.2 || (isDark && luminance(surface) > 110) || (!isDark && luminance(surface) < 150)) {
     const roleSurf = pickFromColorsByRole(
       colors,
       [/cards?, containers|card surface|alternate surface|elevated surface|dark surface|light ash|soft surface/i],
-      c => saturation(c.hex) < 0.35 && c.hex !== canvas && contrastRatio(c.hex, canvas) <= 3.5
+      c => saturation(c.hex) < 0.35 && c.hex !== canvas && contrastRatio(c.hex, canvas) <= 3.5 && (isDark ? luminance(c.hex) < 110 : luminance(c.hex) > 150)
     );
     surface = roleSurf || (isDark ? blendHex(canvas, '#ffffff', 0.065) : blendHex(canvas, '#000000', 0.035));
   }
@@ -442,6 +455,41 @@ function extractBrand(slug, meta) {
     }
   }
 
+  // Visual Archetype & Signature DNA (so previews reflect true brand personality!)
+  const gradientColors = Object.entries(colorMap)
+    .filter(([k]) => /gradient|aurora|glow|magenta|ruby|violet|mint|peach|lavender|coral|cyan/i.test(k))
+    .map(([, v]) => v)
+    .filter((v, i, a) => a.indexOf(v) === i)
+    .slice(0, 3);
+  if (gradientColors.length < 2) {
+    for (const a of secondaryAccents) {
+      if (!gradientColors.includes(a)) gradientColors.push(a);
+    }
+  }
+  const hasMesh = /\b(gradient|mesh|aurora|glow|orb|prismatic|rainbow|pastel)\b/i.test(introText) && (gradientColors.length >= 1);
+  const displayUppercase = /\b(uppercase|monumental|all-caps|futura)\b/i.test(introText);
+  let archetype = 'clean-precision';
+  let archetypeZh = '极简工程白底风';
+  if (meta?.category === 'retro' || /1996|2001|beveled|retro|vintage/i.test(introText)) {
+    archetype = 'retro-nostalgia';
+    archetypeZh = '复古怀旧拟物风';
+  } else if (hasMesh) {
+    archetype = 'atmospheric-mesh';
+    archetypeZh = '氛围渐变光晕风';
+  } else if (cardRadius === '0px' || btnRadius === '0px' || /\b(zero-radius|square corners|severe|monumental|industrial)\b/i.test(introText)) {
+    archetype = 'architectural-sharp';
+    archetypeZh = '锐利零圆角建筑风';
+  } else if (displayFontKind === 'serif' || /\b(editorial|magazine|broadsheet|paper-white|print)\b/i.test(introText)) {
+    archetype = 'editorial-serif';
+    archetypeZh = '人文衬线杂志风';
+  } else if (isDark) {
+    archetype = 'dark-terminal';
+    archetypeZh = '极暗科技终端风';
+  } else if (/\b(warm|cream|pastel|playful|pillowy|friendly|rounded|coral|organic)\b/i.test(introText)) {
+    archetype = 'warm-friendly';
+    archetypeZh = '温暖圆润亲和风';
+  }
+
   return {
     slug,
     name: meta?.displayName || slug,
@@ -451,15 +499,19 @@ function extractBrand(slug, meta) {
     tagline: meta?.tagline || description.slice(0, 140),
     description: description.slice(0, 560),
     theme: isDark ? 'dark' : 'light',
+    archetype,
+    archetypeZh,
     tokens: {
       canvas,
       surface,
+      darkBand: darkSurfaceToken || (isDark ? surface : '#111318'),
       ink,
       inkMuted,
       primary,
       onPrimary,
       hairline,
       accents: secondaryAccents,
+      gradients: gradientColors.slice(0, 3),
       success,
       warning,
       danger,
@@ -472,6 +524,7 @@ function extractBrand(slug, meta) {
       displayTracking,
       displayFontKind,
       bodyFontKind,
+      displayUppercase,
       buttonUppercase: /uppercase/i.test(buttonEntry?.textTransform || '') || /uppercase button/i.test(description),
     },
     palette: uniqueColors.slice(0, 14),
@@ -1657,31 +1710,43 @@ function renderBrands() {
     const dispFont = resolveFontStack(t.displayFontKind);
     const bodyFont = resolveFontStack(t.bodyFontKind);
     const btnTextStyle = t.buttonUppercase ? 'text-transform:uppercase;letter-spacing:0.06em;' : '';
+    const headCase = t.displayUppercase ? 'text-transform:uppercase;letter-spacing:0.04em;' : (t.displayFontKind==='serif'?'-0.02em':'-0.03em');
     const swatches = [t.canvas, t.surface, t.primary, ...t.accents, t.ink].filter((v, i, a) => a.indexOf(v) === i).slice(0, 6);
+    const g1 = (t.gradients && t.gradients[0]) || t.primary;
+    const g2 = (t.gradients && t.gradients[1]) || t.accents[0] || t.primary;
+    let stageBgStyle = \`background:\${t.canvas};\`;
+    if (b.archetype === 'atmospheric-mesh') {
+      stageBgStyle = \`background-color:\${t.canvas};background-image:radial-gradient(circle at 88% 12%, color-mix(in srgb,\${g1} 34%,transparent) 0%, transparent 56%), radial-gradient(circle at 14% 90%, color-mix(in srgb,\${g2} 26%,transparent) 0%, transparent 54%);\`;
+    } else if (b.archetype === 'dark-terminal') {
+      stageBgStyle = \`background-color:\${t.canvas};background-image:radial-gradient(ellipse 80% 45% at 50% 0%, color-mix(in srgb,\${t.primary} 22%,transparent), transparent 72%);\`;
+    } else if (b.archetype === 'retro-nostalgia') {
+      stageBgStyle = \`background:\${t.canvas};box-shadow:inset 2px 2px 0 #fff, inset -2px -2px 0 #777;\`;
+    }
+    const cardExtraShadow = b.archetype === 'warm-friendly' ? 'box-shadow:0 4px 12px rgba(0,0,0,0.06);' : (b.archetype === 'retro-nostalgia' ? 'border:2px outset #bbb;' : \`border:1px solid \${t.hairline};\`);
 
     return \`
     <article class="card \${isCmp ? 'selected-compare' : ''}">
-      <div class="mini-stage" style="background:\${t.canvas};color:\${t.ink};font-family:\${bodyFont};" onclick="openBrandDetail('\${b.slug}')">
-        <div class="mini-nav">
-          <div class="mini-logo" style="font-family:\${dispFont};">
-            <span class="mini-dot" style="background:\${t.primary};"></span>
+      <div class="mini-stage" style="\${stageBgStyle}color:\${t.ink};font-family:\${bodyFont};" onclick="openBrandDetail('\${b.slug}')">
+        <div class="mini-nav" style="\${b.archetype==='editorial-serif'?('padding-bottom:6px;border-bottom:1px solid '+t.hairline+';'):''}">
+          <div class="mini-logo" style="font-family:\${dispFont};\${t.displayUppercase?'text-transform:uppercase;':''}">
+            <span class="mini-dot" style="background:\${t.primary};border-radius:\${t.cardRadius==='0px'?'0':'50%'};"></span>
             <span>\${esc(b.name)}</span>
           </div>
           <div class="mini-nav-links" style="color:\${t.inkMuted};">
-            <span>Product</span><span>Docs</span><span>Pricing</span>
+            <span>\${esc(b.archetypeZh)}</span>
           </div>
         </div>
 
         <div class="mini-hero">
-          <h3 class="mini-headline" style="font-family:\${dispFont};font-weight:\${Math.min(Math.max(t.displayWeight,300),800)};letter-spacing:\${t.displayFontKind==='serif'?'-0.02em':'-0.03em'};">
+          <h3 class="mini-headline" style="font-family:\${dispFont};font-weight:\${Math.min(Math.max(t.displayWeight,300),800)};\${t.displayUppercase?'text-transform:uppercase;letter-spacing:0.03em;':'letter-spacing:'+(t.displayFontKind==='serif'?'-0.02em':'-0.03em')+';'}">
             Design like \${esc(b.name)}
           </h3>
           <p class="mini-sub" style="color:\${t.inkMuted};">\${esc(b.tagline)}</p>
         </div>
 
         <div class="mini-row">
-          <span class="mini-btn" style="background:\${t.primary};color:\${t.onPrimary};border-radius:\${t.btnRadius};\${btnTextStyle}">Get Started</span>
-          <div class="mini-card-chip" style="background:\${t.surface};border:1px solid \${t.hairline};border-radius:\${t.cardRadius};color:\${t.inkMuted};">
+          <span class="mini-btn" style="background:\${t.primary};color:\${t.onPrimary};border-radius:\${t.btnRadius};\${btnTextStyle}\${b.archetype==='retro-nostalgia'?'border:2px outset #ddd;':''}">Get Started</span>
+          <div class="mini-card-chip" style="background:\${t.surface};\${cardExtraShadow}border-radius:\${t.cardRadius};color:\${t.inkMuted};">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">\${esc(t.displayFont.split(',')[0])}</span>
             <span style="font-family:var(--font-mono);color:\${t.primary};font-weight:600;margin-left:6px;">\${t.primary}</span>
           </div>
@@ -1820,12 +1885,67 @@ function renderModalContent() {
     const showDash = state.previewMode === 'all' || state.previewMode === 'dashboard';
     const showHero = state.previewMode === 'all' || state.previewMode === 'marketing';
 
+    // Build brand-authentic Archetype Hero (so Stripe / Claude / Linear / Nike / Dell 1996 look unmistakable!)
+    const g1 = (t.gradients && t.gradients[0]) || t.primary;
+    const g2 = (t.gradients && t.gradients[1]) || t.accents[0] || t.primary;
+    let heroBgStyle = \`background:\${t.canvas};\`;
+    if (b.archetype === 'atmospheric-mesh') {
+      heroBgStyle = \`background-color:\${t.canvas};background-image:radial-gradient(circle at 86% 15%, color-mix(in srgb,\${g1} 36%,transparent) 0%, transparent 52%), radial-gradient(circle at 20% 85%, color-mix(in srgb,\${g2} 28%,transparent) 0%, transparent 52%);\`;
+    } else if (b.archetype === 'dark-terminal') {
+      heroBgStyle = \`background-color:\${t.canvas};background-image:radial-gradient(ellipse 75% 50% at 50% 0%, color-mix(in srgb,\${t.primary} 24%,transparent), transparent 72%);\`;
+    } else if (b.archetype === 'retro-nostalgia') {
+      heroBgStyle = \`background:\${t.canvas};border:3px outset #c0c0c0;\`;
+    }
+    const heroHeadingStyle = \`font-family:\${dispFont};font-weight:\${Math.min(Math.max(t.displayWeight,300),900)};\${t.displayUppercase?'text-transform:uppercase;letter-spacing:0.03em;':'letter-spacing:'+(t.displayFontKind==='serif'?'-0.02em':'-0.035em')+';'}\`;
+    const brandHeroHtml = \`
+      <div style="\${heroBgStyle}padding:38px 28px 34px;border-bottom:1px solid \${t.hairline};">
+        <div style="display:grid;grid-template-columns:\${b.archetype==='editorial-serif'||b.archetype==='architectural-sharp'?'1.4fr 1fr':'1.25fr 1fr'};gap:22px;align-items:center;">
+          <div>
+            <div class="lp-eyebrow" style="background:\${t.surface};border:1px solid \${t.hairline};color:\${t.primary};border-radius:\${t.btnRadius};font-family:\${b.archetype==='dark-terminal'?'var(--font-mono)':bodyFont};">
+              <span style="width:6px;height:6px;border-radius:\${t.cardRadius==='0px'?'0':'50%'};background:\${t.primary};"></span>
+              \${esc(b.archetypeZh)} · \${esc(b.categoryEn)}
+            </div>
+            <h1 class="lp-h1" style="\${heroHeadingStyle}">
+              Build interfaces with the craft of \${esc(b.name)}.
+            </h1>
+            <p class="lp-p" style="color:\${t.inkMuted};margin-bottom:20px;">
+              \${esc(b.tagline)}
+            </p>
+            <div class="lp-cta-row">
+              <button class="lp-btn" style="background:\${t.primary};color:\${t.onPrimary};border-radius:\${t.btnRadius};\${btnTextStyle}\${b.archetype==='retro-nostalgia'?'border:2px outset #ddd;':''}" onclick="copyBrandPrompt('\${b.slug}')">
+                复制 \${esc(b.name)} 提示词
+              </button>
+              <button class="lp-btn" style="background:\${t.surface};color:\${t.ink};border:1px solid \${t.hairline};border-radius:\${t.btnRadius};" onclick="switchModalTab('specs')">
+                查看完整色板 (\${b.palette.length} 色)
+              </button>
+            </div>
+          </div>
+
+          <!-- Signature Brand Specimen Panel (varies by archetype!) -->
+          <div style="padding:18px;border-radius:\${t.cardRadius};background:\${b.archetype==='architectural-sharp'||b.archetype==='editorial-serif'?t.darkBand:t.surface};color:\${b.archetype==='architectural-sharp'||b.archetype==='editorial-serif'?'#f8fafc':t.ink};border:\${b.archetype==='retro-nostalgia'?'2px inset #bbb':'1px solid '+t.hairline};box-shadow:\${b.archetype==='warm-friendly'?'0 14px 32px rgba(0,0,0,0.09)':'none'};display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-family:var(--font-mono);opacity:0.75;">
+              <span>SIGNATURE DNA</span><span>\${b.theme.toUpperCase()}</span>
+            </div>
+            <div style="font-family:\${dispFont};font-size:22px;font-weight:\${Math.min(Math.max(t.displayWeight,300),800)};line-height:1.2;\${t.displayUppercase?'text-transform:uppercase;':''}">
+              \${esc(t.displayFont.split(',')[0])}
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              \${[t.canvas, t.surface, t.primary, ...t.accents.slice(0,2)].filter((v,i,a)=>a.indexOf(v)===i).map(c=>\`<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:\${t.btnRadius};background:rgba(127,127,127,0.14);font-family:var(--font-mono);font-size:10.5px;"><span style="width:9px;height:9px;border-radius:\${t.cardRadius==='0px'?'0':'50%'};background:\${c};border:1px solid rgba(127,127,127,0.35);"></span>\${c}</span>\`).join('')}
+            </div>
+            <div style="font-size:11.5px;opacity:0.78;padding-top:8px;border-top:1px solid rgba(127,127,127,0.22);">
+              卡片圆角 \${t.cardRadius} · 按钮圆角 \${t.btnRadius} · 字重 \${t.displayWeight}
+            </div>
+          </div>
+        </div>
+      </div>
+    \`;
+
     body.innerHTML = \`
       <div class="lp-mode-bar">
         <div class="seg-group">
-          <button class="seg-btn \${state.previewMode==='all'?'active':''}" onclick="setPreviewMode('all')">完整实景（工作台 + 营销页）</button>
+          <button class="seg-btn \${state.previewMode==='all'?'active':''}" onclick="setPreviewMode('all')">完整实景（品牌主视觉 + 工作台）</button>
+          <button class="seg-btn \${state.previewMode==='marketing'?'active':''}" onclick="setPreviewMode('marketing')">仅品牌主视觉 Hero</button>
           <button class="seg-btn \${state.previewMode==='dashboard'?'active':''}" onclick="setPreviewMode('dashboard')">仅后台组件（KPI / 按钮 / 筛选 / 表格）</button>
-          <button class="seg-btn \${state.previewMode==='marketing'?'active':''}" onclick="setPreviewMode('marketing')">仅营销页 Hero</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="btn-sm" style="flex:0;" onclick="const sel=document.getElementById('skinSelect');if(sel)sel.value='\${b.slug}';applyShellSkin('\${b.slug}');">设为全站预览皮肤</button>
@@ -1835,17 +1955,19 @@ function renderModalContent() {
 
       <div class="live-preview-frame" style="background:\${t.canvas};color:\${t.ink};font-family:\${bodyFont};">
         <div class="lp-nav" style="border-bottom:1px solid \${t.hairline};">
-          <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;font-family:\${dispFont};">
-            <span style="width:12px;height:12px;border-radius:\${t.btnRadius==='0px'?'2px':'50%'};background:\${t.primary};display:inline-block;"></span>
-            <span>\${esc(b.name)} Workspace</span>
+          <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;font-family:\${dispFont};\${t.displayUppercase?'text-transform:uppercase;':''}">
+            <span style="width:12px;height:12px;border-radius:\${t.btnRadius==='0px'?'0':'50%'};background:\${t.primary};display:inline-block;"></span>
+            <span>\${esc(b.name)}</span>
           </div>
           <div class="lp-nav-links" style="color:\${t.inkMuted};">
-            <span style="color:\${t.ink};font-weight:600;">Dashboard</span><span>Analytics</span><span>Projects</span><span>Settings</span>
+            <span style="color:\${t.ink};font-weight:600;">Overview</span><span>Analytics</span><span>Design System</span><span>Pricing</span>
           </div>
           <button class="lp-btn" style="padding:7px 14px;font-size:12.5px;background:\${t.primary};color:\${t.onPrimary};border-radius:\${t.btnRadius};\${btnTextStyle}" onclick="copyBrandPrompt('\${b.slug}')">
             采用此风格
           </button>
         </div>
+
+        \${showHero ? brandHeroHtml : ''}
 
         \${showDash ? \`
         <!-- 1. KPI METRIC CARDS -->
@@ -2039,41 +2161,6 @@ function renderModalContent() {
                 <button class="lp-page-btn" style="background:\${t.canvas};color:\${t.inkMuted};border-color:\${t.hairline};border-radius:\${t.btnRadius};">›</button>
               </div>
             </div>
-          </div>
-        </div>
-        \` : ''}
-
-        \${showHero ? \`
-        <!-- 4. MARKETING HERO & FORM PREVIEW -->
-        <div class="lp-hero">
-          <div class="lp-eyebrow" style="background:\${t.surface};border:1px solid \${t.hairline};color:\${t.primary};border-radius:\${t.btnRadius};">
-            <span style="width:6px;height:6px;border-radius:50%;background:\${t.primary};"></span>
-            DESIGN.md · \${esc(b.categoryEn)}
-          </div>
-          <h1 class="lp-h1" style="font-family:\${dispFont};font-weight:\${Math.min(Math.max(t.displayWeight,300),800)};letter-spacing:\${t.displayFontKind==='serif'?'-0.02em':'-0.03em'};">
-            Build interfaces with the unmistakable craft of \${esc(b.name)}.
-          </h1>
-          <p class="lp-p" style="color:\${t.inkMuted};">
-            \${esc(b.tagline)}
-          </p>
-          <div class="lp-cta-row">
-            <button class="lp-btn" style="background:\${t.primary};color:\${t.onPrimary};border-radius:\${t.btnRadius};\${btnTextStyle}" onclick="copyBrandPrompt('\${b.slug}')">
-              复制 AI 调用提示词
-            </button>
-            <button class="lp-btn" style="background:\${t.surface};color:\${t.ink};border:1px solid \${t.hairline};border-radius:\${t.btnRadius};" onclick="switchModalTab('specs')">
-              查看完整色板 (\${b.palette.length} 色)
-            </button>
-          </div>
-        </div>
-
-        <div class="lp-form-bar" style="background:\${t.surface};border:1px solid \${t.hairline};border-radius:\${t.cardRadius};">
-          <div>
-            <div style="font-weight:600;font-size:14px;font-family:\${dispFont};">示例表单与输入控件风格</div>
-            <div style="font-size:12px;color:\${t.inkMuted};margin-top:2px;">展示该品牌规范下的输入框边框、圆角与主按钮组合</div>
-          </div>
-          <div style="display:flex;gap:8px;flex:1;max-width:440px;">
-            <input class="lp-input" readonly value="design-system@\${b.slug}.dev" style="background:\${t.canvas};color:\${t.ink};border:1px solid \${t.hairline};border-radius:\${inputRadius};" />
-            <button class="lp-btn" style="padding:9px 16px;background:\${t.primary};color:\${t.onPrimary};border-radius:\${t.btnRadius};\${btnTextStyle}" onclick="switchModalTab('use')">获取代码</button>
           </div>
         </div>
         \` : ''}
